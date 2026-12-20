@@ -1,0 +1,20 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SCALE — Lottie test</title>
+<style>@font-face{font-family:"PP NeueBit";src:url(fonts/PPNeueBit-Bold.otf);font-weight:700}@font-face{font-family:"PP Agrandir Narrow";src:url(fonts/PPAgrandir-NarrowRegular.otf)}
+*{box-sizing:border-box}body{margin:0;background:#000;color:#F5F5F5;font:16px/1.45 "PP Agrandir Narrow",system-ui,sans-serif}
+.w{max-width:1288px;margin:0 auto;padding:64px 16px}.k{font:700 18px/1 "PP NeueBit",monospace;letter-spacing:.08em;color:#777}
+h1{font-weight:400;font-size:clamp(40px,5vw,72px);line-height:1;margin:16px 0 40px;letter-spacing:-.012em}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:800px){.g{grid-template-columns:1fr}}
+.c{border:1px solid #222}.c .m{aspect-ratio:1;background:#000}.c video,.c .m>div{width:100%;height:100%;display:block}
+.c .b{display:flex;justify-content:space-between;padding:14px 16px;border-top:1px solid #222;font:700 18px/1 "PP NeueBit",monospace;letter-spacing:.06em}
+.c .b span:last-child{color:#D7FC4F}a{color:#D7FC4F}
+p{color:#9a9a9a;max-width:62ch}</style></head><body><div class="w">
+<span class="k">EXPORT TEST / 09 HEAT-MAP BUTTON</span><h1>Same animation, two formats.</h1>
+<div class="g">
+<div class="c"><div class="m"><div id="lt"></div></div><div class="b"><span>LOTTIE (VECTOR, CRISP AT ANY SIZE)</span><span id="ls">16 KB .lottie</span></div></div>
+<div class="c"><div class="m"><video src="lottie/button.mp4" autoplay muted loop playsinline></video></div><div class="b"><span>MP4, 1080 × 1080, 30FPS</span><span>1.46 MB</span></div></div>
+</div>
+<p style="margin-top:32px">Files: <a href="lottie/button.json" download>button.json</a> (538 KB raw, about 16 KB once a server gzips it) and <a href="lottie/button.lottie" download>button.lottie</a> (16 KB, the zipped dotLottie format Webflow, Framer and the LottieFiles player take). The grid is 1,122 square cells with hold colour keyframes, the label is converted to outlines so no font is needed, and the cursor is a vector path.</p>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.12.2/lottie.min.js"></script>
+<script>lottie.loadAnimation({container:document.getElementById('lt'),renderer:'svg',loop:true,autoplay:true,path:'lottie/button.json'})</script>
+</body></html>
