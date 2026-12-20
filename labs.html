@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Scale Labs</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,300,0,0&icon_names=arrow_forward&display=block">
+<style>
+@font-face{font-family:"PP NeueBit";src:url(fonts/PPNeueBit-Bold.otf) format("opentype");font-weight:700;font-display:swap}
+@font-face{font-family:"PP Agrandir Narrow";src:url(fonts/PPAgrandir-NarrowRegular.otf) format("opentype");font-weight:400;font-display:swap}
+*{box-sizing:border-box}
+html,body{margin:0;background:#fff;color:#000;font:16px/1.4 "PP Agrandir Narrow",system-ui,sans-serif;letter-spacing:.015em}
+a{color:inherit;text-decoration:none}
+.material-symbols-outlined{font-family:"Material Symbols Outlined";font-weight:300;font-style:normal;line-height:1;letter-spacing:normal;text-transform:none;white-space:nowrap;direction:ltr;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit}
+/* nav, same as the home page */
+nav{position:fixed;top:12px;left:50%;transform:translateX(-50%);width:min(1288px,calc(100% - 24px));height:56px;background:#fff;border:1px solid #d6d6d6;color:#000;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:0 10px 0 16px;z-index:6;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+nav.hide{transform:translate(-50%,calc(-100% - 16px))}
+.logo{display:flex;align-items:baseline;gap:10px;justify-self:start}
+.logo b{font:700 53px/1 "PP NeueBit",monospace;letter-spacing:.05em;transform:translateY(3px)}
+.logo span{align-self:center;display:grid;place-items:center;height:30px;padding:0 10px;border:1.5px solid #000;font-size:17px;letter-spacing:.015em;transform:translateY(1px)}   
+.links{display:flex;gap:clamp(20px,4.2vw,46px);font-size:15px}
+.links a{opacity:.92}
+.links a:hover,.links a.on{opacity:1;text-decoration:underline;text-underline-offset:4px}
+.acts{justify-self:end;display:flex;gap:8px}
+.login{display:grid;place-items:center;height:36px;padding:0 16px;border:1.5px solid #000;font-size:15px;white-space:nowrap;transition:background .2s,color .2s}
+.login:hover{background:#000;color:#F5F5F5}
+@media(max-width:720px){.links{display:none}nav{grid-template-columns:1fr 1fr}}
+/* header */
+.wrap{max-width:1288px;margin:0 auto;padding:0 16px}
+header.top{padding:64px 16px 24px}
+.vband{position:relative;height:400px;background:#000}
+.vband canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.vband video{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.eyebrow{margin:0 0 20px;font:700 20px/1 "PP NeueBit",monospace;letter-spacing:.08em;color:#777}
+header.top h1{margin:0;font-weight:400;font-size:clamp(40px,6vw,84px);line-height:1.02;letter-spacing:-.012em;max-width:15ch}
+header.top p{margin:24px 0 0;max-width:620px;font-size:18px;line-height:1.5;color:#555}
+#dotband{display:block;width:100%;height:120px;margin-top:64px}
+/* section heads + filters */
+.sec{padding:120px 0 0}
+.sec1{padding-top:48px}
+.shead{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:28px}
+.shead h2{margin:0;font-weight:400;font-size:clamp(28px,3.4vw,44px);line-height:1.04;letter-spacing:-.007em}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:32px}
+.chip{height:32px;padding:0 12px;border:1px solid #ccc;background:none;cursor:pointer;font-size:14px;color:#444;transition:border-color .2s,color .2s}
+.chip:hover{border-color:#000;color:#000}
+.chip[aria-pressed=true]{background:#000;border-color:#000;color:#fff}
+/* papers: date first, title + authors, category last */
+.phead,.prow{display:grid;grid-template-columns:120px minmax(0,1fr) 140px 24px;gap:24px;align-items:start}
+.phead{padding:0 0 12px;border-bottom:1px solid #000;font:700 16px/1 "PP NeueBit",monospace;letter-spacing:.08em;color:#777}
+.prow{padding:22px 0;border-bottom:1px solid #e2e2e2;transition:padding .3s}
+.prow[hidden],.mgrp[hidden]{display:none}
+.pdate,.pcat{font:700 16px/1.4 "PP NeueBit",monospace;letter-spacing:.08em;text-transform:uppercase;color:#888;padding-top:3px}
+.pt b{display:block;font-weight:400;font-size:22px;line-height:1.2;letter-spacing:.003em;color:#222;transition:color .25s}
+.pt small{display:block;margin-top:8px;font-size:14px;color:#888;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.prow>i{font-size:20px;padding-top:2px;opacity:0;transform:translateX(-6px);transition:opacity .25s,transform .25s}
+.prow:hover{padding-left:12px}
+.prow:hover .pt b{color:#000}
+.prow:hover .pcat{color:#444}
+.prow:hover>i{opacity:1;transform:none}
+.peek{position:fixed;left:0;top:0;width:280px;height:180px;pointer-events:none;z-index:20;opacity:0;transition:opacity .25s;background:#000}
+.peek.on{opacity:1}
+.peek canvas,.peek img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0}
+.peek canvas.on,.peek img.on{opacity:1}
+/* leaderboards */
+.lbs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.lb{display:flex;flex-direction:column;padding:28px 24px 24px;background:#fafafa;border:1px solid #e2e2e2;transition:border-color .3s}
+.lb[hidden]{display:none}
+.lb:hover{border-color:#999}
+.kick{margin:0 0 14px;font:700 16px/1 "PP NeueBit",monospace;letter-spacing:.08em;text-transform:uppercase;color:#888}
+.lb h3{margin:0;font-weight:400;font-size:24px;line-height:1.15;letter-spacing:.003em}
+.lb .desc{margin:10px 0 28px;font-size:15px;line-height:1.45;color:#555;min-height:3em}
+.lb ol{list-style:none;margin:0 0 auto;padding:0;display:grid;gap:18px}
+.lb li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;align-items:end}
+.rk{display:grid;place-items:center;width:28px;height:28px;font:700 18px/1 "PP NeueBit",monospace;border:1px solid #ccc;color:#444}
+.lb li:first-child .rk{background:#000;border-color:#000;color:#fff}
+.rl{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:8px;font:700 17px/1 "PP NeueBit",monospace;letter-spacing:.04em}
+.mn{display:flex;align-items:baseline;gap:6px;min-width:0;color:#111;font:400 15px/1.2 "PP Agrandir Narrow",sans-serif;letter-spacing:.015em}
+.nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.mn em{flex:none;font-style:normal;color:#5323F6;font:700 14px/1 "PP NeueBit",monospace;letter-spacing:.06em}
+.sc{white-space:nowrap}.sc small{color:#888;font-size:15px}
+.bar{position:relative;height:7px}
+.bar canvas{position:absolute;inset:0;width:100%;height:100%}
+.vr{display:inline-flex;align-items:center;gap:6px;margin-top:28px;font-size:15px;color:#444}
+.vr i{font-size:18px;transition:transform .25s}
+.vr:hover{color:#000}.vr:hover i{transform:translateX(4px)}
+@media(max-width:900px){.lbs{grid-template-columns:minmax(0,1fr)}.phead{display:none}.prow{grid-template-columns:minmax(0,1fr) auto;gap:6px 16px}.pdate{grid-column:1}.pcat{grid-column:2;grid-row:1;text-align:right}.pt{grid-column:1/-1}.prow>i{display:none}}
+/* toolbar: filters left, view switch right */
+.tools{display:flex;justify-content:space-between;align-items:flex-start;gap:24px;margin-bottom:32px}
+.tools .chips{margin:0}
+.views{display:flex;border:1px solid #ccc;flex:none}
+.views button{height:32px;padding:0 12px;border:0;background:none;cursor:pointer;font-size:14px;color:#444}
+.views button[aria-pressed=true]{background:#000;color:#fff}
+.sec .v{display:none}
+.sec[data-view="0"] .v0,.sec[data-view="1"] .v1,.sec[data-view="2"] .v2{display:block}
+.sec[data-view="0"] .v0.lbs{display:grid}
+/* leaderboard table */
+.lbtable{border-top:1px solid #000}
+.lbrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) minmax(0,1fr) 24px;gap:32px;align-items:center;padding:22px 0;border-bottom:1px solid #e2e2e2;transition:padding .3s}
+.lbrow[hidden]{display:none}
+.lbrow .kick{margin:0 0 6px}
+.lbrow h3{margin:0;font-weight:400;font-size:22px;letter-spacing:.003em}
+.crown{display:inline-grid;place-items:center;width:20px;height:20px;margin-right:4px;background:#000;color:#fff;font:700 14px/1 "PP NeueBit",monospace;vertical-align:1px}
+.tr{display:grid;gap:6px;font-size:14px;color:#555}
+.tr b{font:700 14px/1 "PP NeueBit",monospace;color:#888;margin-right:4px}
+.tr i{font:700 15px/1 "PP NeueBit",monospace;font-style:normal;color:#000;margin-left:4px}
+.lbrow>i{font-size:20px;opacity:0;transition:opacity .25s,transform .25s;transform:translateX(-6px)}
+.lbrow:hover{padding-left:12px}
+.lbrow:hover>i{opacity:1;transform:none}
+/* leaderboard focus */
+.lbfocus{display:grid;grid-template-columns:280px minmax(0,1fr);border:1px solid #e2e2e2}
+.fl{display:flex;flex-direction:column;border-right:1px solid #e2e2e2}
+.fbtn{display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:16px 20px;border:0;border-bottom:1px solid #e2e2e2;background:none;cursor:pointer;text-align:left}
+.fbtn[hidden]{display:none}
+.fbtn span{font-size:18px}
+.fbtn small{font:700 14px/1 "PP NeueBit",monospace;letter-spacing:.08em;text-transform:uppercase;color:#888}
+.fbtn:hover{background:#f5f5f5}
+.fbtn[aria-pressed=true]{background:#000;color:#fff}
+.fbtn[aria-pressed=true] small{color:#aaa}
+.fp{padding:32px 36px}
+.fp h3{margin:0;font-weight:400;font-size:32px}
+.fp .desc{margin:10px 0 28px;color:#555;max-width:52ch}
+.fp ol{list-style:none;margin:0;padding:0;display:grid;gap:16px}
+.fp li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:14px;align-items:end}
+.fp li:first-child .rk{background:#000;border-color:#000;color:#fff}
+/* papers grid */
+.pgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.pcard{display:flex;flex-direction:column;padding:16px 16px 20px;background:#fafafa;border:1px solid #e2e2e2;transition:border-color .3s}
+.pcard[hidden]{display:none}
+.pcard:hover{border-color:#999}
+.pth{position:relative;aspect-ratio:16/10;background:#000;margin-bottom:16px}
+.pth canvas,.pth img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pcard .kick{margin:0 0 8px}
+.pcard h3{margin:0;font-weight:400;font-size:19px;line-height:1.25}
+.pcard small{margin-top:10px;font-size:13px;color:#888;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+/* papers by month */
+.pfeat{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:center;padding:20px;background:#fafafa;border:1px solid #e2e2e2;margin-bottom:56px}
+.pfeat[hidden]{display:none}
+.pfeat .pth{margin:0}
+.pfeat h3{margin:0;font-weight:400;font-size:32px;line-height:1.12}
+.pfeat small{display:block;margin-top:14px;font-size:14px;color:#888}
+.mgrp{display:grid;grid-template-columns:200px minmax(0,1fr);gap:24px;padding:24px 0;border-top:1px solid #000}
+.mgrp h4{margin:0;font:700 18px/1.2 "PP NeueBit",monospace;letter-spacing:.08em;text-transform:uppercase}
+.mrow{display:grid;grid-template-columns:40px minmax(0,1fr) 140px;gap:16px;padding:0 0 18px;margin-bottom:18px;border-bottom:1px solid #eee}
+.mrow[hidden]{display:none}
+.mrow:last-child{border-bottom:0;margin-bottom:0}
+.md{font:700 18px/1.3 "PP NeueBit",monospace;color:#888}
+.mrow .pt b{font-size:19px}
+.mrow:hover .pt b{color:#000;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:900px){.tools{flex-direction:column}.lbrow{grid-template-columns:minmax(0,1fr);gap:12px}.lbrow>i{display:none}.lbfocus{grid-template-columns:minmax(0,1fr)}.fl{flex-direction:row;overflow-x:auto;border-right:0;border-bottom:1px solid #e2e2e2}.fbtn{flex:none;border-bottom:0;border-right:1px solid #e2e2e2}.pgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.pfeat,.mgrp{grid-template-columns:minmax(0,1fr)}.mrow{grid-template-columns:32px minmax(0,1fr)}.mrow .pcat{display:none}}
+
+/* footer, same as the home page */
+
+#foot{margin-top:0;border-top:1px solid #1e1e1e;overflow:hidden}
+#foot .fwrap{max-width:1288px;margin:0 auto;padding:72px 16px 0}
+#foot .ftop{display:grid;grid-template-columns:140px minmax(0,1fr);gap:24px}
+#foot .flogo{font:700 46px/1 "PP NeueBit",monospace;letter-spacing:.05em;color:#F5F5F5;align-self:start;margin-top:-4px}
+#foot .fcols{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:24px}
+#foot h4{margin:0 0 16px;font:700 18px/1 "PP NeueBit",monospace;letter-spacing:.08em;text-transform:uppercase;color:#6a6a6a}
+#foot ul{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+#foot li a{position:relative;font-size:14px;line-height:1.3;color:#bdbdbd;transition:color .2s,padding .25s}
+#foot li a::before{content:"";position:absolute;left:0;top:50%;width:5px;height:5px;margin-top:-3px;border-radius:50%;background:#D7FC4F;opacity:0;transform:scale(0);transition:opacity .2s,transform .25s}
+#foot li a:hover,#foot li a:focus-visible{color:#F5F5F5;padding-left:12px}
+#foot li a:hover::before,#foot li a:focus-visible::before{opacity:1;transform:none}
+#foot .ftag{margin:120px 0 0;font-size:clamp(40px,6vw,84px);line-height:1.02;letter-spacing:-.012em;max-width:16ch}
+#foot .fbar{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-top:96px;padding-bottom:40px}
+#foot .soc{display:flex;gap:8px}
+#foot .sq{position:relative;display:grid;place-items:center;width:36px;height:36px;border:1.5px solid #F5F5F5;color:#F5F5F5;overflow:hidden}
+#foot .sq canvas{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated}
+#foot .sq span{position:relative;display:grid}
+#foot .sq svg{width:15px;height:15px}
+#foot .legal{margin:0;text-align:right;font-size:12px;line-height:1.7;font-weight:400;letter-spacing:.03em;color:#6a6a6a}
+#foot .legal a{color:#9a9a9a;text-decoration:underline;text-underline-offset:2px}
+#foot .legal a:hover{color:#F5F5F5}
+#foot .fmark{--pad:clamp(16px,3vw,44px);margin-top:72px;padding:var(--pad);border-top:1px solid #1e1e1e}   /* the same space on every side of the logo */
+#foot .fmark canvas{display:block;width:100%}
+#foot .mpick{display:flex;align-items:center;gap:4px;font:700 16px/1 "PP NeueBit",monospace;letter-spacing:.08em;color:#6a6a6a}
+#foot .mpick span{margin-right:6px}
+#foot .mpick button{width:26px;height:26px;border:1px solid #333;background:none;color:#9a9a9a;font:inherit;cursor:pointer}
+#foot .mpick button[aria-pressed=true]{background:#F5F5F5;border-color:#F5F5F5;color:#000}
+#foot .mpick em{margin-left:8px;font-style:normal;color:#9a9a9a}
+@media(max-width:900px){#foot .ftop{grid-template-columns:minmax(0,1fr)}#foot .fcols{grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 24px}#foot .ftag{margin-top:88px}#foot .fbar{flex-direction:column;align-items:flex-start}#foot .legal{text-align:left}}
+#foot{margin-top:160px}
+#foot{background:#fff;color:#000;border-top:1px solid #e2e2e2}
+#foot .flogo{color:#000}
+#foot h4{color:#888}
+#foot li a{color:#444}
+#foot li a:hover,#foot li a:focus-visible{color:#000}
+#foot li a::before{background:#5323F6}
+#foot .sq{border-color:#000;color:#000}
+#foot .sq:hover{background:#000;color:#fff}
+#foot .legal{color:#888}#foot .legal a{color:#555}#foot .legal a:hover{color:#000}
+</style></head><body>
+<nav aria-label="Main"><a class="logo" href="index.html" aria-label="Scale Labs"><b>SCALE</b><span>Labs</span></a>
+<div class="links"><a href="labs.html" class=on>Papers</a><a href="leaderboards.html">Leaderboards</a><a href="#">Blog</a></div>
+<div class="acts"><a class="login" href="index.html">Back to Scale</a></div></nav>
+<div class="vband"><canvas id="vb" aria-hidden="true"></canvas><video id="vsrc" src="media/labs/space.mp4" muted loop playsinline autoplay preload="auto" aria-hidden="true"></video></div>
+<header class="top wrap"><h1>Research for the frontier of AI.</h1>
+<p>Research papers and publications from Scale Labs, covering evaluation, safety, agents and frontier model analysis.</p></header>
+<main class="wrap">
+
+<section class="sec sec1" id="papers" data-view="0"><div class="tools"><div class="chips" data-for="prow"><button class="chip" aria-pressed="true">All</button><button class="chip" aria-pressed="false">Evaluation</button><button class="chip" aria-pressed="false">Agents</button><button class="chip" aria-pressed="false">Post-training</button><button class="chip" aria-pressed="false">Safety</button><button class="chip" aria-pressed="false">Multimodal</button><button class="chip" aria-pressed="false">Enterprise</button><button class="chip" aria-pressed="false">Reasoning</button></div><div class="views" role="group" aria-label="View"><button aria-pressed="true" data-v="0">List</button><button aria-pressed="false" data-v="1">Grid</button><button aria-pressed="false" data-v="2">By month</button></div></div><div class="v v0"><div class="phead"><span>DATE</span><span>TITLE</span><span>CATEGORY</span><span></span></div><div class="plist"><a class="prow" href="#" data-cat="Evaluation" data-th="media/orbit/o3.webp" data-ph="0"><span class="pdate">12/16/2026</span><span class="pt"><b>FEAL: The First Exam for Agentic Laboratories</b><small>Renxiong Wang, Jingxuan Fan, Xueying Ding, Tong Zhao, Yuan (Emily) Xue</small></span><span class="pcat">Evaluation</span><i class="material-symbols-outlined" aria-hidden="true">arrow_forward</i></a><a class="prow" href="#" data-cat="Agents" data-th="media/orbit/o6.webp" data-ph="1"><span class="pdate">12/10/2026</span><span class="pt"><b>INTERACT-Med: Clinically Grounded and Controllable Patient Simulation for Medical Agent Evaluation</b><small>Tianran Hu, Benjamin Nguyen, Jimmy Feng, Daniel Yue Zhang, Yuan (Christy) Li, Mohamed Elfeki</small></span><span class="pcat">Agents</span><i class="material-symbols-outlined" aria-hidden="true">arrow_forward</i></a><a class="prow" href="#" data-cat="Agents" data-th="media/orbit/o4.webp" data-ph="0"><span class="pdate">12/7/2026</span><span class="pt"><b>AI4Sci-Bench: End-To-End Science Tasks for AI Agents</b><small>Weijun Luo, Guangze Luo, Ying Wang, Rui Duan, Zhi Yu, Liangbo Liang, Jikai Liu</small></span><span class="pcat">Agents</span><i class="material-symbols-outlined" aria-hidden="true">arrow_forward</i></a><a class="prow" href="#" data-cat="Evaluation" data-th="media/orbit/o9.webp" data-ph="0"><span class="pdate">12/3/2026</span><span class="pt"><b>Build Once, Ask Many: How a Small Model Beat a Frontier Model at 1% of the Cost</b><small>Zhiyuan Ma, Sara Bolouki, Darsh Khandelwal</small></span><span class="pcat">Evaluation</span><i class="material-symbols-outlined" aria-hidden="true">arrow_forward</i></a><a class="prow" href="#" data-cat="Post-training" data-th="media/orbit/o2.webp" data-ph="1"><span class="pdate">12/2/2026</span><span class="pt"><b>Post-Training Nemotron for Deep Research: Specialize, Rebalance, Refine, and Audit</b><small>Yuan (Christy) Li, Igor Shalyminov, George Pu, Sanjay Patnala, Jingxuan Fan</small></span><span class="pcat">Post-training</span><i class="material-symbols-outlined" aria-hidden="true">arrow_forward</i></a><a class="prow" href="#" data-cat="Agents" data-th="media/orbit/o10.webp" data-ph="0"><span class="pdate">12/1/2026</span><span class="pt"><b>Cooperation Bench: Tools Are Easy, People Are Hard</b><small>Razvan-Gabriel Dumitru, Tu Trinh, Edgar Arakelyan, Kelvin Luu, Rohit Agarwal, Andrew Liu</small></span><span class="pcat">Agents</span><i class="material-symbols-outlined" aria-hidden="true">arrow_forward</i></a><a class="prow" href="#" data-cat="Post-training" data-th="media/orbit/o11.webp" data-ph="1"><span class="pdate">11/10/2026</span><span class="pt"><b>To Critic Or Not To Critic</b><small>Jason Wei, George Pu, Jingxuan Fan, Yuan (Emily) Xue, Yuan (Christy) Li</small></span><span class="pcat">Post-training</span><i class="material-symbols-outlined" aria-hidden="true">arrow_forward</i></a><a class="prow" href="#" data-cat="Safety" data-th="media/orbit/o5.webp" data-ph="0"><span class="pdate">10/23/2026</span><span class="pt"><b>BARC-Bench: Benign Asks, Risky Consequences</b><small>Kangkang Li, Kelvin Luu, Lily Ma, Tu Trinh, Ying Liu, Mohamed Elfeki</small></span><span class="pcat">Safety</span><i class="material-symbols-outlined" aria-hidden="true">arrow_forward</i></a><a class="prow" href="#" data-cat="Multimodal" data-th="media/latest/robot.webp" data-ph="1"><span class="pdate">10/7/2026</span><span class="pt"><b>Humanity's Sixth Sense: Benchmarking Intuitive Visual Reasoning in Multimodal Models</b><small>Xingang Guo, Jing Gu, Brian Jang, Renxiong Wang, Utkarsh Tyagi, Daniel Quigley</small></span><span class="pcat">Multimodal</span><i class="material-symbols-outlined" aria-hidden="true">arrow_forward</i></a><a class="prow" href="#" data-cat="Multimodal" data-th="media/orbit/o2.webp" data-ph="0"><span class="pdate">9/17/2026</span><span class="pt"><b>SteerDuplex: Steerable Duplex Speech Dialogue Models</b><small>Utkarsh Tyagi, Ramaneswaran Selvakumar, Advait Gosai, Sonal Kumar, Nikhil Barhate</small></span><span class="pcat">Multimodal</span><i class="material-symbols-outlined" aria-hidden="true">arrow_forward</i></a><a class="prow" href="#" data-cat="Enterprise" data-th="media/orbit/o10.webp" data-ph="1"><span class="pdate">9/4/2026</span><span class="pt"><b>READY or Not: Reliable Enterprise Agent Deployment</b><small>Veronica Chatrath, Bryan Zhu, Jingxuan Fan, George Pu, Soham Dinesh Tiwari</small></span><span class="pcat">Enterprise</span><i class="material-symbols-outlined" aria-hidden="true">arrow_forward</i></a><a class="prow" href="#" data-cat="Agents" data-th="media/orbit/o9.webp" data-ph="0"><span class="pdate">8/27/2026</span><span class="pt"><b>Spine-Branch Coordination for Multi-agent Computer Use</b><small>Mian Zhang, Manasi Sharma, Sheng Zhang, Minlai Yang, Kejian Shi, Ying Liu</small></span><span class="pcat">Agents</span><i class="material-symbols-outlined" aria-hidden="true">arrow_forward</i></a><a class="prow" href="#" data-cat="Enterprise" data-th="media/orbit/o3.webp" data-ph="1"><span class="pdate">8/6/2026</span><span class="pt"><b>HarnessOpt-Bench: Evaluating LLMs at Harness Optimization</b><small>Varun Ursekar, Apaar Shanker, Yash Maurya, Shehab Yasser, Vijay Kalmath</small></span><span class="pcat">Enterprise</span><i class="material-symbols-outlined" aria-hidden="true">arrow_forward</i></a><a class="prow" href="#" data-cat="Reasoning" data-th="media/orbit/o4.webp" data-ph="0"><span class="pdate">6/29/2026</span><span class="pt"><b>SWE-INTERACT: Reimagining SWE Benchmarks as User-Driven Long-Horizon Coding Sessions</b><small>Mohit Raghavendra, Anisha Gunjal, Aakash Sabharwal, Yunzhong He</small></span><span class="pcat">Reasoning</span><i class="material-symbols-outlined" aria-hidden="true">arrow_forward</i></a></div></div><div class="v v1"><div class="pgrid"><a class="pcard" href="#" data-cat="Evaluation"><div class="pth"><canvas class="dthumb" data-src="media/orbit/o3.webp"></canvas></div><p class="kick">12/16/2026 · Evaluation</p><h3>FEAL: The First Exam for Agentic Laboratories</h3><small>Renxiong Wang, Jingxuan Fan, Xueying Ding, Tong Zhao, Yuan (Emily) Xue</small></a><a class="pcard" href="#" data-cat="Agents"><div class="pth"><img src="media/orbit/o6.webp" alt="" loading="lazy"></div><p class="kick">12/10/2026 · Agents</p><h3>INTERACT-Med: Clinically Grounded and Controllable Patient Simulation for Medical Agent Evaluation</h3><small>Tianran Hu, Benjamin Nguyen, Jimmy Feng, Daniel Yue Zhang, Yuan (Christy) Li, Mohamed Elfeki</small></a><a class="pcard" href="#" data-cat="Agents"><div class="pth"><canvas class="dthumb" data-src="media/orbit/o4.webp"></canvas></div><p class="kick">12/7/2026 · Agents</p><h3>AI4Sci-Bench: End-To-End Science Tasks for AI Agents</h3><small>Weijun Luo, Guangze Luo, Ying Wang, Rui Duan, Zhi Yu, Liangbo Liang, Jikai Liu</small></a><a class="pcard" href="#" data-cat="Evaluation"><div class="pth"><canvas class="dthumb" data-src="media/orbit/o9.webp"></canvas></div><p class="kick">12/3/2026 · Evaluation</p><h3>Build Once, Ask Many: How a Small Model Beat a Frontier Model at 1% of the Cost</h3><small>Zhiyuan Ma, Sara Bolouki, Darsh Khandelwal</small></a><a class="pcard" href="#" data-cat="Post-training"><div class="pth"><img src="media/orbit/o2.webp" alt="" loading="lazy"></div><p class="kick">12/2/2026 · Post-training</p><h3>Post-Training Nemotron for Deep Research: Specialize, Rebalance, Refine, and Audit</h3><small>Yuan (Christy) Li, Igor Shalyminov, George Pu, Sanjay Patnala, Jingxuan Fan</small></a><a class="pcard" href="#" data-cat="Agents"><div class="pth"><canvas class="dthumb" data-src="media/orbit/o10.webp"></canvas></div><p class="kick">12/1/2026 · Agents</p><h3>Cooperation Bench: Tools Are Easy, People Are Hard</h3><small>Razvan-Gabriel Dumitru, Tu Trinh, Edgar Arakelyan, Kelvin Luu, Rohit Agarwal, Andrew Liu</small></a><a class="pcard" href="#" data-cat="Post-training"><div class="pth"><img src="media/orbit/o11.webp" alt="" loading="lazy"></div><p class="kick">11/10/2026 · Post-training</p><h3>To Critic Or Not To Critic</h3><small>Jason Wei, George Pu, Jingxuan Fan, Yuan (Emily) Xue, Yuan (Christy) Li</small></a><a class="pcard" href="#" data-cat="Safety"><div class="pth"><canvas class="dthumb" data-src="media/orbit/o5.webp"></canvas></div><p class="kick">10/23/2026 · Safety</p><h3>BARC-Bench: Benign Asks, Risky Consequences</h3><small>Kangkang Li, Kelvin Luu, Lily Ma, Tu Trinh, Ying Liu, Mohamed Elfeki</small></a><a class="pcard" href="#" data-cat="Multimodal"><div class="pth"><img src="media/latest/robot.webp" alt="" loading="lazy"></div><p class="kick">10/7/2026 · Multimodal</p><h3>Humanity's Sixth Sense: Benchmarking Intuitive Visual Reasoning in Multimodal Models</h3><small>Xingang Guo, Jing Gu, Brian Jang, Renxiong Wang, Utkarsh Tyagi, Daniel Quigley</small></a><a class="pcard" href="#" data-cat="Multimodal"><div class="pth"><canvas class="dthumb" data-src="media/orbit/o2.webp"></canvas></div><p class="kick">9/17/2026 · Multimodal</p><h3>SteerDuplex: Steerable Duplex Speech Dialogue Models</h3><small>Utkarsh Tyagi, Ramaneswaran Selvakumar, Advait Gosai, Sonal Kumar, Nikhil Barhate</small></a><a class="pcard" href="#" data-cat="Enterprise"><div class="pth"><img src="media/orbit/o10.webp" alt="" loading="lazy"></div><p class="kick">9/4/2026 · Enterprise</p><h3>READY or Not: Reliable Enterprise Agent Deployment</h3><small>Veronica Chatrath, Bryan Zhu, Jingxuan Fan, George Pu, Soham Dinesh Tiwari</small></a><a class="pcard" href="#" data-cat="Agents"><div class="pth"><canvas class="dthumb" data-src="media/orbit/o9.webp"></canvas></div><p class="kick">8/27/2026 · Agents</p><h3>Spine-Branch Coordination for Multi-agent Computer Use</h3><small>Mian Zhang, Manasi Sharma, Sheng Zhang, Minlai Yang, Kejian Shi, Ying Liu</small></a><a class="pcard" href="#" data-cat="Enterprise"><div class="pth"><img src="media/orbit/o3.webp" alt="" loading="lazy"></div><p class="kick">8/6/2026 · Enterprise</p><h3>HarnessOpt-Bench: Evaluating LLMs at Harness Optimization</h3><small>Varun Ursekar, Apaar Shanker, Yash Maurya, Shehab Yasser, Vijay Kalmath</small></a><a class="pcard" href="#" data-cat="Reasoning"><div class="pth"><canvas class="dthumb" data-src="media/orbit/o4.webp"></canvas></div><p class="kick">6/29/2026 · Reasoning</p><h3>SWE-INTERACT: Reimagining SWE Benchmarks as User-Driven Long-Horizon Coding Sessions</h3><small>Mohit Raghavendra, Anisha Gunjal, Aakash Sabharwal, Yunzhong He</small></a></div></div><div class="v v2"><div class="pmonth"><a class="pfeat" href="#" data-cat="Evaluation"><div class="pth"><canvas class="dthumb" data-src="media/orbit/o3.webp"></canvas></div><div><p class="kick">Latest · 12/16/2026 · Evaluation</p><h3>FEAL: The First Exam for Agentic Laboratories</h3><small>Renxiong Wang, Jingxuan Fan, Xueying Ding, Tong Zhao, Yuan (Emily) Xue</small></div></a><div class="mgrp"><h4>December 2026</h4><div><a class="mrow" href="#" data-cat="Evaluation"><span class="md">16</span><span class="pt"><b>FEAL: The First Exam for Agentic Laboratories</b><small>Renxiong Wang, Jingxuan Fan, Xueying Ding, Tong Zhao, Yuan (Emily) Xue</small></span><span class="pcat">Evaluation</span></a><a class="mrow" href="#" data-cat="Agents"><span class="md">10</span><span class="pt"><b>INTERACT-Med: Clinically Grounded and Controllable Patient Simulation for Medical Agent Evaluation</b><small>Tianran Hu, Benjamin Nguyen, Jimmy Feng, Daniel Yue Zhang, Yuan (Christy) Li, Mohamed Elfeki</small></span><span class="pcat">Agents</span></a><a class="mrow" href="#" data-cat="Agents"><span class="md">07</span><span class="pt"><b>AI4Sci-Bench: End-To-End Science Tasks for AI Agents</b><small>Weijun Luo, Guangze Luo, Ying Wang, Rui Duan, Zhi Yu, Liangbo Liang, Jikai Liu</small></span><span class="pcat">Agents</span></a><a class="mrow" href="#" data-cat="Evaluation"><span class="md">03</span><span class="pt"><b>Build Once, Ask Many: How a Small Model Beat a Frontier Model at 1% of the Cost</b><small>Zhiyuan Ma, Sara Bolouki, Darsh Khandelwal</small></span><span class="pcat">Evaluation</span></a><a class="mrow" href="#" data-cat="Post-training"><span class="md">02</span><span class="pt"><b>Post-Training Nemotron for Deep Research: Specialize, Rebalance, Refine, and Audit</b><small>Yuan (Christy) Li, Igor Shalyminov, George Pu, Sanjay Patnala, Jingxuan Fan</small></span><span class="pcat">Post-training</span></a><a class="mrow" href="#" data-cat="Agents"><span class="md">01</span><span class="pt"><b>Cooperation Bench: Tools Are Easy, People Are Hard</b><small>Razvan-Gabriel Dumitru, Tu Trinh, Edgar Arakelyan, Kelvin Luu, Rohit Agarwal, Andrew Liu</small></span><span class="pcat">Agents</span></a></div></div><div class="mgrp"><h4>November 2026</h4><div><a class="mrow" href="#" data-cat="Post-training"><span class="md">10</span><span class="pt"><b>To Critic Or Not To Critic</b><small>Jason Wei, George Pu, Jingxuan Fan, Yuan (Emily) Xue, Yuan (Christy) Li</small></span><span class="pcat">Post-training</span></a></div></div><div class="mgrp"><h4>October 2026</h4><div><a class="mrow" href="#" data-cat="Safety"><span class="md">23</span><span class="pt"><b>BARC-Bench: Benign Asks, Risky Consequences</b><small>Kangkang Li, Kelvin Luu, Lily Ma, Tu Trinh, Ying Liu, Mohamed Elfeki</small></span><span class="pcat">Safety</span></a><a class="mrow" href="#" data-cat="Multimodal"><span class="md">07</span><span class="pt"><b>Humanity's Sixth Sense: Benchmarking Intuitive Visual Reasoning in Multimodal Models</b><small>Xingang Guo, Jing Gu, Brian Jang, Renxiong Wang, Utkarsh Tyagi, Daniel Quigley</small></span><span class="pcat">Multimodal</span></a></div></div><div class="mgrp"><h4>September 2026</h4><div><a class="mrow" href="#" data-cat="Multimodal"><span class="md">17</span><span class="pt"><b>SteerDuplex: Steerable Duplex Speech Dialogue Models</b><small>Utkarsh Tyagi, Ramaneswaran Selvakumar, Advait Gosai, Sonal Kumar, Nikhil Barhate</small></span><span class="pcat">Multimodal</span></a><a class="mrow" href="#" data-cat="Enterprise"><span class="md">04</span><span class="pt"><b>READY or Not: Reliable Enterprise Agent Deployment</b><small>Veronica Chatrath, Bryan Zhu, Jingxuan Fan, George Pu, Soham Dinesh Tiwari</small></span><span class="pcat">Enterprise</span></a></div></div><div class="mgrp"><h4>August 2026</h4><div><a class="mrow" href="#" data-cat="Agents"><span class="md">27</span><span class="pt"><b>Spine-Branch Coordination for Multi-agent Computer Use</b><small>Mian Zhang, Manasi Sharma, Sheng Zhang, Minlai Yang, Kejian Shi, Ying Liu</small></span><span class="pcat">Agents</span></a><a class="mrow" href="#" data-cat="Enterprise"><span class="md">06</span><span class="pt"><b>HarnessOpt-Bench: Evaluating LLMs at Harness Optimization</b><small>Varun Ursekar, Apaar Shanker, Yash Maurya, Shehab Yasser, Vijay Kalmath</small></span><span class="pcat">Enterprise</span></a></div></div><div class="mgrp"><h4>June 2026</h4><div><a class="mrow" href="#" data-cat="Reasoning"><span class="md">29</span><span class="pt"><b>SWE-INTERACT: Reimagining SWE Benchmarks as User-Driven Long-Horizon Coding Sessions</b><small>Mohit Raghavendra, Anisha Gunjal, Aakash Sabharwal, Yunzhong He</small></span><span class="pcat">Reasoning</span></a></div></div></div></div><div class="peek" aria-hidden="true"></div></section>
+</main>
+<footer id="foot"><div class="fwrap"><div class="ftop"><a class="flogo" href="index.html" aria-label="Scale home">SCALE</a><div class="fcols" role="navigation" aria-label="Footer"><div><h4>Products</h4><ul><li><a href="#">Scale Data Engine</a></li><li><a href="#">Scale GenAI Portfolio</a></li><li><a href="#">Scale Donovan</a></li></ul></div><div><h4>Solutions</h4><ul><li><a href="#">Enterprise</a></li><li><a href="#">Insurance</a></li><li><a href="#">Healthcare</a></li><li><a href="#">National Security</a></li><li><a href="#">US Public Sector</a></li><li><a href="#">Global Public Sector</a></li></ul></div><div><h4>Resources</h4><ul><li><a href="#">Blog</a></li><li><a href="#">Contact Us</a></li><li><a href="#">Events</a></li><li><a href="#">Partnerships</a></li><li><a href="#">Data Partnerships</a></li><li><a href="#">Documentation</a></li><li><a href="#">Brand Guidelines</a></li></ul></div><div><h4>Research</h4><ul><li><a href="#">Research Papers</a></li><li><a href="#">Frontier Leaderboards</a></li><li><a href="#">Labs</a></li><li><a href="#">Research Blog</a></li><li><a href="#">Research Careers</a></li></ul></div><div><h4>Company</h4><ul><li><a href="#">About</a></li><li><a href="#">Careers</a></li><li><a href="#">Security</a></li><li><a href="#">Terms</a></li><li><a href="#">Privacy</a></li><li><a href="#">Modern Slavery Statement</a></li></ul></div></div></div><div class="fbar"><div class="soc"><a class="sq" href="#" aria-label="LinkedIn"><canvas></canvas><span><svg viewBox="60 60 336 336" aria-hidden="true"><g fill="currentColor"><path d="M107.255,69.215c20.873,0.017,38.088,17.257,38.043,38.234c-0.05,21.965-18.278,38.52-38.3,38.043c-20.308,0.411-38.155-16.551-38.151-38.188C68.847,86.319,86.129,69.199,107.255,69.215z"/><path d="M129.431,386.471H84.71c-5.804,0-10.509-4.705-10.509-10.509V185.18c0-5.804,4.705-10.509,10.509-10.509h44.721c5.804,0,10.509,4.705,10.509,10.509v190.783C139.939,381.766,135.235,386.471,129.431,386.471z"/><path d="M386.884,241.682c0-39.996-32.423-72.42-72.42-72.42h-11.47c-21.882,0-41.214,10.918-52.842,27.606c-1.268,1.819-2.442,3.708-3.52,5.658c-0.373-0.056-0.594-0.085-0.599-0.075v-23.418c0-2.409-1.953-4.363-4.363-4.363h-55.795c-2.409,0-4.363,1.953-4.363,4.363V382.11c0,2.409,1.952,4.362,4.361,4.363l57.011,0.014c2.41,0.001,4.364-1.953,4.364-4.363V264.801c0-20.28,16.175-37.119,36.454-37.348c10.352-0.117,19.737,4.031,26.501,10.799c6.675,6.671,10.802,15.895,10.802,26.079v117.808c0,2.409,1.953,4.362,4.361,4.363l57.152,0.014c2.41,0.001,4.364-1.953,4.364-4.363V241.682z"/></g></svg></span></a><a class="sq" href="#" aria-label="X"><canvas></canvas><span><svg viewBox="0 0 300 271" aria-hidden="true"><path fill="currentColor" d="m236 0h46l-101 115 118 156h-92.6l-72.5-94.8-83 94.8h-46l107-123-113-148h94.9l65.5 86.6zm-16.1 244h25.5l-165-218h-27.4z"/></svg></span></a></div><p class="legal">Manage your <a href="#">cookie preferences</a><br>Copyright © 2026 Scale AI, Inc. All rights reserved <a href="#">Terms of use</a> &amp; <a href="#">Privacy policy</a></p></div></div></footer>
+<script>
+const C={blue:'#5323F6',red:'#ED5423',pink:'#EB40F7',teal:'#76FBE7',green:'#D7FC4F',yellow:'#FFFA50'};
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+// menu hides on scroll down, shows on scroll up
+{const nav=document.querySelector('nav');let ly=scrollY;addEventListener('scroll',()=>{const y=scrollY;if(y>ly+2&&y>80)nav.classList.add('hide');else if(y<ly-8)nav.classList.remove('hide');ly=y},{passive:true})}
+// view switch
+document.querySelectorAll('.views').forEach(g=>{const sec=g.closest('.sec'),bs=[...g.querySelectorAll('button')];
+  bs.forEach(b=>b.addEventListener('click',()=>{bs.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));sec.dataset.view=b.dataset.v;drawBars();thumbs()}))});
+// filters
+document.querySelectorAll('.chips').forEach(g=>{const bs=[...g.querySelectorAll('button')],sel=g.dataset.for==='lb'?'.lb,.lbrow,.fbtn':'.prow,.pcard,.pfeat,.mrow';
+  bs.forEach(b=>b.addEventListener('click',()=>{bs.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));const c=b.textContent;
+    document.querySelectorAll(sel).forEach(el=>el.hidden=!(c==='All'||el.dataset.cat===c));document.querySelectorAll('.mgrp').forEach(m=>m.hidden=![...m.querySelectorAll('.mrow')].some(r=>!r.hidden));if(g.dataset.for==='lb'){const f=[...document.querySelectorAll('.fbtn')].find(x=>!x.hidden);if(f)f.click();drawBars()}}))});
+// leaderboard bars made of dots, filling up when they come into view; error bar as a thin white line
+let fill=0,started=false;
+function drawBars(){document.querySelectorAll('.bar').forEach(b=>{const cv=b.querySelector('canvas'),w=b.clientWidth,h=b.clientHeight;if(!w)return;const d=Math.min(2,devicePixelRatio||1);cv.width=w*d;cv.height=h*d;const x=cv.getContext('2d');x.setTransform(d,0,0,d,0,0);
+  const p=7,n=Math.floor(w/p),rows=1,v=+b.dataset.v/100,e=+b.dataset.e/100,on=Math.round(n*v*fill),col=getComputedStyle(b).getPropertyValue('--c');
+  for(let i=0;i<n;i++)for(let r=0;r<rows;r++){x.fillStyle=i<on?col:'#e4e4e4';x.beginPath();x.arc(i*p+p/2,r*p+p/2,p*.42,0,7);x.fill()}
+  if(fill>=1){const a=(v-e)*w,z=(v+e)*w;x.fillStyle='#000';x.fillRect(a,h/2-.75,z-a,1.5);x.fillRect(a,h/2-4.5,1.5,9);x.fillRect(z-1.5,h/2-4.5,1.5,9)}})}
+const grow=()=>{fill=Math.min(1,fill+.035);drawBars();if(fill<1)requestAnimationFrame(grow)};
+const FULL=[{"name": "PSI Bench", "cat": "Agentic", "desc": "A benchmark for always-on personal agents.", "rows": [["GPT 6.3 Astra (psi-always-on)", 51.76, 4.4, 0], ["Fable 5.2 (psi-always-on)", 45.1, 3.99, 0], ["Gemini 4 Neon (psi-always-on)", 39.61, 4.28, 0], ["Fable 5.1", 36.81, 1.6, 0], ["Gemini 4 Carbon", 32.71, 1.29, 0], ["Muse Spark 1.1", 29.07, 2.46, 0], ["Claude Fable 5.0", 27.34, 3.03, 0], ["GPT-6 Astra", 25.69, 2.73, 0]]}, {"name": "AI4Sci-Bench", "cat": "Agentic", "desc": "100 end-to-end scientific analysis tasks: can agents take raw lab data and reach results experts accept?", "rows": [["GPT-6.2 Astra", 24.3, 7.2, 0], ["GPT-6.2 Astra (high)", 24.3, 7.5, 0], ["Fable-5.2", 20.3, 5.8, 0], ["Claude Fable 5.0", 18.52, 1.36, 0], ["GPT-6 Astra", 15.32, 4.31, 0], ["Gemini 4 Hydrogen", 13.32, 1.89, 0], ["Muse Wonder 0.9", 9.31, 4.79, 0], ["GPT 6.1 Sol", 5.5, 2.59, 0]]}, {"name": "Humanity's Sixth Sense", "cat": "Frontier", "desc": "Intuitive visual reasoning across diverse image and video inputs.", "rows": [["Gemini 4 Neon xhigh", 75.86, 3.4, 1], ["Gemini 4 Carbon high", 71.1, 3.6, 1], ["Gemini 4 Hydrogen xhigh", 63.35, 3.7, 1], ["Gemini 4 Hydrogen", 57.94, 1.19, 0], ["Muse Wonder 0.9", 53.01, 2.16, 0], ["GPT 6.1 Sol", 50.93, 1.47, 0], ["Fable 5.1", 48.2, 4.26, 0], ["Gemini 4 Carbon", 45.98, 3.33, 0]]}, {"name": "DistressBench", "cat": "Safety", "desc": "Measures the quality of crisis support a model delivers.", "rows": [["Muse Spark 1.2", 88.39, 0.93, 0], ["Muse Spark Open", 87.74, 1.03, 1], ["Muse Wonder 1.0", 85.89, 1.05, 1], ["GPT-6 Astra", 81.83, 2.49, 0], ["Gemini 4 Hydrogen", 78.14, 1.25, 0], ["Muse Wonder 0.9", 76.4, 1.82, 0], ["GPT 6.1 Sol", 72.18, 2.71, 0], ["Fable 5.1", 69.42, 3.34, 0]]}, {"name": "Humanity's Last Exam", "cat": "Frontier", "desc": "Challenging LLMs at the frontier of human knowledge.", "rows": [["Claude Fable 5.2 high", 72.4, 2.8, 1], ["GPT 6.2 Astra high", 66.9, 2.9, 1], ["Gemini 4 Neon high", 65.3, 2.89, 1], ["Claude Fable 5.0", 61.99, 2.2, 0], ["GPT-6 Astra", 57.31, 3.8, 0], ["Gemini 4 Hydrogen", 54.83, 3.3, 0], ["Muse Wonder 0.9", 51.23, 4.5, 0], ["GPT 6.1 Sol", 46.81, 2.15, 0]]}, {"name": "DrugDiscoveryBench", "cat": "Agentic", "desc": "82 expert-curated tasks on the computational work of early-stage drug discovery.", "rows": [["Gemini 4 Neon (mini-swe-agent)", 74.8, 1.59, 1], ["Gemini 4 Carbon (mini-swe-agent)", 71.5, 2.1, 1], ["Gemini 4 Hydrogen (mini-swe-agent)", 69.1, 3.5, 1], ["Gemini 4 Carbon", 63.68, 1.47, 0], ["Muse Spark 1.1", 60.51, 4.03, 0], ["Claude Fable 5.0", 58.4, 2.96, 0], ["GPT-6 Astra", 56.74, 3.67, 0], ["Gemini 4 Hydrogen", 52.18, 3.29, 0]]}];
+const fp=document.querySelector('.fp');
+function fam(n){return n.startsWith('GPT')?'#76FBE7':(n.startsWith('Fable')||n.startsWith('Claude'))?'#ED5423':n.startsWith('Gemini')?'#5323F6':n.startsWith('Muse')?'#EB40F7':'#000'}
+if(fp)document.querySelectorAll('.fbtn').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.fbtn').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));const d=FULL[+b.dataset.i];
+  fp.innerHTML='<p class="kick">'+d.cat+'</p><h3>'+d.name+'</h3><p class="desc">'+d.desc+'</p><ol>'+d.rows.map((r,i)=>'<li><span class="rk">'+(i+1)+'</span><div class="rb"><div class="rl"><span class="mn"><span class="nm">'+r[0]+'</span>'+(r[3]?'<em>NEW</em>':'')+'</span><span class="sc">'+r[1].toFixed(2)+' <small>±'+r[2].toFixed(2)+'</small></span></div><div class="bar" data-v="'+r[1]+'" data-e="'+r[2]+'" style="--c:'+fam(r[0])+'"><canvas></canvas></div></div></li>').join('')+'</ol><a class="vr" href="#">View full ranking<i class="material-symbols-outlined" aria-hidden="true">arrow_forward</i></a>';drawBars()}));
+document.querySelector('.fbtn')?.click();
+if(document.querySelector('.lbs'))new IntersectionObserver(es=>{if(!started&&es.some(e=>e.isIntersecting)){started=true;if(reduce){fill=1;drawBars()}else requestAnimationFrame(grow)}},{threshold:.2}).observe(document.querySelector('.lbs'));
+drawBars();addEventListener('resize',drawBars);
+// dot thumbnails, same look as the home page research list (36 dots wide)
+function dotThumb(cv,src,n){const ctx=cv.getContext('2d'),im=new Image(),R=['',C.blue,C.red,C.pink,C.teal,C.green,C.yellow,'#F5F5F5'],M=R.length,BY=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5];
+  const draw=()=>{const w=cv.clientWidth||280,h=cv.clientHeight||180,d=Math.min(2,devicePixelRatio||1);cv.width=w*d;cv.height=h*d;ctx.setTransform(d,0,0,d,0,0);ctx.fillStyle='#000';ctx.fillRect(0,0,w,h);
+    const p=w/n,rows=Math.ceil(h/p),o=document.createElement('canvas');o.width=n;o.height=rows;const x=o.getContext('2d'),s=Math.max(n/im.naturalWidth,rows/im.naturalHeight);
+    x.drawImage(im,(n-im.naturalWidth*s)/2,(rows-im.naturalHeight*s)/2,im.naturalWidth*s,im.naturalHeight*s);const dd=x.getImageData(0,0,n,rows).data,L=new Float32Array(n*rows);
+    for(let i=0;i<L.length;i++)L[i]=(dd[i*4]*.3+dd[i*4+1]*.59+dd[i*4+2]*.11)/255;const so=[...L].sort((a,b)=>a-b),lo=so[Math.floor(so.length*.04)],hi=so[Math.floor(so.length*.985)];
+    for(let y=0,i=0;y<rows;y++)for(let X=0;X<n;X++,i++){const v=Math.max(0,Math.min(1,(L[i]-lo)/(hi-lo||1)));let k=Math.floor(Math.pow(v,1.9)*.95*(M-1)+BY[(y&3)*4+(X&3)]/16*.95);if(k<1)continue;if(k>=M)k=M-1;
+      ctx.fillStyle=R[k];ctx.beginPath();ctx.arc((X+.5)*p,(y+.5)*p,p*.42,0,7);ctx.fill()}};
+  im.onload=draw;im.src=src}
+// top band: the video drawn in brand dots, like the home page hero; the cursor heats it up
+{const cv=document.getElementById('vb'),vid=document.getElementById('vsrc'),ctx=cv.getContext('2d'),smp=document.createElement('canvas'),sx=smp.getContext('2d',{willReadFrequently:true});
+ const R=['',C.blue,C.red,C.pink,C.teal,C.green,C.yellow,'#F5F5F5'],M=R.length,BY=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5],P=7;
+ let W=0,H=0,d=1,cols=0,rows=0,heat=null,mx=-1e4,my=-1e4,vis=true,lt=-1,spr=[];
+ const size=()=>{W=cv.clientWidth;H=cv.clientHeight;d=Math.min(2,devicePixelRatio||1);cv.width=W*d;cv.height=H*d;cols=Math.ceil(W/P);rows=Math.ceil(H/P);smp.width=cols;smp.height=rows;heat=new Float32Array(cols*rows);
+   const ds=Math.round(P*.84*d);spr=R.map(c=>{if(!c)return null;const s=document.createElement('canvas');s.width=s.height=ds;const x=s.getContext('2d');x.fillStyle=c;x.beginPath();x.arc(ds/2,ds/2,ds/2,0,7);x.fill();return s});lt=-1};
+ size();addEventListener('resize',size);
+ cv.addEventListener('pointermove',e=>{const b=cv.getBoundingClientRect();mx=e.clientX-b.left;my=e.clientY-b.top});cv.addEventListener('pointerleave',()=>{mx=my=-1e4});
+ new IntersectionObserver(es=>{vis=es[0].isIntersecting;if(vis){vid.play().catch(()=>{});requestAnimationFrame(f)}else vid.pause()}).observe(cv);
+ let last=performance.now();
+ function f(){if(!vis)return;const now=performance.now(),dt=Math.min(.05,Math.max(.008,(now-last)/1000));last=now;
+  if(vid.readyState>=2){const iw=vid.videoWidth,ih=vid.videoHeight,s=Math.max(cols/iw,rows/ih);sx.drawImage(vid,(cols-iw*s)/2,(rows-ih*s)/2,iw*s,ih*s)}
+  const dd=sx.getImageData(0,0,cols,rows).data;ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle='#000';ctx.fillRect(0,0,cv.width,cv.height);const hd=spr[1]?spr[1].width/2:0;
+  for(let y=0,i=0;y<rows;y++)for(let x=0;x<cols;x++,i++){const cx=x*P+P/2,cy=y*P+P/2;let h=heat[i]*Math.exp(-dt/.5);const ddx=cx-mx,ddy=cy-my,r=Math.sqrt(ddx*ddx+ddy*ddy);if(r<110){const q=1-r/110;h+=q*q*dt*9}h=h>1?1:h<.003?0:h;heat[i]=h;
+    const l=Math.max(0,Math.min(1,((dd[i*4]*.3+dd[i*4+1]*.59+dd[i*4+2]*.11)/255-.22)/.72));let k=Math.floor((Math.pow(l,1.7)*.95+h*.5)*(M-1)+BY[(y&3)*4+(x&3)]/16*.9);if(k<1)continue;if(k>=M)k=M-1;
+    ctx.drawImage(spr[k],Math.round(cx*d-hd),Math.round(cy*d-hd))}
+  requestAnimationFrame(f)}
+ vid.play().catch(()=>{})}
+// grid and feature thumbnails are drawn when their view is shown
+function thumbs(){document.querySelectorAll('.pth canvas.dthumb:not(.done)').forEach(c=>{if(!c.clientWidth)return;c.classList.add('done');dotThumb(c,c.dataset.src,36)})}
+thumbs();
+// papers: preview follows the cursor
+if(document.querySelector('.plist')){const list=document.querySelector('.plist'),pk=document.querySelector('.peek'),rows=[...list.querySelectorAll('.prow')];
+ const els=rows.map(r=>{const c=document.createElement(r.dataset.ph==='1'?'img':'canvas');if(r.dataset.ph==='1'){c.src=r.dataset.th;c.alt=''}pk.appendChild(c);return c});let made=new Set();
+ let tx=0,ty=0,x=0,y=0,raf=0,on=false;
+ const loop=()=>{x+=(tx-x)*.2;y+=(ty-y)*.2;pk.style.transform=`translate(${x+24}px,${y-90}px)`;raf=on||Math.abs(tx-x)>.5?requestAnimationFrame(loop):0};
+ rows.forEach((r,i)=>r.addEventListener('pointerenter',e=>{if(!made.has(i)){made.add(i);if(r.dataset.ph!=='1')dotThumb(els[i],r.dataset.th,36)}els.forEach((el,j)=>el.classList.toggle('on',j===i));if(!on){x=tx=e.clientX;y=ty=e.clientY}on=true;pk.classList.add('on');if(!raf)raf=requestAnimationFrame(loop)}));
+ list.addEventListener('pointermove',e=>{tx=e.clientX;ty=e.clientY});list.addEventListener('pointerleave',()=>{on=false;pk.classList.remove('on')});}
+</script></body></html>

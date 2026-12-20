@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Scale hero mockup, spiral variations</title>
+<meta name="claude:search" content="A website hero mockup for a brand called Scale: a framed navigation bar with a pixel-font wordmark, links and a dithered pixel Get started button that runs through the palette into pink and blue on hover, over a full-screen looping video drawn as coloured dots that react to the cursor and swirl up off the top as you scroll down, with fifteen exit styles to compare, from a fading galaxy swirl to simple rises, sways, columns and dissolves to galaxy, black hole, twin vortex and tornado, a client logo grid and a stats board where one big pixel-font number ticks up and down like an odometer between 15B, $1B, 150+ and 100,000s, chosen from a list or cycling on its own, then three dark benchmark cards with pixel-dot icons that change colour on hover. Headline: The data powering the world's most advanced AI. Like a dithered LED-wall landing page.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@48,300,0,0&icon_names=arrow_downward,arrow_forward,chevron_right&display=block">
+<style>
+@font-face{font-family:"PP NeueBit";src:url(fonts/PPNeueBit-Bold.otf) format("opentype");font-weight:700;font-display:swap}
+@font-face{font-family:"PP Agrandir Narrow";src:url(fonts/PPAgrandir-NarrowRegular.otf) format("opentype");font-weight:400;font-display:swap}
+:root{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:#000;color:#F5F5F5;font:16px/1.4 "PP Agrandir Narrow",system-ui,sans-serif;letter-spacing:.015em;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid #D7FC4F;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#c{position:fixed;inset:0;width:100%;height:100%;display:block}
+main{height:100vh;height:100svh}
+section{position:relative;z-index:3;background:transparent;padding:0}
+section figure{margin:0;width:100%}
+#clients{max-width:1288px;margin:0 auto;padding:72px clamp(16px,4vw,0px) 0}
+#clients h2{margin:0 0 36px;font-weight:400;font-size:clamp(26px,3vw,36px);line-height:1.1;letter-spacing:-.002em;text-align:center}
+#clients ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid #262626;border-left:1px solid #262626}
+#clients li{display:grid;place-items:center;height:120px;border-right:1px solid #262626;border-bottom:1px solid #262626;font-size:clamp(20px,2.2vw,28px);color:#9a9a9a;letter-spacing:.008em;transition:color .2s}
+#clients li:hover{color:#F5F5F5}
+#clients li img{display:block;width:auto;max-width:none;filter:brightness(0) invert(1);opacity:.55;transition:opacity .2s}
+#clients li:hover img{opacity:1}
+@media(max-width:640px){#clients ul{grid-template-columns:repeat(2,minmax(0,1fr))}#clients li{height:90px}}
+#stats{max-width:1288px;margin:0 auto;padding:140px clamp(16px,4vw,0px) 0}
+.stx .board{border-top:2px solid #F5F5F5;display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:24px;padding-top:20px}
+.stx .odo{display:flex;align-items:center;height:220px;font:700 160px/1 "PP NeueBit",monospace;color:#F5F5F5;overflow:hidden;cursor:pointer;user-select:none}
+.stx .slot{height:1em;overflow:hidden;transition:width .6s cubic-bezier(.2,.7,.2,1);flex:none}
+.stx .strip{display:flex;flex-direction:column;transition:transform var(--d,.9s) cubic-bezier(.25,.8,.25,1)}
+.stx .strip span{height:1em;line-height:1em;text-align:center}
+.stx ol{list-style:none;margin:0;padding:0;display:grid;align-content:start}
+.stx button{all:unset;box-sizing:border-box;display:grid;grid-template-columns:110px minmax(0,1fr);gap:12px;align-items:baseline;width:100%;padding:12px 0;border-bottom:1px solid #262626;cursor:pointer;color:#6a6a6a;transition:color .2s;position:relative}
+.stx button:focus-visible{outline:2px solid #D7FC4F;outline-offset:2px}
+.stx button b{font:700 26px/1 "PP NeueBit",monospace;letter-spacing:.02em}
+.stx button span{font-size:15px;line-height:1.35}
+.stx button[aria-pressed=true]{color:#F5F5F5}
+.stx button i{position:absolute;left:0;bottom:-1px;height:1px;width:0;background:#F5F5F5}
+@media(max-width:820px){.stx .board{grid-template-columns:minmax(0,1fr)}.stx .odo{height:150px}}
+@media(max-width:820px){#stats ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 24px}}
+#bench{max-width:1288px;margin:0 auto;padding:160px clamp(16px,4vw,0px) 0}
+#bench h2{margin:0 0 44px;font-weight:400;font-size:clamp(28px,3.4vw,44px);line-height:1.04;letter-spacing:-.007em;max-width:18ch}
+#bench .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+#bench .card{display:flex;flex-direction:column;min-height:420px;padding:32px;background:#0c0c0c;border:1px solid #242424;transition:border-color .3s}
+#bench .card:hover{border-color:#4a4a4a}
+#bench .ico{width:104px;height:78px;flex:none;overflow:visible}
+#bench .ico circle,#itest .ico circle{fill:var(--a);opacity:0;transition:fill .2s}
+#bench .ico circle.on,#itest .ico circle.on{opacity:1}
+#bench .ico circle.alt,#itest .ico circle.alt{opacity:1;fill:var(--c,#F5F5F5)!important;transition:none}
+#itest{max-width:1288px;margin:0 auto;padding:120px clamp(16px,4vw,0px) 0}
+#itest h2{margin:0 0 8px;font:700 28px/1 "PP NeueBit",monospace;letter-spacing:.03em;color:#9a9a9a}
+#itest p.note{margin:0 0 28px;color:#6a6a6a;font-size:15px}
+#itest .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+#itest .tile{display:flex;flex-direction:column;justify-content:space-between;gap:28px;min-height:220px;padding:28px;background:#0c0c0c;border:1px solid #242424;outline:none}
+#itest .tile:hover,#itest .tile:focus-visible{border-color:#4a4a4a}
+#itest .tile:hover .ico circle,#itest .tile:focus-visible .ico circle{fill:var(--b)}
+#itest .ico{width:130px;height:78px;flex:none;overflow:visible}
+
+#itest .tile b{font:700 20px/1 "PP NeueBit",monospace;letter-spacing:.03em;color:#6a6a6a;margin-right:8px}
+#itest .tile span{font-size:15px;color:#c8c8c8}
+@media(max-width:900px){#itest .grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+#bench .card:hover .ico circle{fill:var(--b)}
+#bench h3{margin:44px 0 0;font-weight:400;font-size:clamp(22px,2.3vw,28px);line-height:1.18;letter-spacing:.003em}
+#bench p{margin:22px 0 auto;padding-bottom:32px;font-size:16px;line-height:1.5;color:#9a9a9a}
+#bench .more{position:relative;align-self:flex-start;display:grid;place-items:center;height:36px;padding:0 16px;border:1.5px solid #F5F5F5;font-size:15px;color:#F5F5F5;overflow:hidden}
+#bench .more canvas{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated}
+#bench .more span{position:relative}
+@media(max-width:900px){#bench .cards{grid-template-columns:minmax(0,1fr)}#bench .card{min-height:0}#bench h3{margin-top:32px}}
+section #cap{display:block;width:100%;aspect-ratio:14/9;object-fit:cover;object-position:50% 40%}
+#band{position:fixed;left:0;top:0;width:100%;height:84px;z-index:4;pointer-events:none}
+#fx{position:fixed;inset:0;width:100%;height:100%;z-index:4;pointer-events:none}
+#imo{position:fixed;right:16px;bottom:16px;z-index:7;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px;max-width:min(640px,calc(100% - 32px))}
+#imo span{align-self:center;font:18px "PP NeueBit",monospace;color:#999;margin-right:4px}
+#imo button{min-height:36px;padding:4px 12px;border-radius:18px;border:1px solid #333;background:#0c0c0ce6;color:#F5F5F5;font:13px "PP Agrandir Narrow",system-ui,sans-serif;cursor:pointer}
+#imo button[aria-pressed=true]{background:#D7FC4F;color:#000;border-color:#D7FC4F}
+#edge{position:fixed;right:16px;bottom:16px;z-index:7;display:flex;gap:6px;align-items:center}
+#edge span{font:18px "PP NeueBit",monospace;color:#999;margin-right:4px}
+#edge button{min-height:36px;padding:4px 14px;border-radius:18px;border:1px solid #333;background:#0c0c0ce6;color:#F5F5F5;font:13px "PP Agrandir Narrow",system-ui,sans-serif;cursor:pointer}
+#edge button[aria-pressed=true]{background:#D7FC4F;color:#000;border-color:#D7FC4F}
+[hidden]{display:none!important}
+#modes{position:fixed;left:16px;bottom:16px;z-index:4;display:flex;flex-wrap:wrap;gap:6px;max-width:min(760px,calc(100% - 32px))}
+#modes button{min-height:36px;padding:4px 14px;border-radius:18px;border:1px solid #333;background:#0c0c0ce6;color:#F5F5F5;font:13px "PP Agrandir Narrow",system-ui,sans-serif;cursor:pointer}
+#modes button[aria-pressed=true]{background:#D7FC4F;color:#000;border-color:#D7FC4F}
+#modes span{align-self:center;font:18px "PP NeueBit",monospace;color:#999;margin-right:4px}
+#cue{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);font-size:84px;color:#F5F5F5;pointer-events:none;z-index:5;animation:bob 1.6s ease-in-out infinite}
+@keyframes bob{50%{transform:translate(-50%,5px)}}
+nav{position:fixed;top:12px;left:50%;transform:translateX(-50%);width:min(1288px,calc(100% - 24px));height:56px;border:0;background:#F5F5F5;color:#000;transition:transform .35s cubic-bezier(.2,.7,.2,1);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:0 10px 0 16px;z-index:6}
+.logo{font-family:"PP NeueBit",monospace;font-weight:700;font-size:53px;line-height:1;letter-spacing:.05em;display:flex;align-items:center;height:100%;justify-self:start}
+.logo b{font-weight:inherit;display:block;transform:translateY(3px)}
+.links{display:flex;gap:clamp(20px,4.2vw,46px);font-size:15px}
+.links a{opacity:.92}
+.links a:hover{opacity:1;text-decoration:underline;text-underline-offset:4px}
+.acts{justify-self:end;display:flex;gap:8px;align-items:center}
+.login{position:relative;display:grid;place-items:center;height:36px;padding:0 16px;border:1.5px solid #000;font-size:15px;color:#000;overflow:hidden}
+.login canvas{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated}
+.login span{position:relative}
+.cta{position:relative;display:grid;place-items:center;height:36px;padding:0 16px;font-size:15px;color:#F5F5F5;overflow:hidden}
+.cta canvas{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated}
+.cta span{position:relative}
+nav.hide{transform:translate(-50%,calc(-100% - 16px))}
+@media(max-width:720px){.links{display:none}nav{grid-template-columns:1fr 1fr}}
+h1{position:fixed;left:50%;top:47%;transform:translate(-50%,-50%);width:min(1100px,calc(100% - 32px));margin:0;text-align:center;font-weight:400;font-size:clamp(38px,5.4vw,76px);line-height:1.02;letter-spacing:-.007em;pointer-events:none;z-index:1}
+
+/* ---------- stats options with photos ---------- */
+.sopt{max-width:1288px;margin:0 auto;padding:140px clamp(16px,4vw,0px) 0}
+.sopt .tag{margin:0 0 14px;font:700 22px/1 "PP NeueBit",monospace;letter-spacing:.04em;color:#6a6a6a}
+.stx ol.h{grid-template-columns:repeat(4,minmax(0,1fr));gap:0 24px}
+.stx ol.h button{grid-template-columns:minmax(0,1fr);gap:8px;padding:16px 0 18px}
+.ph{position:relative;overflow:hidden;background:#111}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.04);transition:opacity .7s ease,transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.ph img.on{opacity:1;transform:none}
+/* A: photo beside the board */
+.sA .board{grid-template-columns:minmax(0,.85fr) minmax(0,1.4fr);gap:40px}
+.sA .ph{aspect-ratio:4/5}
+.sA .right{display:flex;flex-direction:column;justify-content:space-between;min-width:0}
+.sA .odo{height:200px}
+/* B: three people; the active stat brings its person into colour */
+.sB .board{display:block}
+.sB .odo{height:180px}
+.sB .row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:20px 0 8px}
+.sB .row img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;filter:grayscale(1) brightness(.45);transition:filter .6s ease}
+.sB .row img.on{filter:none}
+/* C: large photo, number set over the dark side of it */
+.sC{margin-top:140px}
+.sC .stage{position:relative;width:100vw;margin-left:calc(50% - 50vw);height:min(64vh,600px);min-height:440px;overflow:hidden}
+.sC .ph{position:absolute;inset:0 0 104px 0;background:#000}   /* photo stops above the stats, which sit on black */
+.sC .ph img{object-position:64% 46%}
+.sC .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.85) 0%,rgba(0,0,0,.35) 40%,rgba(0,0,0,0) 60%),linear-gradient(0deg,#000 0%,rgba(0,0,0,.6) 22%,rgba(0,0,0,0) 55%)}
+.sC .inner{position:relative;z-index:1;max-width:1288px;height:100%;margin:0 auto;padding:40px clamp(16px,4vw,0px) 8px;display:flex;flex-direction:column}
+.sC .tag{color:#9a9a9a}
+.sC .odo{margin-top:auto;height:180px;width:60%}
+.sC.top ol.h button{border-bottom:0;border-top:1px solid #262626;padding:18px 0 16px}
+.sC.top ol.h button i{top:-1px;bottom:auto}
+.sC ol.h button{color:#bdbdbd}
+.sC ol.h button[aria-pressed=true]{color:#F5F5F5}
+@media(max-width:820px){.sA .board{grid-template-columns:minmax(0,1fr)}.stx ol.h{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* ---------- full-bleed stats: the context sits with the number ---------- */
+.sC .hero-num{margin-top:auto;display:flex;align-items:flex-end;gap:32px;min-width:0}
+.sC .hero-num .odo{margin:0;flex:none;width:min(520px,46vw);min-width:0}
+.sC .lab{color:#F5F5F5}
+.stx ol.seg{counter-reset:s;gap:0 16px;margin-top:20px}
+.stx ol.seg li{counter-increment:s}
+.stx ol.seg button{border-bottom:0;border-top:1px solid #2e2e2e;padding:12px 0 6px;color:#6a6a6a}
+.stx ol.seg button i{top:-1px;bottom:auto;height:2px}
+.stx ol.seg button::before{content:"0" counter(s);font:700 18px/1 "PP NeueBit",monospace;letter-spacing:.04em}
+.stx ol.seg button[aria-pressed=true]{color:#F5F5F5}
+.stx ol.seg button b,.stx ol.seg button span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* pair: big context beside the number, rolling in from below */
+.lab-pair .odo{height:180px}
+.lab-pair .lab{position:relative;height:2.3em;width:360px;max-width:40vw;overflow:hidden;font-size:34px;line-height:1.12;letter-spacing:.008em;margin-bottom:26px}
+.lab-pair .lab span{position:absolute;left:0;bottom:0;transition:transform .7s cubic-bezier(.25,.8,.25,1),opacity .5s}
+.lab-pair .lab span.in{transform:translateY(110%);opacity:0}
+.lab-pair .lab span.out{transform:translateY(-110%);opacity:0}
+/* scramble: number above, context in big pixel type that decodes */
+.lab-scramble .hero-num{flex-direction:column;align-items:flex-start;gap:4px}
+.lab-scramble .odo{height:160px}
+.lab-scramble .lab{font-size:clamp(22px,2.3vw,28px);line-height:1.18;letter-spacing:.003em;min-height:1.18em;   /* same as the card headings below */
+  white-space:nowrap;margin:6px 0 40px;transition:opacity .3s ease}
+.lab-scramble .lab.fade{opacity:0}
+.lab-scramble .stage{height:min(51vh,480px);min-height:380px}
+.lab-scramble ol.seg button::before{content:none}
+.lab-scramble ol.seg button{padding:14px 0 10px}
+/* tag: a white bar pinned beside the person, wiping in pixel steps */
+.lab-tag .tagbar{position:absolute;z-index:2;left:calc(50% + 150px);top:64%;background:#F5F5F5;color:#000;font-size:22px;line-height:1;padding:12px 16px 11px;white-space:nowrap;clip-path:inset(0 100% 0 0)}
+.lab-tag .tagbar.show{clip-path:inset(0 0 0 0);transition:clip-path .55s steps(14,end)}
+.lab-tag .tagbar.hide{clip-path:inset(0 0 0 100%);transition:clip-path .35s steps(10,end)}
+.lab-tag .tagbar::before{content:"";position:absolute;left:-28px;top:50%;width:28px;height:1px;background:#F5F5F5}
+.lab-tag .odo{height:180px}
+@media(max-width:820px){.lab-pair .hero-num{flex-direction:column;align-items:flex-start}.lab-pair .lab{width:100%;max-width:none}.lab-tag .tagbar{left:16px;top:24px}}
+
+/* ---------- pillars: simple centred statements under the hero ---------- */
+#pillars{max-width:1288px;margin:0 auto;padding:120px clamp(16px,4vw,0px) 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+#pillars .pill{display:flex;flex-direction:column;align-items:flex-start;padding:32px;background:#0c0c0c;border:1px solid #242424;transition:border-color .3s}
+#pillars .pill:hover{border-color:#4a4a4a}
+#pillars .eye{display:inline-flex;align-items:center;gap:10px;margin:0 0 24px;font:700 20px/1 "PP NeueBit",monospace;letter-spacing:.08em;color:#9a9a9a}
+#pillars .eye i{width:10px;height:10px;border-radius:50%;background:var(--dot,#9a9a9a)}
+#pillars h2{margin:0;font-weight:400;font-size:clamp(28px,3vw,40px);line-height:1.1;letter-spacing:-.002em}
+#pillars .sub{margin:24px 0 32px;font-size:18px;line-height:1.5;color:#9a9a9a}
+#pillars .more{position:relative;display:grid;place-items:center;height:36px;padding:0 16px;border:1.5px solid #F5F5F5;font-size:15px;color:#F5F5F5;overflow:hidden}
+#pillars .more canvas{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated}
+#pillars .more span{position:relative}
+@media(max-width:900px){#pillars{grid-template-columns:minmax(0,1fr)}#pillars .pill{min-height:0}}
+.pbtn{position:relative;display:inline-grid;place-items:center;height:36px;padding:0 16px;font-size:15px;color:#F5F5F5;overflow:hidden;background:#000;border:1.5px solid #F5F5F5}   /* same as the card Learn more buttons */
+.pbtn canvas{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated}
+.pbtn>span{position:relative;display:inline-flex;align-items:center;gap:8px}
+.pbtn .material-symbols-outlined{font-size:20px;margin-right:-4px}
+/* ---------- orbit: square photos circling the statement ---------- */
+#orbit{position:relative;height:900px;margin-top:80px;overflow:hidden;perspective:1300px}
+#orbit .ring{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d}
+#orbit .ring img{position:absolute;left:0;top:0;display:block;object-fit:cover;user-select:none;will-change:transform,opacity;cursor:pointer}
+#orbit .mid{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:40px;text-align:center;pointer-events:none}
+#orbit .mid .pbtn{pointer-events:auto}
+#orbit h2{margin:0;font-weight:400;font-size:clamp(44px,6.4vw,92px);line-height:1.02;letter-spacing:-.012em}
+#orbit .word{position:relative;display:block;height:1.1em;overflow:hidden}
+#orbit .word span{position:absolute;left:0;right:0;top:0;text-align:center;white-space:nowrap;transition:transform .6s cubic-bezier(.25,.8,.25,1),opacity .4s}
+#orbit .word span.in{transform:translateY(100%);opacity:0}
+#orbit .word span.out{transform:translateY(-100%);opacity:0}
+
+/* buttons with an arrow after the label */
+.wa{display:inline-flex;align-items:center;gap:6px}
+.wa .ar{font-size:17px;font-style:normal;line-height:1;margin-right:-3px;font-variation-settings:'wght' 400}
+/* mobile: same inner spacing for every box, stats progress on one line */
+@media(max-width:900px){#pillars .pill,#bench .card{padding:24px}#pillars,#bench .cards{gap:12px}}
+@media(max-width:820px){.stx ol.seg{grid-template-columns:repeat(4,minmax(0,1fr));gap:0 8px}}
+/* nav buttons never wrap; on small phones they tighten up */
+.login,.cta,.pbtn,.more{white-space:nowrap}
+@media(max-width:480px){nav .login,nav .cta{padding:0 12px}}
+
+/* ---------- footer ---------- */
+#foot{margin-top:0;border-top:1px solid #1e1e1e;overflow:hidden}
+#foot .fwrap{max-width:1288px;margin:0 auto;padding:72px 16px 0}
+#foot .ftop{display:grid;grid-template-columns:140px minmax(0,1fr);gap:24px}
+#foot .flogo{font:700 46px/1 "PP NeueBit",monospace;letter-spacing:.05em;color:#F5F5F5;align-self:start;margin-top:-4px}
+#foot .fcols{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:24px}
+#foot h4{margin:0 0 16px;font:700 18px/1 "PP NeueBit",monospace;letter-spacing:.08em;text-transform:uppercase;color:#6a6a6a}
+#foot ul{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+#foot li a{position:relative;font-size:14px;line-height:1.3;color:#bdbdbd;transition:color .2s,padding .25s}
+#foot li a::before{content:"";position:absolute;left:0;top:50%;width:5px;height:5px;margin-top:-3px;border-radius:50%;background:#D7FC4F;opacity:0;transform:scale(0);transition:opacity .2s,transform .25s}
+#foot li a:hover,#foot li a:focus-visible{color:#F5F5F5;padding-left:12px}
+#foot li a:hover::before,#foot li a:focus-visible::before{opacity:1;transform:none}
+#foot .ftag{margin:120px 0 0;font-size:clamp(40px,6vw,84px);line-height:1.02;letter-spacing:-.012em;max-width:16ch}
+#foot .fbar{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-top:96px;padding-bottom:40px}
+#foot .soc{display:flex;gap:8px}
+#foot .sq{position:relative;display:grid;place-items:center;width:36px;height:36px;border:1.5px solid #F5F5F5;color:#F5F5F5;overflow:hidden}
+#foot .sq canvas{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated}
+#foot .sq span{position:relative;display:grid}
+#foot .sq svg{width:15px;height:15px}
+#foot .legal{margin:0;text-align:right;font-size:12px;line-height:1.7;font-weight:400;letter-spacing:.03em;color:#6a6a6a}
+#foot .legal a{color:#9a9a9a;text-decoration:underline;text-underline-offset:2px}
+#foot .legal a:hover{color:#F5F5F5}
+#foot .fmark{--pad:clamp(16px,3vw,44px);margin-top:72px;padding:var(--pad);border-top:1px solid #1e1e1e}   /* the same space on every side of the logo */
+#foot .fmark canvas{display:block;width:100%}
+#foot .mpick{display:flex;align-items:center;gap:4px;font:700 16px/1 "PP NeueBit",monospace;letter-spacing:.08em;color:#6a6a6a}
+#foot .mpick span{margin-right:6px}
+#foot .mpick button{width:26px;height:26px;border:1px solid #333;background:none;color:#9a9a9a;font:inherit;cursor:pointer}
+#foot .mpick button[aria-pressed=true]{background:#F5F5F5;border-color:#F5F5F5;color:#000}
+#foot .mpick em{margin-left:8px;font-style:normal;color:#9a9a9a}
+@media(max-width:900px){#foot .ftop{grid-template-columns:minmax(0,1fr)}#foot .fcols{grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 24px}#foot .ftag{margin-top:88px}#foot .fbar{flex-direction:column;align-items:flex-start}#foot .legal{text-align:left}}
+
+/* ---------- latest ---------- */
+#latest{position:relative;z-index:0;max-width:1288px;margin:160px auto 0;padding:120px 16px 140px}
+#latest::before{content:"";position:absolute;top:0;bottom:0;left:calc(50% - 50vw);right:calc(50% - 50vw);background:#080808;z-index:-1}   /* a slightly lighter band behind the whole section */
+#latest>h2{margin:0;font-weight:400;font-size:clamp(28px,3.4vw,44px);line-height:1.04;letter-spacing:-.007em}
+#latest .lt-opt{margin-top:72px}
+#latest .tag{margin:0 0 16px;font:700 20px/1 "PP NeueBit",monospace;letter-spacing:.06em;color:#6a6a6a}
+#latest .kick{display:flex;align-items:center;gap:8px;margin:16px 0 8px;font:700 16px/1 "PP NeueBit",monospace;letter-spacing:.08em;text-transform:uppercase;color:#9a9a9a}
+#latest .kick i{width:8px;height:8px;border-radius:50%;flex:none}
+#latest h3{margin:0;font-weight:400;font-size:18px;line-height:1.3;letter-spacing:.008em;color:#F5F5F5}
+#latest .med{position:relative;overflow:hidden;background:#111}
+#latest .med img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+#latest .med canvas{position:absolute;inset:0;width:100%;height:100%;display:block;background:#000}
+#latest a:hover .med img{transform:scale(1.04)}
+.lock{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:22px;color:#F5F5F5}
+.lock b{font:700 40px/1 "PP NeueBit",monospace;letter-spacing:.05em}
+.lock span{width:1px;height:44px;background:rgba(245,245,245,.6)}
+.lock em{font-style:normal;font-size:28px;letter-spacing:.008em}
+/* A */
+.bento{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.bento .card{display:flex;flex-direction:column;padding:16px 16px 20px;background:#0c0c0c;border:1px solid #242424;transition:border-color .3s}
+.bento .card:hover{border-color:#4a4a4a}
+.bento .card .med{aspect-ratio:4/3}
+.bento .c-labs,.bento .c-ms{grid-column:span 2}
+.bento .c-labs .med,.bento .c-ms .med{aspect-ratio:16/7}
+.bento .c-mayo{grid-column:3/span 2;grid-row:1/span 2}
+.bento .c-mayo .med{flex:1;aspect-ratio:auto;min-height:260px}
+.bento .c-labs h3,.bento .c-mayo h3,.bento .c-ms h3{font-size:24px;line-height:1.2}
+.bento .c-ms h3{font-size:20px}
+/* B */
+.news{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);border:1px solid #242424}
+.news .feat{display:flex;flex-direction:column;border-right:1px solid #242424}
+.news .feat .med{flex:1;min-height:420px}
+.news .ftxt{padding:4px 24px 24px}
+.news .feat h3{font-size:28px;line-height:1.15;max-width:22ch}
+.news .list{display:flex;flex-direction:column}
+.news .row{flex:1;display:flex;flex-direction:column;padding:8px 24px 20px;border-bottom:1px solid #242424;transition:background .3s}
+.news .row:last-child{border-bottom:0}
+.news .row:hover{background:#101010}
+.news .feat{transition:background .3s}
+.news .feat:hover{background:#101010}
+.news .row h3{font-size:20px;line-height:1.25}
+.news .meta{display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:16px;font:700 15px/1 "PP NeueBit",monospace;letter-spacing:.08em;text-transform:uppercase;color:#6a6a6a}
+.news .meta i{font-size:18px;color:#F5F5F5;transition:transform .3s}
+.news .row:hover .meta i{transform:translateX(4px)}
+.rrow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
+.rrow .card{padding:16px 16px 20px;background:#0c0c0c;border:1px solid #242424}
+.rrow .card .med{aspect-ratio:16/10}
+/* C */
+.lt-list{margin-top:80px!important}
+.ihead{display:flex;align-items:center;justify-content:space-between;margin-bottom:40px}
+.ihead h3{font-size:28px!important;letter-spacing:-.002em}
+.ihead .more{position:relative;display:grid;place-items:center;height:36px;padding:0 16px;border:1.5px solid #F5F5F5;font-size:15px;color:#F5F5F5;overflow:hidden;white-space:nowrap}
+.ihead .more canvas{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated}
+.ihead .more span{position:relative}
+.index{border-top:1px solid #2a2a2a}
+.irow{display:grid;grid-template-columns:130px minmax(0,1fr) 150px 24px;align-items:center;gap:24px;padding:22px 0;border-bottom:1px solid #2a2a2a;transition:padding .3s}
+.irow .kick{margin:0}
+.irow h3{font-size:24px;line-height:1.2;color:#bdbdbd;transition:color .25s}
+.irow .meta{font:700 15px/1 "PP NeueBit",monospace;letter-spacing:.08em;text-transform:uppercase;color:#6a6a6a}
+.irow .rtag{text-align:right}
+.irow>i{font-size:20px;opacity:0;transform:translateX(-6px);transition:opacity .25s,transform .25s}
+.irow:hover{padding-left:12px}
+.irow:hover h3{color:#F5F5F5}
+.irow:hover>i{opacity:1;transform:none}
+.peek{position:fixed;left:0;top:0;width:280px;height:180px;pointer-events:none;z-index:20;opacity:0;transition:opacity .25s;background:#000}
+.peek.on{opacity:1}
+.peek>*{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0}
+.peek>.on{opacity:1}
+.peek .lock b{font-size:26px}.peek .lock em{font-size:18px}.peek .lock span{height:28px}
+/* test */
+.dtest{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.dtest figure{margin:0}
+.dtest .med{aspect-ratio:4/3}
+.dtest figcaption{margin-top:10px;font:700 16px/1 "PP NeueBit",monospace;letter-spacing:.08em;color:#9a9a9a}
+@media(max-width:900px){.bento{grid-template-columns:repeat(2,minmax(0,1fr))}.bento .c-mayo{grid-column:span 2;grid-row:auto}.news{grid-template-columns:minmax(0,1fr)}.news .feat{border-right:0;border-bottom:1px solid #242424}.news .feat .med{min-height:260px}.rrow,.dtest{grid-template-columns:repeat(2,minmax(0,1fr))}.irow{grid-template-columns:minmax(0,1fr) auto;gap:8px 16px}.irow .kick{grid-column:1/-1}.irow>i{display:none}.lock b{font-size:28px}.lock em{font-size:20px}}
+</style>
+<canvas id="c" aria-hidden="true"></canvas>
+<nav aria-label="Main">
+  <a class="logo" href="#"><b>SCALE</b></a>
+  <div class="links"><a href="#">Products</a><a href="#">Solutions</a><a href="labs.html">Research</a><a href="case.html">Resources</a></div>
+  <div class="acts"><a class="login" href="#"><canvas></canvas><span>Log in</span></a><a class="cta" href="#" id="cta"><canvas></canvas><span>Get started</span></a></div>
+</nav>
+<main></main>
+<span id="cue" class="material-symbols-outlined" aria-hidden="true">arrow_downward</span>
+<h1 id="h1">The data powering<br>the world’s most advanced AI.</h1>
+<section aria-label="Next section"><div id="pillars"><div class="pill"><p class="eye"><i aria-hidden="true" style="--dot:#D7FC4F"></i>DATA</p><h2>The world’s most important decisions need reliable AI systems.</h2><p class="sub">The models at the frontier run on Scale data. We source contributors with precision (25% have advanced degrees) and deliver at the bar frontier AI demands.</p><a class="more" href="#"><canvas></canvas><span class="wa">Explore Data Engine<i class="material-symbols-outlined ar" aria-hidden="true">arrow_forward</i></span></a></div><div class="pill"><p class="eye"><i aria-hidden="true" style="--dot:#5323F6"></i>APPLICATIONS</p><h2>AI systems that actually work.</h2><p class="sub">Most AI deployments in enterprise and government fail. We find the right use case, build the system, and own the outcome.</p><a class="more" href="#"><canvas></canvas><span class="wa">For Enterprise<i class="material-symbols-outlined ar" aria-hidden="true">arrow_forward</i></span></a></div></div><div id="orbit"><div class="ring" aria-hidden="true"><img src="media/orbit/o2.webp" alt="" loading="lazy" draggable="false"><img src="media/orbit/o3.webp" alt="" loading="lazy" draggable="false"><img src="media/orbit/o4.webp" alt="" loading="lazy" draggable="false"><img src="media/orbit/o5.webp" alt="" loading="lazy" draggable="false"><img src="media/orbit/o6.webp" alt="" loading="lazy" draggable="false"><img src="media/orbit/o9.webp" alt="" loading="lazy" draggable="false"><img src="media/orbit/o10.webp" alt="" loading="lazy" draggable="false"><img src="media/orbit/o11.webp" alt="" loading="lazy" draggable="false"></div><div class="mid"><h2>Artificial Intelligence<span class="word" aria-live="polite"><span>Healthcare</span></span></h2><a class="pbtn" href="#"><canvas></canvas><span class="wa">Get started<i class="material-symbols-outlined ar" aria-hidden="true">arrow_forward</i></span></a></div></div><div id="clients"><h2>Trusted by the teams building AI</h2>
+<ul><li><img src="logos/google.svg" alt="Google" style="height:30px"></li><li><img src="logos/microsoft.svg" alt="Microsoft" style="height:26px"></li><li><img src="logos/openai.svg" alt="OpenAI" style="height:28px"></li><li><img src="logos/nvidia.svg" alt="NVIDIA" style="height:26px"></li><li><img src="logos/anthropic.svg" alt="Anthropic" style="height:16px"></li><li><img src="logos/tesla.svg" alt="Tesla" style="height:15px"></li><li><img src="logos/general-motors.svg" alt="General Motors" style="height:36px"></li><li><img src="logos/dell.svg" alt="Dell Technologies" style="height:20px"></li></ul></div>
+<div class="stx sC lab-scramble" data-lab="scramble"><div class="stage"><div class="ph"><img src="media/hw1.webp" alt="" class="on" loading="lazy"><img src="media/hw2.webp" alt="" class="" loading="lazy"><img src="media/hw3.webp" alt="" class="" loading="lazy"><img src="media/hw4.webp" alt="" class="" loading="lazy"></div><div class="inner"><div class="hero-num"><div class="odo" aria-live="polite" role="img"></div><div class="lab" aria-hidden="true"></div></div><ol class="h seg"><li><button data-i="0" aria-pressed="true"><b>15B</b><span>Human decisions to train AI models</span><i></i></button></li><li><button data-i="1" aria-pressed="false"><b>$1.25B</b><span>Paid to contributors globally</span><i></i></button></li><li><button data-i="2" aria-pressed="false"><b>150+</b><span>Countries with contributors</span><i></i></button></li><li><button data-i="3" aria-pressed="false"><b>100,000+</b><span>Contributors worldwide</span><i></i></button></li></ol></div></div></div><div id="bench"><h2>We set the benchmark for what’s possible with AI</h2><div class="cards"><article class="card"><svg class="ico" data-icon="tComet" viewBox="0 0 80 60" style="--a:#5323F6;--b:#76FBE7" aria-hidden="true"></svg><h3>10 years powering the world’s biggest AI breakthroughs.</h3><p>Since 2016, we’ve been at the forefront, from autonomous vehicles to frontier models solving the world’s hardest problems.</p><a class="more" href="#"><canvas></canvas><span>Learn more</span></a></article><article class="card"><svg class="ico" data-icon="bars" viewBox="0 0 80 60" style="--a:#ED5423;--b:#FFFA50" aria-hidden="true"></svg><h3>The standard every frontier model is measured against.</h3><p>Our leaderboards run private benchmarks for the most ambitious AI companies to improve model capabilities.</p><a class="more" href="#"><canvas></canvas><span>Learn more</span></a></article><article class="card"><svg class="ico" data-icon="layFlip" viewBox="0 0 80 60" style="--a:#EB40F7;--b:#D7FC4F;--c:#F5F5F5" aria-hidden="true"></svg><h3>Behind the model. Behind the mission. Behind it all.</h3><p>Only Scale has the frontier research, world’s best data, and deployment experience to build AI that works in the real world.</p><a class="more" href="#"><canvas></canvas><span>Learn more</span></a></article></div></div><div id="latest"><h2>From the lab to the real world.<br>The latest from Scale.</h2><div class="lt-opt"><div class="news"><a class="feat" href="#"><div class="med"><img src="media/latest/robot.webp" alt="" loading="lazy"></div><div class="ftxt"><p class="kick"><i style="background:#FFFA50"></i>Product</p><h3>Expanding Our Data Engine for Physical AI</h3></div></a><div class="list"><a class="row" href="#"><p class="kick"><i style="background:#76FBE7"></i>Partnership</p><h3>Mayo Clinic + Scale: Reliable AI for Better Healthcare</h3><span class="meta">Dec 12, 2026<i class="material-symbols-outlined" aria-hidden="true">arrow_forward</i></span></a><a class="row" href="#"><p class="kick"><i style="background:#5323F6"></i>Public sector</p><h3>The Next Phase of U.S. AI Policy: Governance, Implementation, and Global Leadership</h3><span class="meta">Dec 4, 2026<i class="material-symbols-outlined" aria-hidden="true">arrow_forward</i></span></a><a class="row" href="#"><p class="kick"><i style="background:#EB40F7"></i>Company</p><h3>MCIT &amp; Scale AI: Paving the Way for Qatar’s Digital Future</h3><span class="meta">Nov 28, 2026<i class="material-symbols-outlined" aria-hidden="true">arrow_forward</i></span></a></div></div></div><div class="lt-opt lt-list"><div class="ihead"><h3>Research</h3><a class="more" href="labs.html"><canvas></canvas><span class="wa">All research<i class="material-symbols-outlined ar" aria-hidden="true">arrow_forward</i></span></a></div><div class="index"><a class="irow" href="#" data-th="d:media/orbit/o9.webp"><span class="meta">Dec 9, 2026</span><h3>SWE-Bench Pro: Raising the Bar for Agentic Coding</h3><span class="meta rtag">Benchmarks</span><i class="material-symbols-outlined" aria-hidden="true">arrow_forward</i></a><a class="irow" href="#" data-th="d:media/latest/robot.webp"><span class="meta">Nov 24, 2026</span><h3>Teaching robots to handle the unexpected</h3><span class="meta rtag">Robotics</span><i class="material-symbols-outlined" aria-hidden="true">arrow_forward</i></a><a class="irow" href="#" data-th="d:media/orbit/o3.webp"><span class="meta">Nov 17, 2026</span><h3>Frontier Leaderboards: the December update</h3><span class="meta rtag">Leaderboards</span><i class="material-symbols-outlined" aria-hidden="true">arrow_forward</i></a><a class="irow" href="#" data-th="d:media/orbit/o4.webp"><span class="meta">Nov 6, 2026</span><h3>Measuring reasoning in long-horizon agents</h3><span class="meta rtag">Agents</span><i class="material-symbols-outlined" aria-hidden="true">arrow_forward</i></a><a class="irow" href="#" data-th="d:media/orbit/o6.webp"><span class="meta">Oct 29, 2026</span><h3>Human feedback at scale: what 15B decisions taught us</h3><span class="meta rtag">Human data</span><i class="material-symbols-outlined" aria-hidden="true">arrow_forward</i></a></div><div class="peek" aria-hidden="true"></div></div></div></section>
+<footer id="foot"><div class="fwrap"><div class="ftop"><a class="flogo" href="#" aria-label="Scale home">SCALE</a><div class="fcols" role="navigation" aria-label="Footer"><div><h4>Products</h4><ul><li><a href="#">Scale Data Engine</a></li><li><a href="#">Scale GenAI Portfolio</a></li><li><a href="#">Scale Donovan</a></li></ul></div><div><h4>Solutions</h4><ul><li><a href="#">Enterprise</a></li><li><a href="#">Insurance</a></li><li><a href="#">Healthcare</a></li><li><a href="#">National Security</a></li><li><a href="#">US Public Sector</a></li><li><a href="#">Global Public Sector</a></li></ul></div><div><h4>Resources</h4><ul><li><a href="#">Blog</a></li><li><a href="#">Contact Us</a></li><li><a href="#">Events</a></li><li><a href="#">Partnerships</a></li><li><a href="#">Data Partnerships</a></li><li><a href="#">Documentation</a></li><li><a href="#">Brand Guidelines</a></li></ul></div><div><h4>Research</h4><ul><li><a href="#">Research Papers</a></li><li><a href="#">Frontier Leaderboards</a></li><li><a href="#">Labs</a></li><li><a href="#">Research Blog</a></li><li><a href="#">Research Careers</a></li></ul></div><div><h4>Company</h4><ul><li><a href="#">About</a></li><li><a href="#">Careers</a></li><li><a href="#">Security</a></li><li><a href="#">Terms</a></li><li><a href="#">Privacy</a></li><li><a href="#">Modern Slavery Statement</a></li></ul></div></div></div><div class="fbar"><div class="soc"><a class="sq" href="#" aria-label="LinkedIn"><canvas></canvas><span><svg viewBox="60 60 336 336" aria-hidden="true"><g fill="currentColor"><path d="M107.255,69.215c20.873,0.017,38.088,17.257,38.043,38.234c-0.05,21.965-18.278,38.52-38.3,38.043c-20.308,0.411-38.155-16.551-38.151-38.188C68.847,86.319,86.129,69.199,107.255,69.215z"/><path d="M129.431,386.471H84.71c-5.804,0-10.509-4.705-10.509-10.509V185.18c0-5.804,4.705-10.509,10.509-10.509h44.721c5.804,0,10.509,4.705,10.509,10.509v190.783C139.939,381.766,135.235,386.471,129.431,386.471z"/><path d="M386.884,241.682c0-39.996-32.423-72.42-72.42-72.42h-11.47c-21.882,0-41.214,10.918-52.842,27.606c-1.268,1.819-2.442,3.708-3.52,5.658c-0.373-0.056-0.594-0.085-0.599-0.075v-23.418c0-2.409-1.953-4.363-4.363-4.363h-55.795c-2.409,0-4.363,1.953-4.363,4.363V382.11c0,2.409,1.952,4.362,4.361,4.363l57.011,0.014c2.41,0.001,4.364-1.953,4.364-4.363V264.801c0-20.28,16.175-37.119,36.454-37.348c10.352-0.117,19.737,4.031,26.501,10.799c6.675,6.671,10.802,15.895,10.802,26.079v117.808c0,2.409,1.953,4.362,4.361,4.363l57.152,0.014c2.41,0.001,4.364-1.953,4.364-4.363V241.682z"/></g></svg></span></a><a class="sq" href="#" aria-label="X"><canvas></canvas><span><svg viewBox="0 0 300 271" aria-hidden="true"><path fill="currentColor" d="m236 0h46l-101 115 118 156h-92.6l-72.5-94.8-83 94.8h-46l107-123-113-148h94.9l65.5 86.6zm-16.1 244h25.5l-165-218h-27.4z"/></svg></span></a></div><p class="legal">Manage your <a href="#">cookie preferences</a><br>Copyright © 2026 Scale AI, Inc. All rights reserved <a href="#">Terms of use</a> &amp; <a href="#">Privacy policy</a></p></div></div></footer>
+<canvas id="band" aria-hidden="true" hidden></canvas>
+<canvas id="fx" aria-hidden="true" hidden></canvas>
+<div id="imo" role="group" aria-label="Image exit style" hidden><span>IMAGE OUT</span></div>
+<div id="edge" role="group" aria-label="Top edge style" hidden><span>TOP EDGE</span></div>
+<div id="modes" role="group" aria-label="Scroll exit style" hidden><span>EXIT</span></div>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const B=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5];
+const C={green:'#D7FC4F',blue:'#5323F6',yellow:'#FFFA50',black:'#000000',pink:'#EB40F7',teal:'#76FBE7',red:'#ED5423',white:'#F5F5F5'};
+
+/* ---------- dotted video background ---------- */
+const RAMP=['',C.blue,C.red,C.pink,C.teal,C.green,C.yellow,C.white],N=RAMP.length;
+const S={radius:110,heat:68,trail:100,gap:7,bright:52};
+const mkSpr=d=>RAMP.map(c=>{if(!c)return null;const s=document.createElement('canvas');s.width=s.height=Math.max(2,d);const x=s.getContext('2d');x.fillStyle=c;x.beginPath();x.arc(s.width/2,s.width/2,s.width/2-.25,0,7);x.fill();return s});
+const SPR=mkSpr(64);   // big sprites for the stats/other canvases
+let HSPR=null,HD=0;    // hero sprites at exact device-pixel size
+const cv=$('c'),ctx=cv.getContext('2d');
+const smp=document.createElement('canvas'),sx=smp.getContext('2d',{willReadFrequently:true});
+const vid=Object.assign(document.createElement('video'),{muted:true,loop:true,playsInline:true,autoplay:true,preload:'auto',src:'media/hands.mp4'});
+let W=0,H=0,dpr=1,cols=0,rows=0,g=6,lo=0,hi=1,lastT=-1,base,dth,heat,rnd,rnd2,prog=0,secOff=0,dirty=true,heatOn=0,lastPX=-1,lastPY=-1,lastStyle='',heroOn=true;
+const ptr={x:-1e4,y:-1e4,on:false,touch:false};let tPrev=performance.now();
+
+function build(){
+  W=innerWidth;H=innerHeight;dpr=Math.min(2,devicePixelRatio||1);cv.width=W*dpr;cv.height=H*dpr;
+  g=W<820?S.gap/1.3:S.gap;cols=Math.ceil(W/g)+1;rows=Math.ceil(H/g)+1;const n=cols*rows;
+  base=new Float32Array(n);dth=new Float32Array(n);heat=new Float32Array(n);rnd=new Float32Array(n);rnd2=new Float32Array(n);
+  for(let i=0;i<n;i++){const x=i%cols,y=(i/cols)|0;dth[i]=B[(y&3)*4+(x&3)]/16-.47;rnd[i]=Math.random();rnd2[i]=Math.random()}
+  smp.width=cols;smp.height=rows;lastT=-1;sample(true);
+  HD=Math.round(g*.84*dpr);HSPR=mkSpr(HD);secOff=document.querySelector('section').offsetTop;dirty=true;
+}
+function sample(first){
+  const iw=vid.videoWidth,ih=vid.videoHeight;if(!iw)return;
+  const s=Math.max(cols/iw,rows/ih),dw=iw*s,dh=ih*s;
+  sx.drawImage(vid,(cols-dw)/2,(rows-dh)/2,dw,dh);
+  const d=sx.getImageData(0,0,cols,rows).data,n=cols*rows,hist=new Uint32Array(64);
+  for(let i=0;i<n;i++){const L=(.2126*d[i*4]+.7152*d[i*4+1]+.0722*d[i*4+2])/255;base[i]=L;hist[Math.min(63,L*64|0)]++}
+  let c=0,pl=0,ph=63;for(let k=0;k<64;k++){c+=hist[k];if(c<n*.04)pl=k+1;if(c<n*.985)ph=k+1}
+  const a=pl/64,b=Math.max(a+.2,(ph+1)/64),m=first?1:.08;lo+=(a-lo)*m;hi+=(b-hi)*m;
+  const r=hi-lo;for(let i=0;i<n;i++){const t=(base[i]-lo)/r;base[i]=t<0?0:t>1?1:t}
+}
+function frame(now){
+  requestAnimationFrame(frame);
+  const dt=Math.min(.05,(now-tPrev)/1000);tPrev=now;
+  const target=Math.min(1,Math.max(0,scrollY/(innerHeight*1.5)));   // fades a little later
+  prog+=(target-prog)*(reduce?1:Math.min(1,dt*7));if(Math.abs(target-prog)<1e-4)prog=target;
+  const P=prog,lift0=scrollY*.55;
+  // headline + arrow: only touch the DOM when the values actually change
+  const st=(lift0*.9).toFixed(1)+'|'+Math.max(0,1-P*1.9).toFixed(3)+'|'+Math.max(0,1-P*8).toFixed(3)+'|'+Math.min(14,P*26).toFixed(1);
+  if(st!==lastStyle){lastStyle=st;const[ty,op,co,bl]=st.split('|');const hh=$('h1');hh.style.transform=`translate(-50%,calc(-50% - ${ty}px))`;hh.style.opacity=op;hh.style.filter=+bl?`blur(${bl}px)`:'';$('cue').style.opacity=co}
+  // once the hero has gone, stop drawing and pause the video entirely
+  const on=P<.98;if(on!==heroOn){heroOn=on;cv.style.visibility=on?'visible':'hidden';on?vid.play().catch(()=>{}):vid.pause();dirty=true}
+  if(!on)return;
+  if(vid.readyState>=2&&vid.currentTime!==lastT){lastT=vid.currentTime;sample(false);dirty=true}
+  const px=ptr.on?ptr.x:-1e4,py=ptr.on?ptr.y:-1e4;
+  if(px!==lastPX||py!==lastPY){lastPX=px;lastPY=py;dirty=true}
+  if(P!==target||heatOn)dirty=true;
+  if(!dirty)return;            // nothing changed: skip the frame
+  dirty=false;
+  const R=S.radius*(ptr.touch?.7:1),R2=R*R,hk=S.heat/100*dt*(ptr.touch?5:9),decay=Math.exp(-dt/(.05+S.trail/100*(ptr.touch?.45:.7))),br=S.bright/100*.92,tt=now/1000;
+  ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle='#000';ctx.fillRect(0,0,cv.width,cv.height);
+  const half=g/2,ccx=W/2,ccy=H*.47,secTop=secOff-scrollY,FE=90,hd=HD/2,dim=P*.9;
+  // only rows that can still be on screen above the next section
+  const yMax=Math.min(rows,Math.ceil((secTop+lift0+g)/g));
+  let hot=0;
+  for(let y=0;y<yMax;y++){const cy=y*g+half;let i=y*cols;
+    for(let x=0;x<cols;x++,i++){const cx=x*g+half;
+      let h=heat[i];
+      if(h||(cx-px)*(cx-px)+(cy-py)*(cy-py)<R2){
+        h*=decay;const dx=cx-px,dy=cy-py,d2=dx*dx+dy*dy;if(d2<R2){const f=1-Math.sqrt(d2)/R;h+=f*f*hk}
+        h=h>1?1:h<.002?0:h;heat[i]=h;if(h)hot++}
+      let X=cx,Y=cy,lift=-dim;
+      if(P>0){
+        const ex=(cx-ccx)/W,ey=(cy-ccy)/H;
+        const q=(P*1.75-(.72-Math.sqrt(ex*ex+ey*ey)*1.1)*.7-rnd[i]*.42)/.5;
+        if(q>=1)continue;
+        if(q>0){const e=q*q*(3-2*q),d0=Math.hypot(cx-ccx,cy-ccy),ang=Math.atan2(ey,ex)+e*(2.2+rnd2[i]*2.4),dist=d0*(1+e*(.4+rnd[i]*.7));
+          X=ccx+Math.cos(ang)*dist+Math.sin(tt*1.7+rnd2[i]*9)*e*10;Y=ccy+Math.sin(ang)*dist-e**1.5*H*(.45+rnd2[i]*.4);
+          lift+=Math.sin(e*Math.PI)*.3-e*1.7}
+      }
+      const Yd=Y-lift0;if(Yd>secTop-FE){if(Yd>=secTop)continue;const f=(Yd-(secTop-FE))/FE;if(rnd2[i]<f*f*1.05)continue}
+      let k=((base[i]*br+(h+lift)*.5+dth[i]*.17)*N)|0;if(k<1)continue;if(k>=N)k=N-1;
+      ctx.drawImage(HSPR[k],(X*dpr-hd)|0,(Yd*dpr-hd)|0)}}
+  heatOn=hot;
+}
+addEventListener('pointermove',e=>{ptr.x=e.clientX;ptr.y=e.clientY;ptr.touch=e.pointerType==='touch';ptr.on=true});
+addEventListener('pointerdown',e=>{if(e.pointerType!=='touch')return;ptr.x=e.clientX;ptr.y=e.clientY;ptr.touch=true;ptr.on=true});
+['pointerup','pointercancel'].forEach(t=>addEventListener(t,e=>{if(e.pointerType==='touch')ptr.on=false}));
+document.documentElement.addEventListener('pointerleave',()=>ptr.on=false);
+let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(build,120)});
+addEventListener('scroll',()=>{dirty=true},{passive:true});
+vid.addEventListener('loadeddata',()=>{sample(true);vid.play().catch(()=>{})});
+build();requestAnimationFrame(frame);
+
+/* ---------- exit style picker ---------- */
+const MODES=[['gfade','Galaxy fade'],['galaxy','Galaxy'],['rise','1 Rise'],['sway','2 Sway'],['columns','3 Columns'],['wave','4 Wave'],['centre','5 Centre out'],['loops','6 Loops'],['fan','7 Fan'],['bubbles','8 Bubbles'],['dissolve','9 Dissolve'],['peel','10 Peel'],['hole','Black hole'],['twin','Twin vortex'],['tornado','Tornado']];
+const SIMPLE=new Set(['rise','sway','columns','wave','centre','loops','fan','bubbles','dissolve','peel']);
+let MODE='gfade';   // locked in; the picker is hidden for now
+const mb=$('modes');
+const drawModes=()=>{mb.querySelectorAll('button').forEach(b=>b.remove());
+  mb.insertAdjacentHTML('beforeend',MODES.map(([k,n])=>`<button data-mode="${k}" aria-pressed="${MODE===k}">${n}</button>`).join(''))};
+mb.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;MODE=b.dataset.mode;drawModes();try{localStorage.setItem('scale-exit2',MODE)}catch(e){}});
+drawModes();
+
+/* ---------- pixel top edge: content breaks into pixels as it nears the top of the window ---------- */
+const band=$('band'),bxx=band.getContext('2d'),cap=$('cap'),EH=84;
+const EDGES=[['pix','Pixels'],['dots','Palette dots'],['off','Off']];
+let EDGE='off',   // top-edge experiment switched off
+   sdata=null,sw2=0,sh2=0;
+function loadSample(){const c=document.createElement('canvas');sw2=1100;sh2=Math.round(sw2*cap.naturalHeight/cap.naturalWidth);c.width=sw2;c.height=sh2;
+  const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(cap,0,0,sw2,sh2);sdata=x.getImageData(0,0,sw2,sh2).data}
+if(cap)cap.complete&&cap.naturalWidth?loadSample():cap.addEventListener('load',loadSample);
+let bw=0;
+function drawBand(){
+  const w=innerWidth;if(bw!==w||band.height!==EH*dpr){bw=w;band.width=w*dpr;band.height=EH*dpr}
+  bxx.setTransform(dpr,0,0,dpr,0,0);bxx.clearRect(0,0,w,EH);
+  if(EDGE==='off'||!sdata||!cap)return;
+  const r=cap.getBoundingClientRect();if(r.top>=EH||r.bottom<=0)return;
+  // hide the real image under the band, then rebuild it as pixels
+  const x0=Math.max(0,r.left),x1=Math.min(w,r.right),y1=Math.min(EH,r.bottom),y0=Math.max(0,r.top);
+  bxx.save();bxx.beginPath();bxx.roundRect(r.left,r.top,r.width,r.height,14);bxx.clip();
+  bxx.fillStyle='#000';bxx.fillRect(x0,y0,x1-x0,y1-y0);
+  if(EDGE==='dots'){   // let the real photo show through at the bottom of the band, fading to black upwards
+    bxx.drawImage(cap,r.left,r.top,r.width,r.height);
+    const gr=bxx.createLinearGradient(0,EH,0,EH*.3);gr.addColorStop(0,'rgba(0,0,0,0)');gr.addColorStop(1,'#000');
+    bxx.fillStyle=gr;bxx.fillRect(x0,y0,x1-x0,y1-y0);
+  }
+  // same grid, dot size and palette as the hero; dots get sparser towards the very top
+  const half=g/2,dot=g*.42;
+  for(let yy=0;yy*g<EH;yy++){const cy=yy*g+half,t=cy/EH;if(cy<r.top||cy>r.bottom)continue;
+    for(let xx=Math.max(0,Math.floor(r.left/g));xx*g<x1;xx++){const cx=xx*g+half;if(cx<r.left||cx>r.right)continue;
+      const th=(B[(yy&3)*4+(xx&3)]+.5)/16;
+      if(th>t**.7*1.1)continue;                    // thin out at the top
+      if(th<(t-.62)*2.6)continue;                  // and near the bottom, where the photo takes over
+      const ix=Math.min(sw2-1,((cx-r.left)/r.width*sw2)|0),iy=Math.min(sh2-1,((cy-r.top)/r.height*sh2)|0),k=(iy*sw2+ix)*4;
+      const L=(.2126*sdata[k]+.7152*sdata[k+1]+.0722*sdata[k+2])/255;
+      let kk=((L*.8+(th-.5)*.17)*N)|0;if(kk<1)kk=1;if(kk>=N)kk=N-1;
+      bxx.drawImage(SPR[kk],cx-dot,cy-dot,dot*2,dot*2)}}
+  bxx.restore();
+}
+const eb=$('edge');
+const drawEdges=()=>{eb.querySelectorAll('button').forEach(b=>b.remove());eb.insertAdjacentHTML('beforeend',EDGES.map(([k,n])=>`<button data-edge="${k}" aria-pressed="${EDGE===k}">${n}</button>`).join(''))};
+eb.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;EDGE=b.dataset.edge;drawEdges()});
+drawEdges();
+
+/* ---------- image exits: ten ways for the photo to leave as it scrolls up ---------- */
+const fx=$('fx'),fc=fx.getContext('2d');
+const IMODES=[['develop','1 Reverse develop'],['dither','2 Dither out'],['sweep','3 Button sweep'],['scan','4 Scan to data'],['numbers','5 Number rain'],['step','6 Pixel step-down'],['peel','7 Column peel'],['erase','8 Cursor erase'],['bleed','9 Colour bleed'],['shutter','10 Shutter']];
+let IM='dither';try{IM=localStorage.getItem('scale-imgout2')||IM}catch(e){}
+let c6=0,rg6=null,cov=null,covD=null,cw=0,chh=0,palC=null,covKey='',emask=null,ecols=0,colR=null,NUM=null,numKey='',stepC=null;
+const hh=(i,j)=>{let n=i*374761393+j*668265263;n=(n^(n>>>13))*1274126177;return((n^(n>>>16))>>>0)/4294967295};
+const bay=(i,j)=>(B[(j&3)*4+(i&3)]+.5)/16;
+const clamp=(v)=>v<0?0:v>1?1:v;
+const lumAt=(x,y)=>{x=Math.min(cw-1,Math.max(0,x|0));y=Math.min(chh-1,Math.max(0,y|0));const k=(y*cw+x)*4;return(.2126*covD[k]+.7152*covD[k+1]+.0722*covD[k+2])/255};
+const kOf=(L,th,lift)=>{let k=((L*.95+lift+(th-.5)*.17)*N)|0;return k<1?0:k>=N?N-1:k};
+function buildCov(r){
+  const key=[r.width|0,r.height|0,dpr].join();if(key===covKey)return;covKey=key;
+  cw=Math.round(r.width*dpr);chh=Math.round(r.height*dpr);
+  cov=document.createElement('canvas');cov.width=cw;cov.height=chh;
+  const x=cov.getContext('2d',{willReadFrequently:true}),iw=cap.naturalWidth,ih=cap.naturalHeight,sc=Math.max(cw/iw,chh/ih),dw=iw*sc,dh=ih*sc;
+  x.imageSmoothingQuality='high';x.drawImage(cap,(cw-dw)/2,(chh-dh)*.4,dw,dh);covD=x.getImageData(0,0,cw,chh).data;
+  // palette version of the photo for "colour bleed": 3px dithered blocks on the brand ramp
+  palC=document.createElement('canvas');palC.width=cw;palC.height=chh;const p2=palC.getContext('2d'),bs=Math.max(2,Math.round(3*dpr));
+  for(let y=0,j=0;y<chh;y+=bs,j++)for(let xx=0,i=0;xx<cw;xx+=bs,i++){const k=kOf(lumAt(xx+bs/2,y+bs/2),bay(i,j),.05);p2.fillStyle=k?RAMP[k]:'#000';p2.fillRect(xx,y,bs,bs)}
+  ecols=Math.ceil(r.width/7)+1;emask=new Float32Array(ecols*(Math.ceil(r.height/7)+1));
+  colR=Float32Array.from({length:ecols+8},()=>Math.random());
+  c6=Math.ceil(r.width/6)+1;rg6=Float32Array.from({length:c6*(Math.ceil(r.height/6)+1)},()=>Math.random());
+  stepC=document.createElement('canvas');
+}
+function buildNums(G){
+  const key=G+'|'+dpr+'|'+document.fonts.check('800 12px "JetBrains Mono"');if(key===numKey)return;numKey=key;
+  const c=document.createElement('canvas'),z=G*dpr;c.width=z*10;c.height=z*N;const x=c.getContext('2d');
+  x.font=`800 ${z*1.05}px "JetBrains Mono", ui-monospace, monospace`;x.textAlign='center';x.textBaseline='middle';
+  RAMP.forEach((col,k)=>{if(!col)return;x.fillStyle=col;for(let d=0;d<10;d++)x.fillText(d,d*z+z/2,k*z+z/2+z*.04)});
+  NUM=c;
+}
+document.fonts?.load('800 12px "JetBrains Mono"').then(()=>numKey='',()=>{});
+function drawImgFx(now){
+  const w=innerWidth,h=innerHeight;if(fx.width!==w*dpr||fx.height!==h*dpr){fx.width=w*dpr;fx.height=h*dpr}
+  fc.setTransform(1,0,0,1,0,0);fc.clearRect(0,0,fx.width,fx.height);
+  if(!cap||!cap.naturalWidth)return;   // photo removed for now
+  cap.style.visibility='hidden';
+  const r=cap.getBoundingClientRect();if(r.bottom<=0||r.top>=h)return;
+  buildCov(r);
+  const tt=now/1000;
+  fc.setTransform(dpr,0,0,dpr,0,0);fc.save();fc.beginPath();fc.rect(r.left,r.top,r.width,r.height);fc.clip();
+  fc.drawImage(cov,r.left,r.top,r.width,r.height);
+  const dots=[];
+  // everything happens in a thin strip at the top of the window
+  const Z=80,pY=y=>clamp((Z-y)/Z)**1.8;   // gradual: barely anything at 80px, most of it right at the top
+  const cells=(G,fn)=>{const j0=Math.max(0,Math.floor(-r.top/G)),j1=Math.min(Math.ceil(r.height/G),Math.ceil((Z-r.top)/G)),ic=Math.ceil(r.width/G);
+    for(let j=j0;j<j1;j++)for(let i=0;i<ic;i++)fn(i,j,r.left+i*G,r.top+j*G)};
+  const L=(sx2,sy2)=>lumAt((sx2-r.left)*dpr,(sy2-r.top)*dpr);
+  const black=(x,y,G)=>{fc.fillStyle='#000';fc.fillRect(x,y,G,G)};
+  switch(IM){
+    case 'develop':cells(7,(i,j,x,y)=>{const p=pY(y+3.5),th=bay(i,j);if(p<=0||p<th*.5)return;black(x,y,7);
+      const e=clamp((p-.5)*2);if(e>=1)return;const hr=hh(i,j),cx=x+3.5,cy=y+3.5,k=kOf(L(cx,cy),th,Math.sin(e*Math.PI)*.3-e*1.4);if(!k)return;
+      dots.push([k,cx+Math.sin(tt*1.7+hr*9)*e*6,cy-e*Z*.5*(.5+hr),7])});break;
+    case 'dither':cells(6,(i,j,x,y)=>{if(rg6[j*c6+i]<pY(y+3)*1.04)black(x,y,6)});break;   // random order, so no repeating pattern
+    case 'sweep':cells(6,(i,j,x,y)=>{const q=clamp(pY(y+3)*1.25-colR[i%colR.length]*.3);if(q<=0)return;if(q>.62){black(x,y,6);return}
+      const ph=q/.62,pr=SEQ[Math.min(SEQ.length-1,(ph*SEQ.length)|0)],th=bay(i,j);if(th>ph*1.3)return;fc.fillStyle=th<ph*.6?pr[1]:pr[0];fc.fillRect(x,y,6,6)});break;
+    case 'scan':cells(7,(i,j,x,y)=>{const p=pY(y+3.5);if(p<=0)return;black(x,y,7);const th=bay(i,j),k=kOf(L(x+3.5,y+3.5),th,-p*.9);if(k)dots.push([k,x+3.5,y+3.5,7])});
+      if(r.top<Z&&r.bottom>Z){fc.fillStyle=C.green;fc.fillRect(r.left,Z-1,r.width,2)}break;
+    case 'numbers':buildNums(10);cells(10,(i,j,x,y)=>{const p=pY(y+5),th=bay(i,j);if(p<=0||p<th*.45)return;black(x,y,10);
+      const lum=L(x+5,y+5),k=kOf(lum,th,-p*.8);if(!k)return;dots.push([k,x,y-p*8,10,Math.min(9,lum*10|0)])});break;
+    case 'step':{let y=Math.min(Z,r.bottom),row=0;
+      while(y>Math.max(0,r.top)){const p=pY(y),b=Math.max(2,Math.round(2+p**1.2*14)),ya=y-b;
+        for(let x=r.left,col=0;x<r.right;x+=b,col++){const th=bay(col,row);if(p>.78&&th<(p-.78)/.22*1.06){black(x,ya,b);continue}
+          const cx=x+b/2,cy=ya+b/2,xx=Math.min(cw-1,Math.max(0,((cx-r.left)*dpr)|0)),yy=Math.min(chh-1,Math.max(0,((cy-r.top)*dpr)|0)),k4=(yy*cw+xx)*4;
+          if(p>.5){const k=kOf((.2126*covD[k4]+.7152*covD[k4+1]+.0722*covD[k4+2])/255,th,.05);fc.fillStyle=k?RAMP[k]:'#000'}
+          else fc.fillStyle=`rgb(${covD[k4]},${covD[k4+1]},${covD[k4+2]})`;
+          fc.fillRect(x,ya,b,b)}
+        y=ya;row++}
+      break}
+    case 'peel':cells(7,(i,j,x,y)=>{const q=clamp(pY(y+3.5)*1.6-colR[i]*.6);if(q<=0)return;black(x,y,7);if(q>=1)return;
+      fc.globalAlpha=1-q;fc.drawImage(cov,i*7*dpr,j*7*dpr,7*dpr,7*dpr,x,y-q*18,7,7);fc.globalAlpha=1});break;
+    case 'erase':{const R2=90*90;
+      const j0=Math.max(0,Math.floor(-r.top/7)),j1=Math.min(Math.ceil(r.height/7),Math.ceil((h-r.top)/7)),ic=Math.ceil(r.width/7);
+      for(let j=j0;j<j1;j++)for(let i=0;i<ic;i++){const x=r.left+i*7,y=r.top+j*7,m=j*ecols+i,cx=x+3.5,cy=y+3.5;
+        if(ptr.on){const dx=cx-ptr.x,dy=cy-ptr.y;if(dx*dx+dy*dy<R2)emask[m]=Math.min(1,emask[m]+.18)}
+        const p=pY(cy),eff=Math.max(emask[m],p),th=bay(i,j);if(th>=eff*1.2)continue;black(x,y,7);
+        const k=kOf(L(cx,cy),th,.08-p*.9);if(k)dots.push([k,cx,cy,7])}
+      break}
+    case 'bleed':cells(6,(i,j,x,y)=>{const p=pY(y+3),th=bay(i,j);if(p<=0)return;
+      if(p>.5&&th<(p-.5)*2.1){black(x,y,6);return}
+      if(th<p*2){fc.drawImage(palC,(x-r.left)*dpr,(y-r.top)*dpr,6*dpr,6*dpr,x,y,6,6)}});break;
+    case 'shutter':for(let j=Math.max(0,Math.floor(-r.top/7));j*7<r.height&&r.top+j*7<Z;j++){const y=r.top+j*7,p=pY(y+3.5);
+      if(p>(j&1?.3:.6)){fc.fillStyle='#000';fc.fillRect(r.left,y,r.width,7)}
+      else if(p>(j&1?.15:.45)){fc.fillStyle='#000';fc.fillRect(r.left,y,r.width,7);for(let i=0;i*7<r.width;i++){const cx=r.left+i*7+3.5,k=kOf(L(cx,y+3.5),bay(i,j),.1);if(k)dots.push([k,cx,y+3.5,7])}}}
+      break;
+  }
+  for(const d of dots){if(d.length===5){const z=10*dpr;fc.drawImage(NUM,d[4]*z,d[0]*z,z,z,d[1],d[2],10,10)}
+    else{const rr=d[3]*.42;fc.drawImage(SPR[d[0]],d[1]-rr,d[2]-rr,rr*2,rr*2)}}
+  fc.restore();
+}
+const imo=$('imo');
+const drawIm=()=>{imo.querySelectorAll('button').forEach(b=>b.remove());imo.insertAdjacentHTML('beforeend',IMODES.map(([k,n])=>`<button data-im="${k}" aria-pressed="${IM===k}">${n}</button>`).join(''))};
+imo.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;IM=b.dataset.im;emask&&emask.fill(0);drawIm();try{localStorage.setItem('scale-imgout2',IM)}catch(e){}});
+drawIm();
+
+/* ---------- stats: one big number that ticks up/down from stat to stat, like an odometer ---------- */
+const odoBlock=(box,onShow)=>{
+const odo=box.querySelector('.odo'),btns=[...box.querySelectorAll('button')];
+const VALS=btns.map(b=>b.querySelector('b').textContent),HOLD=3400;
+const CH=[' ','$','0','1','2','3','4','5','6','7','8','9',',','.','B','+','s'];   // every slot rolls through this list
+const mctx=document.createElement('canvas').getContext('2d');let EM={};
+const measure=()=>{mctx.font='700 100px "PP NeueBit", monospace';EM={};CH.forEach(c=>EM[c]=c===' '?0:mctx.measureText(c).width/100);
+  const need=Math.max(...VALS.map(v=>[...v].reduce((a,c)=>a+EM[c],0)));odo.style.fontSize=Math.min(200,Math.floor(odo.clientWidth/need*.98))+'px'};
+const WID=c=>EM[c]||0;   // each slot is as wide as its character in the pixel font
+const SLOTS=Math.max(...VALS.map(v=>v.length));
+odo.innerHTML=Array.from({length:SLOTS},()=>`<div class="slot"><div class="strip">${CH.map(c=>`<span>${c===' '?'&nbsp;':c}</span>`).join('')}</div></div>`).join('');
+const slots=[...odo.querySelectorAll('.slot')];
+let cur=-1,visible=false,started=false,lastSwitch=0,paused=false;
+measure();document.fonts?.load('700 40px "PP NeueBit"').then(()=>{measure();if(cur>=0)show(cur,true)},()=>{});
+addEventListener('resize',()=>{measure();if(cur>=0)show(cur,true)});
+function show(i,first){
+  const prev=cur;cur=(i+VALS.length)%VALS.length;lastSwitch=performance.now();
+  const str=VALS[cur].padEnd(SLOTS,' '),dir=prev<0?1:(cur>prev||(prev===VALS.length-1&&cur===0)?1:-1);
+  odo.setAttribute('aria-label',VALS[cur]+' '+btns[cur].querySelector('span').textContent);
+  slots.forEach((sl,k)=>{const c=str[k],idx=CH.indexOf(c),strip=sl.firstElementChild;
+    sl.style.width=WID(c)+'em';
+    // further-right slots roll a little longer, so the number ticks across
+    strip.style.setProperty('--d',reduce||first?'0s':(.7+k*.09)+'s');
+    strip.style.transform=`translateY(${-idx}em)`});
+  btns.forEach((b,j)=>b.setAttribute('aria-pressed',String(j===cur)));onShow&&onShow(cur,first);
+}
+function tick(now){
+  if(!visible)return;
+  if(!paused&&!reduce&&now-lastSwitch>HOLD)show(cur+1);
+  btns.forEach((b,j)=>b.querySelector('i').style.width=j===cur?(paused?100:Math.min(100,(now-lastSwitch)/HOLD*100))+'%':'0');
+  requestAnimationFrame(tick)}
+// start every slot at blank, then tick up to the first stat when the section comes into view
+slots.forEach(sl=>{sl.style.width='0';sl.firstElementChild.style.setProperty('--d','0s')});
+new IntersectionObserver(es=>es.forEach(en=>{const was=visible;visible=en.isIntersecting;
+  if(visible&&!started){started=true;requestAnimationFrame(()=>show(0))}
+  if(visible&&!was)requestAnimationFrame(tick)}),{threshold:.3}).observe(box);
+btns.forEach((b,i)=>{b.addEventListener('click',()=>{paused=true;show(i)});b.addEventListener('pointerenter',()=>{paused=true;if(i!==cur)show(i)})});
+box.addEventListener('pointerleave',()=>{paused=false;lastSwitch=performance.now()});
+odo.addEventListener('click',()=>{paused=true;show(cur+1)});
+};
+
+
+/* ---------- stats options: photos change with the stat ---------- */
+document.querySelectorAll('.sC:not([data-lab])').forEach(b=>{const ims=[...b.querySelectorAll('.ph img')];odoBlock(b,i=>ims.forEach((im,k)=>im.classList.toggle('on',k===i)))});
+
+
+/* ---------- full-bleed stats with the context shown large ---------- */
+const GLY='ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#$%+';
+document.querySelectorAll('.sC[data-lab]').forEach(b=>{const ims=[...b.querySelectorAll('.ph img')],lab=b.querySelector('.lab'),mode=b.dataset.lab;
+  const txt=i=>b.querySelectorAll('ol button span')[i].textContent;let raf=0,tmo=0;
+  const set=(i,first)=>{const t=txt(i);
+    if(mode==='pair'){const old=[...lab.children],n=document.createElement('span');n.textContent=t;
+      if(first||reduce){lab.replaceChildren(n);return}n.className='in';lab.appendChild(n);n.offsetWidth;n.className='';old.forEach(o=>{o.className='out';setTimeout(()=>o.remove(),800)})}
+    else if(mode==='scramble'){clearTimeout(tmo);if(first||reduce){lab.textContent=t;lab.classList.remove('fade');return}   // simple fade out, swap, fade in
+      lab.classList.add('fade');tmo=setTimeout(()=>{lab.textContent=t;lab.classList.remove('fade')},300)}
+    else{clearTimeout(tmo);if(first||reduce){lab.textContent=t;lab.className='lab tagbar show';return}lab.className='lab tagbar hide';tmo=setTimeout(()=>{lab.textContent=t;lab.className='lab tagbar';lab.offsetWidth;lab.className='lab tagbar show'},380)}};
+  odoBlock(b,(i,first)=>{ims.forEach((im,k)=>im.classList.toggle('on',k===i));set(i,first)})});
+
+/* ---------- pillars + orbit buttons ---------- */
+document.querySelectorAll('#orbit .pbtn').forEach(b=>pxButton(b,null,'#F5F5F5','#F5F5F5','#000'));
+
+/* ---------- orbit: photos travel round a ring, always facing you; each photo has a subject ---------- */
+{
+const box=$('orbit'),ims=[...box.querySelectorAll('.ring img')],n=ims.length;
+const SIZE=[150,220,120,180,230,110,170,190],Y=SIZE.map((s,i)=>(i%2?1:-1)*((i%2?165:150)+s/2+(i*37%40)));   // sizes vary; tiles alternate above and below so the words and button stay clear
+const P=1300,D=.55;let SC=1;   // perspective, ring depth, photo scale
+const WORDS=['Healthcare','Research','Energy','Medicine','Logistics','Autonomy','Robotics','Infrastructure'],COLS=[C.green,C.teal,C.pink,C.yellow,C.red];
+// what each photo shows: a research talk, a microscope, a brain scan, a self-driving car, surgery, a robotics lab, a city, a tower in a forest
+const SUBJ=['Research','Research','Medicine','Autonomy','Healthcare','Robotics','Infrastructure','Energy'];
+let R=560,phase=0,boost=0,last=performance.now(),raf=0,vis=false,hover=-1,k=0,lastY=scrollY;
+const layout=()=>{const W=box.clientWidth;SC=innerWidth<820?.65:1;R=Math.min(620,innerWidth*.42);
+  // a wide, round orbit: shrink the radius only as far as the nearest photo needs to stay inside the width
+  for(let it=0;it<4;it++){const f=P/(P-R*D);R=Math.max(120,Math.min(620,innerWidth*.42,(W/2-16)/f-Math.max(...SIZE)*SC/2))}
+  // then make the section tall enough that no photo is cut off at the top or bottom
+  const f=P/(P-R*D),reachY=Math.max(...SIZE.map((s,i)=>Math.abs(Y[i])+s/2))*SC;box.style.height=Math.ceil(2*(f*reachY+24))+'px'};
+layout();addEventListener('resize',layout);
+addEventListener('scroll',()=>{const dy=Math.abs(scrollY-lastY);lastY=scrollY;if(vis)boost=Math.min(2.2,boost+dy*.004)},{passive:true});   // scrolling spins the ring faster
+const frame=now=>{raf=0;if(!vis)return;const dt=Math.min(.05,(now-last)/1000);last=now;
+  if(!reduce)phase+=dt*(.12*(hover>=0?.25:1)+boost);boost*=Math.exp(-dt*2.2);
+  ims.forEach((im,i)=>{const a=i/n*Math.PI*2+phase,x=Math.sin(a)*R,z=Math.cos(a)*R*D,s=SIZE[i]*SC,y=Y[i]*SC;
+    im.style.width=im.style.height=s+'px';im.style.transform=`translate3d(${x-s/2}px,${y-s/2}px,${z}px)`;
+    im.style.opacity=(.25+.75*(z/(R*D)+1)/2).toFixed(3)});
+  raf=requestAnimationFrame(frame)};
+new IntersectionObserver(es=>es.forEach(e=>{vis=e.isIntersecting;if(vis&&!raf){last=performance.now();raf=requestAnimationFrame(frame)}}),{threshold:0}).observe(box);
+// the word, and the photos that match it
+const w=box.querySelector('.word');
+const show=(nk,first)=>{if(nk===k&&!first)return;k=nk;const col=COLS[k%COLS.length];
+  if(first){w.firstElementChild.style.color=col;return}
+  const old=w.firstElementChild,nw=document.createElement('span');nw.textContent=WORDS[k];nw.style.color=col;nw.className='in';
+  w.appendChild(nw);nw.offsetWidth;nw.className='';[...w.children].forEach(c=>{if(c!==nw){c.className='out';setTimeout(()=>c.remove(),650)}})};
+show(0,true);
+setInterval(()=>{if(!vis||reduce||hover>=0)return;show((k+1)%WORDS.length)},2200);
+ims.forEach((im,i)=>{im.addEventListener('pointerenter',()=>{hover=i;show(WORDS.indexOf(SUBJ[i]))});im.addEventListener('pointerleave',()=>{if(hover===i)hover=-1})});
+}
+
+/* ---------- footer: social squares use the card button hover; the big wordmark fills the width ---------- */
+document.querySelectorAll('#foot .sq').forEach(b=>pxButton(b,null,'#F5F5F5','#F5F5F5','#000'));
+
+/* ---------- latest: dot thumbnails for research, drawn like the hero (brand ramp, dithered), warm up under the cursor ---------- */
+function dotThumb(cv){
+  const ctx=cv.getContext('2d'),im=new Image(),n=+cv.dataset.cols||50,R=['',C.blue,C.red,C.pink,C.teal,C.green,C.yellow,'#F5F5F5'],M=R.length,BY=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5];
+  let lum=null,cols=0,rows=0,pitch=0,dpr=1,heat=null,mx=-1e4,my=-1e4,raf=0,last=0;
+  const prep=()=>{const w=cv.clientWidth,h=cv.clientHeight;if(!w||!im.naturalWidth)return;dpr=Math.min(2,devicePixelRatio||1);cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr);
+    cols=n;pitch=w/n;rows=Math.ceil(h/pitch);const o=document.createElement('canvas');o.width=cols;o.height=rows;const x=o.getContext('2d');
+    const s=Math.max(cols/im.naturalWidth,rows/im.naturalHeight),iw=im.naturalWidth*s,ih=im.naturalHeight*s;x.drawImage(im,(cols-iw)/2,(rows-ih)/2,iw,ih);
+    const d=x.getImageData(0,0,cols,rows).data;lum=new Float32Array(cols*rows);for(let i=0;i<lum.length;i++)lum[i]=(d[i*4]*.3+d[i*4+1]*.59+d[i*4+2]*.11)/255;
+    const so=[...lum].sort((a,b)=>a-b),lo=so[Math.floor(so.length*.04)],hi=so[Math.floor(so.length*.985)];for(let i=0;i<lum.length;i++)lum[i]=Math.max(0,Math.min(1,(lum[i]-lo)/(hi-lo||1)));
+    heat=new Float32Array(cols*rows);draw()};
+  const draw=()=>{raf=0;if(!lum)return;const now=performance.now(),dt=Math.max(.008,Math.min(.05,(now-last)/1000));last=now;
+    ctx.setTransform(dpr,0,0,dpr,0,0);ctx.fillStyle='#000';ctx.fillRect(0,0,cv.width,cv.height);const r=pitch*.42,RR=pitch*7;let busy=false;
+    for(let y=0,i=0;y<rows;y++)for(let x=0;x<cols;x++,i++){const cx=(x+.5)*pitch,cy=(y+.5)*pitch;let h=heat[i]*Math.exp(-dt/.4);const dx=cx-mx,dy=cy-my,dd=Math.sqrt(dx*dx+dy*dy);if(dd<RR){const f=1-dd/RR;h+=f*f*dt*5}
+      h=Math.min(1,h);heat[i]=h<.003?0:h;if(heat[i])busy=true;
+      let k=Math.floor((Math.pow(lum[i],1.9)*.95+h*.5)*(M-1)+BY[(y&3)*4+(x&3)]/16*.95);if(k<1)continue;if(k>=M)k=M-1;ctx.fillStyle=R[k];ctx.beginPath();ctx.arc(cx,cy,r,0,7);ctx.fill()}
+    if(busy)raf=requestAnimationFrame(draw)};
+  const kick=()=>{if(!raf){raf=requestAnimationFrame(draw)}};
+  const host=cv.closest('a,figure')||cv;
+  host.addEventListener('pointermove',e=>{const b=cv.getBoundingClientRect();mx=e.clientX-b.left;my=e.clientY-b.top;kick()});
+  host.addEventListener('pointerleave',()=>{mx=my=-1e4;kick()});
+  im.onload=prep;im.src=cv.dataset.src;new ResizeObserver(prep).observe(cv);
+}
+document.querySelectorAll('#latest canvas.dthumb').forEach(dotThumb);
+// option C: a preview follows the cursor over the index rows
+{const idx=document.querySelector('#latest .index'),pk=document.querySelector('#latest .peek'),rows=[...idx.querySelectorAll('.irow')];
+ const els=rows.map(r=>{const[t,v]=r.dataset.th.split(/:(.*)/s);let el;
+   if(t==='i'){el=document.createElement('img');el.src=v;el.alt=''}
+   else if(t==='d'){el=document.createElement('canvas');el.className='dthumb';el.dataset.src=v;el.dataset.cols='36'}
+   else{el=document.createElement('div');el.className='lock';el.style.background='#0f2a22';el.innerHTML='<b>SCALE</b><span></span><em>'+v+'</em>'}
+   pk.appendChild(el);if(t==='d')dotThumb(el);return el});
+ let tx=0,ty=0,x=0,y=0,raf=0,on=false;
+ const loop=()=>{x+=(tx-x)*.2;y+=(ty-y)*.2;pk.style.transform=`translate(${x+24}px,${y-90}px)`;raf=on||Math.abs(tx-x)>.5?requestAnimationFrame(loop):0};
+ rows.forEach((r,i)=>r.addEventListener('pointerenter',e=>{els.forEach((el,j)=>el.classList.toggle('on',j===i));if(!on){x=tx=e.clientX;y=ty=e.clientY}on=true;pk.classList.add('on');if(!raf)raf=requestAnimationFrame(loop)}));
+ idx.addEventListener('pointermove',e=>{tx=e.clientX;ty=e.clientY});
+ idx.addEventListener('pointerleave',()=>{on=false;pk.classList.remove('on')});}
+
+/* ---------- menu: hide as soon as you scroll down, show again on any scroll up ---------- */
+const nav=document.querySelector('nav');let lastY=scrollY,upRun=0;
+addEventListener('scroll',()=>{const y=scrollY,dy=y-lastY;lastY=y;
+  if(y<10){nav.classList.remove('hide');upRun=0;return}
+  if(dy>0){upRun=0;nav.classList.add('hide')}
+  else{upRun-=dy;if(upRun>8)nav.classList.remove('hide')}
+},{passive:true});
+nav.addEventListener('focusin',()=>nav.classList.remove('hide'));
+
+/* ---------- pixel button ---------- */
+// hover runs through these in order and lands on pink → blue; leaving runs back to yellow → teal
+const SEQ=[[C.yellow,C.teal],[C.green,C.yellow],[C.teal,C.green],[C.teal,C.pink],[C.red,C.pink],[C.pink,C.blue]];
+const LAST=SEQ.length-1;
+// flat buttons that dissolve pixel by pixel (random order, 4px pixels) into their hover colour and back
+function pxButton(el,from,to,textFrom,textTo){
+  const c=el.querySelector('canvas'),x=c.getContext('2d');let cols=0,rows=0,order=null,pos=0,target=0,raf=0,last=0;
+  const size=()=>{cols=Math.ceil(el.offsetWidth/4);rows=Math.ceil(el.offsetHeight/4);c.width=cols;c.height=rows;order=Float32Array.from({length:cols*rows},()=>Math.random()*.85+.15*Math.random())};
+  const paint=()=>{if(!cols)size();x.clearRect(0,0,cols,rows);
+    for(let i=0;i<cols*rows;i++){const col=order[i]<pos?to:from;if(!col)continue;x.fillStyle=col;x.fillRect(i%cols,(i/cols)|0,1,1)}
+    el.style.color=pos>.5?textTo:textFrom};
+  const step=now=>{const dt=Math.min(.05,(now-last)/1000);last=now;const sp=reduce?99:1/.32;
+    pos=target>pos?Math.min(target,pos+dt*sp):Math.max(target,pos-dt*sp);paint();
+    raf=pos!==target?requestAnimationFrame(step):0};
+  const go=t=>{target=t;if(!raf){last=performance.now();raf=requestAnimationFrame(step)}};
+  el.addEventListener('pointerenter',()=>go(1));el.addEventListener('pointerleave',()=>go(0));
+  el.addEventListener('focus',()=>go(1));el.addEventListener('blur',()=>go(0));
+  addEventListener('resize',()=>{cols=0;paint()});
+  paint();
+}
+document.fonts?.ready.then(()=>{});
+heatButton($('cta'));
+/* heat-map button: like the hero, the pixels under the cursor heat up through the brand ramp; the whole button warms towards green and yellow */
+function heatButton(el){
+  const c=el.querySelector('canvas'),x=c.getContext('2d'),lab=el.querySelector('span');
+  const RAMP=[C.blue,C.red,C.pink,C.teal,C.green,C.yellow],N=RAMP.length,CELL=3,BY=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5];
+  let cols=0,rows=0,heat=null,floor=0,on=false,mx=-99,my=-99,raf=0,last=0;
+  const size=()=>{cols=Math.ceil(el.offsetWidth/CELL);rows=Math.ceil(el.offsetHeight/CELL);c.width=cols;c.height=rows;heat=new Float32Array(cols*rows)};
+  const frame=()=>{raf=0;if(!cols)size();const now=performance.now(),dt=Math.max(.008,Math.min(.05,(now-last)/1000));last=now;
+    floor+=((on?.8:0)-floor)*Math.min(1,dt*(on?2.2:2.6));   // the whole button warms up while hovered
+    const R=9,dec=Math.exp(-dt/.3);let busy=Math.abs((on?.8:0)-floor)>.004;
+    for(let y=0,i=0;y<rows;y++)for(let X=0;X<cols;X++,i++){let h=heat[i]*dec;
+      if(on){const dx=X+.5-mx,dy=y+.5-my,d=Math.sqrt(dx*dx+dy*dy);if(d<R){const f=1-d/R;h+=f*f*dt*7}}
+      h=h>1?1:h<.002?0:h;heat[i]=h;if(h)busy=true;
+      const v=Math.min(1,floor+h*.32),k=Math.max(0,Math.min(N-1,Math.floor(v*(N-1)+BY[(y&3)*4+(X&3)]/16)));
+      x.fillStyle=RAMP[k];x.fillRect(X,y,1,1)}
+    lab.style.color=floor>.5?'#000':'#F5F5F5';
+    if(busy||on)raf=requestAnimationFrame(frame)};
+  const kick=()=>{if(!raf){last=performance.now();raf=requestAnimationFrame(frame)}};
+  el.addEventListener('pointerenter',()=>{on=true;kick()});
+  el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect();mx=(e.clientX-r.left)/CELL;my=(e.clientY-r.top)/CELL;on=true;kick()});
+  el.addEventListener('pointerleave',()=>{on=false;kick()});
+  el.addEventListener('focus',()=>{on=true;mx=cols/2;my=rows/2;kick()});el.addEventListener('blur',()=>{on=false;kick()});
+  addEventListener('resize',()=>{cols=0;kick()});
+  lab.style.transition='color .25s';kick();
+}
+pxButton(document.querySelector('.login'),null,'#000000','#000','#F5F5F5');
+document.querySelectorAll('#bench .more, #pillars .more, #latest .ihead .more').forEach(b=>pxButton(b,null,'#F5F5F5','#F5F5F5','#000'));
+/* ---------- benchmark icons: dot grids (same 7px dots as the hero) that animate on hover ---------- */
+{
+const COLS=16,ROWS=12,G=5;
+const segD=(px,py,x1,y1,x2,y2)=>{const dx=x2-x1,dy=y2-y1,t=Math.max(0,Math.min(1,((px-x1)*dx+(py-y1)*dy)/(dx*dx+dy*dy)));return Math.hypot(px-x1-t*dx,py-y1-t*dy)};
+// dot-set helpers for the arrow tests: points are given from the icon's left edge, then shifted to column 1 like the other icons
+const PS=(pts,ox=1)=>new Set(pts.map(([x,y])=>(x+ox)+','+y));
+const LN=(a,b,c,d)=>{const o=[],n=Math.max(Math.abs(c-a),Math.abs(d-b));for(let i=0;i<=n;i++)o.push([Math.round(a+(c-a)*i/n),Math.round(b+(d-b)*i/n)]);return o};
+const two=(A,B)=>(x,y,p)=>(p>.5?B:A).has((x|0)+','+(y|0))?1:0;
+const ARW=k=>{const path=[[0,11],[1,10],[2,9],[3,8],[4,7],[5,8],[6,9]];for(let i=0;i<7+k;i++)path.push([7+i,8-i]);const hx=14+k,hy=1-k,head=[];
+  for(let i=0;i<6;i++)head.push([hx-i,hy]);for(let j=1;j<=5;j++)head.push([hx,hy+j]);const m=new Map();path.forEach(([x,y],i)=>m.set((x+1)+','+y,i));head.forEach(([x,y])=>m.set((x+1)+','+y,path.length));return{m,N:path.length}};
+const AR0=ARW(0),AR1=ARW(1),aAt=(A,x,y)=>A.m.get((x|0)+','+(y|0));
+const SHAPES={
+  // trending-up line with a right-angle arrowhead; on hover the arrow pushes further up and right
+  // the reference arrow: rise, small dip, long climb, right-angle head; on hover the climb extends one dot and the head moves with it
+  trend:(x,y,p)=>aAt(p>.5?AR1:AR0,x,y)!==undefined?1:0,   // 11 dots at rest; on hover the climb grows one dot to the full 12
+  tPulse:(x,y,p,tt)=>aAt(p>.5&&Math.floor(tt*2.2)%2===0?AR1:AR0,x,y)!==undefined?1:0,   // loops: grows and settles back, like a heartbeat
+  tNudge:(x,y,p,tt)=>{const big=p>.5&&Math.floor(tt*2.2)%2===0,i=aAt(AR0,x,y);if(i!==undefined&&i<AR0.N)return 1;   // loops: the line stays put, only the head nudges up and back
+      const A=big?AR1:AR0;return aAt(A,x,y)===A.N?1:0},
+  tComet:(x,y,p,tt)=>{const A=p>.5?AR1:AR0,i=aAt(A,x,y);if(i===undefined)return 0;if(p<.5)return 1;const h=Math.floor(tt*12)%(A.N+6);   // grows one dot on hover, then   // loops: a white pulse runs up the line into the head
+      return(i<=h&&i>h-3)?2:1},
+  tMarch:(x,y,p,tt)=>{const i=aAt(AR0,x,y);if(i===undefined)return 0;if(p<.5||i===AR0.N)return 1;const o=Math.floor(tt*8)%3;   // loops: the line turns into dashes that march towards the head
+      return (i+3-o)%3===2?0:1},
+  tCharge:(x,y,p,tt)=>{if(p<.5)return aAt(AR0,x,y)!==undefined?1:0;const T=AR0.N+8,st=Math.floor(tt*12)%T;   // loops: the line fills white from the tail, then the head fires out one dot and it resets
+      if(st>AR0.N+1){return aAt(AR1,x,y)!==undefined?(aAt(AR1,x,y)===AR1.N?2:1):0}
+      const i=aAt(AR0,x,y);if(i===undefined)return 0;return i<st?2:1},
+  bars:(x,y,p,tt)=>{const base=[6,12,8],cs=[[1,4],[6,9],[11,14]];
+      for(let i=0;i<3;i++){const[a,b]=cs[i];if(x>=a&&x<b){const u=tt*[.5,.6,.55][i]+[.25,0,.6][i],tw=1-4*Math.abs(u-Math.floor(u)-.5),mid=[7,9.5,8][i],amp=[2,2.5,2][i],h=base[i]+p*(mid+tw*amp-base[i]);return y>=ROWS-Math.round(Math.max(1,Math.min(ROWS,h)))}}return false},
+  // Venn diagram: two overlapping circles that slide apart and back through each other on hover
+  // separation snaps to whole cells so both circles always sit symmetrically on the dot grid
+  // ---- test icons (return 1 = main colour, 2 = second colour) ----
+  layers:(x,y,p,tt)=>{const xi=x|0,yi=y|0,off=p>.5?3:2,sz=5,W=sz+2*off,sx=Math.round((20-W)/2),sy=Math.round((12-W)/2);   // three 5×5 squares on whole-dot steps; they fan out one step on hover
+      for(let k=0;k<3;k++){const x0=sx+k*off,y0=sy+(2-k)*off;
+        if(xi>=x0&&xi<x0+sz&&yi>=y0&&yi<y0+sz){const edge=xi===x0||xi===x0+sz-1||yi===y0||yi===y0+sz-1;return edge?(k===0?2:1):0}}return 0},
+  spotlight:(x,y,p,tt)=>{const cx=10,cy=6,ins=Math.abs(x-cx)<3&&Math.abs(y-cy)<3;if(ins)return 1;   // solid block with a glow behind it
+      const d=Math.hypot(x-cx,(y-cy)*1.15),R=3.6+(p?1.6+Math.sin(tt*4)*.9:0)*p+1.2;
+      const h=Math.sin(x*12.9898+y*78.233)*43758.5453,rnd=h-Math.floor(h);return d<R&&rnd>(d-3)/(R-2.6)?2:0},
+  venn3:(x,y,p,tt)=>{const s=2.5-p*.6,r=3.1,C=[[10,6-s*.95],[10-s,6+s*.6],[10+s,6+s*.6]];   // three circles drift in; the shared centre lights up
+      const ds=C.map(([a,b])=>Math.hypot(x-a,y-b));if(ds.some(d=>Math.abs(d-r)<.5))return 1;return p>.25&&ds.every(d=>d<r)?2:0},
+  orbit:(x,y,p,tt)=>{const cx=10,cy=6,d=Math.hypot(x-cx,y-cy);if(d<1.3)return 2;   // core with orbiting rings
+      const a=Math.atan2(y-cy,x-cx),sp=tt*(.6+p*2.6);
+      if(Math.abs(d-3.6)<.5&&Math.sin(a*4-sp*3)>-.2)return 1;
+      if(p>.2&&Math.abs(d-5.3)<.5&&Math.sin(a*6+sp*2)>.35-p*.2)return 1;return 0},
+  peel:(x,y,p,tt)=>{const xi=x|0,yi=y|0,x0=5,x1=14,y0=1,y1=10;if(xi<x0||xi>x1||yi<y0||yi>y1)return 0;   // a square whose top-right corner folds over, in whole-dot steps
+      const f=1+Math.round(p*3),a=x1-xi,b=yi-y0;if(a+b<=f)return 0;if(a<=f&&b<=f)return 2;return 1},
+  vfill:(x,y,p,tt)=>{const r=4.4,d1=Math.hypot(x-7,y-6),d2=Math.hypot(x-13,y-6);
+      if(Math.abs(d1-r)<.5||Math.abs(d2-r)<.5)return 1;return d1<r&&d2<r&&Math.hypot(x-10,y-6)<p*5.5?2:0},
+  vmerge:(x,y,p,tt)=>{const e=p*p*(3-2*p),sep=Math.round(6*(1-e)+(p>.95?Math.sin(tt*5)*.8:0)),r=4.4;
+      return Math.abs(Math.hypot(x-(10-sep/2),y-6)-r)<.5||Math.abs(Math.hypot(x-(10+sep/2),y-6)-r)<.5?1:0},
+  vorbit:(x,y,p,tt)=>{const a=tt*1.8*p,ox=3*Math.cos(a),front=Math.sin(a)>=0,r=4.2;   // circles orbit and pass in front of / behind each other
+      const A=[10-ox,6],Bc=[10+ox,6],dA=Math.hypot(x-A[0],y-6),dB=Math.hypot(x-Bc[0],y-6);
+      const onA=Math.abs(dA-r)<.5,onB=Math.abs(dB-r)<.5;
+      if(front){if(onA)return 1;if(onB&&dA>r-.4)return 1}else{if(onB)return 1;if(onA&&dB>r-.4)return 1}return 0},
+  vpulse:(x,y,p,tt)=>{const b1=Math.max(0,Math.sin(tt*5)),b2=Math.max(0,Math.sin(tt*5-Math.PI)),r1=4.4+p*b1*.9,r2=4.4+p*b2*.9;
+      const d1=Math.hypot(x-7,y-6),d2=Math.hypot(x-13,y-6);if(Math.abs(d1-r1)<.5||Math.abs(d2-r2)<.5)return 1;
+      return p>.3&&(b1>.7||b2>.7)&&d1<r1&&d2<r2?2:0},
+  halo:(x,y,p,tt)=>{const xi=x|0,yi=y|0,d=Math.max(Math.abs(xi-9.5),Math.abs(yi-5.5)),n=1+Math.floor(p*1.99);   // a solid core; on hover a second outline steps out behind it
+      if(d<=1.5)return 2;if(d===3.5)return 1;if(d===5.5&&n>1)return 1;return 0},
+  found:(x,y,p,tt)=>{const xi=x|0,yi=y|0,n=1+Math.floor(p*2.99),W=[[3,16],[5,14],[7,12]];   // a block resting on its foundations; layers build up beneath it one at a time
+      for(let k=0;k<n;k++){if(yi===11-2*k&&xi>=W[k][0]&&xi<=W[k][1])return 1}const top=11-2*(n-1);return(xi>=8&&xi<=11&&yi>=top-5&&yi<=top-2)?2:0},
+  ripple:(x,y,p,tt)=>{const xi=(x|0)+.5,yi=(y|0)+.5,d=Math.hypot(xi-10,yi-6);if(d<1.5)return 2;   // a core with one ring; on hover rings step outwards from it
+      const R=[3,4.5,6],r=p>.5?R[Math.floor(tt*5)%3]:R[0];return Math.abs(d-r)<.5?1:0},
+  pillars:(x,y,p,tt)=>{const xi=x|0,yi=y|0,by=6-Math.floor(p*3.99);   // a platform held up by three pillars; on hover it is lifted higher
+      if(yi>=by&&yi<=by+1&&xi>=3&&xi<=16)return 2;if(yi>by+1&&yi<=11&&[4,5,9,10,14,15].includes(xi))return 1;return 0},
+  iceberg:(x,y,p,tt)=>{const xi=x|0,yi=y|0;if(yi===5)return xi%2===0?2:0;   // the tip above the waterline; on hover what sits beneath is revealed row by row
+      const wid=r=>r<5?[0,0,2,4,6][r]:[8,10,12,14,16,18][r-6];if(yi>5&&yi-6>=Math.floor(p*6.99))return 0;
+      const w=wid(yi);return w&&Math.abs(xi+.5-10)<=w/2?1:0},
+  hub:(x,y,p,tt)=>{const xi=(x|0)+.5,yi=(y|0)+.5,C=[10,6],N=[[4,2],[16,2],[4,10],[16,10]],k=Math.floor(p*4.99);   // a centre connected to everything; on hover its links light up one by one
+      if(Math.max(Math.abs(xi-C[0]),Math.abs(yi-C[1]))<1.1)return 2;for(const[nx,ny]of N)if(Math.max(Math.abs(xi-nx),Math.abs(yi-ny))<1.1)return 1;
+      for(let i=0;i<k&&i<4;i++){const[nx,ny]=N[i],vx=nx-C[0],vy=ny-C[1],t=((xi-C[0])*vx+(yi-C[1])*vy)/(vx*vx+vy*vy);if(t>.2&&t<.8&&Math.abs((xi-C[0])*vy-(yi-C[1])*vx)/Math.hypot(vx,vy)<.5)return 1}return 0},
+  shadow:(x,y,p,tt)=>{const xi=x|0,yi=y|0,o=1+Math.floor(p*2.99),x0=Math.round(7-o/2),y0=Math.round(3-o/2);   // a solid square with its shadow; on hover the shadow steps further out behind it
+      if(xi>=x0&&xi<x0+6&&yi>=y0&&yi<y0+6)return 2;return(xi>=x0+o&&xi<x0+o+6&&yi>=y0+o&&yi<y0+o+6)?1:0},
+  frame:(x,y,p,tt)=>{const xi=x|0,yi=y|0,cx=xi+.5-10,cy=yi+.5-6,g=Math.floor(p*2.99);   // corner brackets framing a core; on hover they open out step by step
+      if(Math.abs(cx)<1.1&&Math.abs(cy)<1.1)return 2;const hx=3.5+g,hy=3.5+Math.min(1,g),ax=Math.abs(cx),ay=Math.abs(cy);
+      return((ax===hx&&ay<=hy&&ay>=hy-2)||(ay===hy&&ax<=hx&&ax>=hx-2))?1:0},
+  laySlide:(x,y,p,tt)=>{if(p<.5)return L6(x|0,y|0,REST);const c=Math.floor(tt*3.5)%3;   // outlines keep stepping forward and disappear into the white front layer
+      return L6(x|0,y|0,[{d:0,solid:1},{d:3-c},{d:6-c}])},
+  aStraight:(()=>{const mk=k=>{const t=10+k,ty=1-k,pts=LN(0,11,t-1,ty+1);   // a straight 45° arrow; on hover it pushes one dot further
+      for(let i=0;i<6;i++)pts.push([t-i,ty]);for(let j=1;j<6;j++)pts.push([t,ty+j]);return PS(pts)};return two(mk(0),mk(1))})(),
+  aStairs:(()=>{const mk=e=>{const pts=[...LN(0,11,3,11),...LN(3,11,3,8),...LN(3,8,6,8),...LN(6,8,6,5),...LN(6,5,9,5),...LN(9,5,9,2),...LN(9,2,14+e,2)];   // a staircase that ends in an arrow; on hover the arrow pushes out to the right
+      const t=14+e;pts.push([t-1,1],[t-2,0],[t-1,3],[t-2,4]);return PS(pts)};return two(mk(0),mk(2))})(),
+  aUp:(()=>{const mk=k=>{const ty=1-k,pts=[...LN(0,11,10,11),...LN(5,10,5,ty)];   // an arrow rising from a baseline; on hover it lifts one dot
+      for(let i=1;i<=4;i++)pts.push([5-i,ty+i],[5+i,ty+i]);return PS(pts)};return two(mk(0),mk(1))})(),
+  aChart:(()=>{const mk=k=>{const pts=[...LN(0,0,0,11),...LN(0,11,15,11)],P=[[2,9],[5,7],[8,8],[11,4],[14,2-2*k]];   // a line chart; on hover the last point climbs
+      for(let i=0;i<P.length-1;i++)pts.push(...LN(...P[i],...P[i+1]));return PS(pts)};return two(mk(0),mk(1))})(),
+  aBreak:(()=>{const mk=k=>{const pts=[],gap=k?[3,9]:[99,-1],tip=k?15:6;   // an arrow up against a wall; on hover the wall opens and it breaks through
+      for(let y=0;y<12;y++)if(y<gap[0]||y>gap[1])pts.push([9,y]);pts.push(...LN(0,6,tip,6),[tip-1,5],[tip-2,4],[tip-1,7],[tip-2,8]);return PS(pts)};return two(mk(0),mk(1))})(),
+  aSpark:(()=>{const mk=r=>{const pts=[[0,0]],D=[[1,0],[-1,0],[0,1],[0,-1],[1,1],[1,-1],[-1,1],[-1,-1]];   // a breakthrough spark; on hover its rays reach further
+      for(const[dx,dy]of D)for(let k=2;k<=1+r;k++)pts.push([dx*k,dy*k]);return PS(pts.map(([x,y])=>[x+5,y+6]))};return two(mk(3),mk(4))})(),
+  aTen:(()=>{const mk=k=>{const pts=[];for(let i=0;i<10;i++){const h=Math.round(1+i*10/9)+(k&&i===9?1:k?1:0);for(let j=0;j<Math.min(12,h);j++)pts.push([i*2,11-j])}return PS(pts)};   // ten years as ten rising columns; on hover every year grows one dot
+      return two(mk(0),mk(1))})(),
+  layFlip:(x,y,p,tt)=>{const st=p<.5?0:Math.floor(tt*4)%8;   // the front page folds down, then the stack steps forward and a new page arrives at the back
+      if(st<4)return L6(x|0,y|0,[{d:0,solid:1,h:6-2*st},{d:3},{d:6}]);const m=Math.min(3,st-3);
+      return L6(x|0,y|0,[{d:3-m,solid:m===3},{d:6-m},{d:9-m}])},
+  layRiffle:(x,y,p,tt)=>{if(p<.5)return L6(x|0,y|0,REST);const k=2-Math.floor(tt*3)%3;   // thumbing through the edges: each layer lifts in turn, back to front
+      return L6(x|0,y|0,[{d:0,solid:1,up:k===0?1:0},{d:2,up:k===1?1:0},{d:4,up:k===2?1:0}])},
+  laySpot:(x,y,p,tt)=>{if(p<.5)return L6(x|0,y|0,REST);const k=Math.floor(tt*2)%3;   // the solid layer moves through the stack, front to back
+      return L6(x|0,y|0,[{d:0,solid:k===0},{d:3,solid:k===1},{d:6,solid:k===2}])},
+  layDeal:(x,y,p,tt)=>{if(p<.5)return L6(x|0,y|0,REST);const n=Math.floor(tt*2.5)%4;   // layers are dealt onto the stack one at a time, then it starts again
+      return L6(x|0,y|0,[{d:0,solid:1},...(n>0?[{d:3}]:[]),...(n>1?[{d:6}]:[])])},
+  lay6:(x,y,p,tt)=>{const xi=x|0,yi=y|0,n=6,g=p>.5?3:2,sx=1,sy=6-2*g;   // front layer pinned bottom-left like the other icons   // three 6×6 layers, always evenly spaced; on hover they spread from 2 to 3 dots apart
+      for(let k=0;k<3;k++){const x0=sx+k*g,y0=sy+(2-k)*g;if(xi>=x0&&xi<x0+n&&yi>=y0&&yi<y0+n){return k===0?2:(xi===x0||xi===x0+n-1||yi===y0||yi===y0+n-1)?1:0}}return 0},
+  layA:(x,y,p,tt)=>layers(x|0,y|0,5,p),
+  layB:(x,y,p,tt)=>layers(x|0,y|0,4,p),
+  layC:(x,y,p,tt)=>{const xi=x|0,yi=y|0,w=8,h=4,x0=6,g1=2+Math.min(1,Math.floor(p*2.5)),g2=g1+2+Math.min(1,Math.floor(Math.max(0,p*2.5-.8)));   // three cards stacked vertically; they fan up one row at a time
+      const ys=[7,7-g1,7-g2];for(let k=0;k<3;k++){const y0=ys[k];if(xi>=x0&&xi<x0+w&&yi>=y0&&yi<y0+h){const e=xi===x0||xi===x0+w-1||yi===y0||yi===y0+h-1;return e?(k===0?2:1):0}}return 0},
+  eclipse:(x,y,p,tt)=>{const xi=(x|0)+.5,yi=(y|0)+.5,dx=-Math.round(p*6),dD=Math.hypot(xi-(10+dx),yi-6),dR=Math.hypot(xi-10,yi-6);   // a solid disc slides off the bright ring behind it
+      if(dD<3.3)return 1;return Math.abs(dR-3.8)<.55?2:0},
+  curtain:(x,y,p,tt)=>{const xi=x|0,yi=y|0,o=Math.round(p*4);if(yi<1||yi>10)return 0;   // two panels of vertical lines part to show the core
+      const L=xi>=3-o&&xi<=9-o&&(xi-(3-o))%2===0,R=xi>=10+o&&xi<=16+o&&(xi-(10+o))%2===0;
+      if(L||R)return 1;return (xi>=9&&xi<=10&&yi>=5&&yi<=6&&o>0)?2:0},
+  tunnel:(x,y,p,tt)=>{const xi=x|0,yi=y|0;   // nested squares; on hover a new one keeps appearing at the centre and stepping outwards
+      const shift=p>0?Math.floor(tt*4)%2*0+Math.floor(tt*5)%4:0;
+      for(let k=0;k<3;k++){const half=1+((k*2+(p>.05?shift:0))%6)*1;const x0=10-half,x1=9+half,y0=6-half,y1=5+half;
+        if(xi>=x0&&xi<=x1&&yi>=y0&&yi<=y1&&(xi===x0||xi===x1||yi===y0||yi===y1))return half===1?2:1}return 0},
+  backlit:(x,y,p,tt)=>{const xi=x|0,yi=y|0;if(xi%2||yi%2||xi<2||xi>18||yi<2||yi>10)return 0;   // a dot matrix with a light passing behind it
+      const sweep=p>.05?((tt*9)%22)-2:-99;return Math.abs(xi-sweep)<1.6?2:1},
+  peek:(x,y,p,tt)=>{const xi=x|0,yi=y|0,o=Math.round(p*3);   // a solid square shifts aside, the outline it was hiding steps out
+      const fx0=5-o,fy0=3,fs=6;if(xi>=fx0&&xi<fx0+fs&&yi>=fy0&&yi<fy0+fs)return 1;
+      const bx0=8+o,by0=2-Math.min(1,o),bs=6;if(xi>=bx0&&xi<bx0+bs&&yi>=by0&&yi<by0+bs&&(xi===bx0||xi===bx0+bs-1||yi===by0||yi===by0+bs-1))return 2;return 0},
+  stackdots:(x,y,p,tt)=>{const xi=x|0,yi=y|0,st=Math.floor(p*3.99);   // three dots in a row light up one after another, back to front
+      const c=[[4,6],[10,6],[16,6]];for(let k=0;k<3;k++){const[cx,cy]=c[k],r=k<=st-1?2.3:1.6;if(Math.hypot(xi+.5-cx,yi+.5-cy)<r)return k<st?2:1}return 0},
+  rings:(x,y,p,tt)=>{const sep=Math.round(6+p*Math.sin(tt*2.6)*2),r=4.4;
+      return Math.abs(Math.hypot(x-(10-sep/2),y-6)-r)<.5||Math.abs(Math.hypot(x-(10+sep/2),y-6)-r)<.5},
+};
+// stacked-layer helper: n×n outlines, front one in white; on hover the back layer leads and the middle follows, one dot at a time
+const layers=(xi,yi,n,p)=>{const b=Math.min(2,Math.floor(p*3)),m=Math.min(1,Math.floor(Math.max(0,p*3-1))),offs=[0,2+m,4+b];
+  const W=n+offs[2],sx=Math.round((20-W)/2),sy=Math.round((12-W)/2);
+  for(let k=0;k<3;k++){const x0=sx+offs[k],y0=sy+offs[2]-offs[k];if(xi>=x0&&xi<x0+n&&yi>=y0&&yi<y0+n){const e=xi===x0||xi===x0+n-1||yi===y0||yi===y0+n-1;return e?(k===0?2:1):0}}return 0};
+const L6=(xi,yi,list)=>{for(const L of list){const h=L.h??6;if(h<=0)continue;const x0=1+L.d,yb=11-L.d-(L.up||0),y0=yb-h+1;
+    if(xi>=x0&&xi<x0+6&&yi>=y0&&yi<=yb)return L.solid?2:(xi===x0||xi===x0+5||yi===y0||yi===yb)?1:0}return 0};
+const REST=[{d:0,solid:1},{d:2},{d:4}];
+const WIDE=new Set(['aStraight','tPulse','tNudge','tComet','tMarch','tCharge','aStairs','aUp','aChart','aBreak','aSpark','aTen','trend','halo','found','ripple','pillars','iceberg','hub','shadow','frame','layA','layB','layC','eclipse','curtain','tunnel','backlit','peek','stackdots','rings','spotlight','venn3','orbit','peel','layers','vfill','vmerge','vorbit','vpulse']);
+document.querySelectorAll('#bench .card, #itest .tile').forEach(card=>{
+  const svg=card.querySelector('.ico'),shape=SHAPES[svg.dataset.icon],dots=[],cols=WIDE.has(svg.dataset.icon)?20:COLS;   // the Venn gets a wider grid
+  svg.setAttribute('viewBox',`0 0 ${cols*G} ${ROWS*G}`);svg.style.width=(cols*6.5)+'px';
+  for(let y=0;y<ROWS;y++)for(let x=0;x<cols;x++){const c=document.createElementNS('http://www.w3.org/2000/svg','circle');
+    c.setAttribute('cx',x*G+G/2);c.setAttribute('cy',y*G+G/2);c.setAttribute('r',2.1);c.style.transitionDelay=(Math.random()*.35).toFixed(2)+'s';svg.appendChild(c);dots.push(c)}
+  let p=0,target=0,raf=0,last=0,t0=0;const n=dots.length,want=new Int8Array(n).fill(-1),cur=new Int8Array(n).fill(-1),due=new Float64Array(n),lag=Float32Array.from({length:n},()=>svg.dataset.icon==='bars'?0:Math.random()*50);
+  const draw=now=>{const tt=(now-t0)/1000;
+    for(let y=0,i=0;y<ROWS;y++)for(let x=0;x<cols;x++,i++){const v=+shape(x+.5,y+.5,p,tt);
+      if(v!==want[i]){want[i]=v;due[i]=now+lag[i]}
+      if(cur[i]!==want[i]&&now>=due[i]){cur[i]=want[i];dots[i].classList.toggle('on',v===1);dots[i].classList.toggle('alt',v===2)}}};
+  const step=now=>{const dt=Math.min(.05,(now-last)/1000);last=now;
+    p=target>p?Math.min(target,p+dt*1.6):Math.max(target,p-dt*1.6);draw(now);
+    raf=(target||p||cur.some((c,i)=>c!==want[i]))?requestAnimationFrame(step):0};
+  const go=t=>{target=t;if(reduce){p=0;draw(0);return}if(!raf){last=performance.now();if(t)t0=last;raf=requestAnimationFrame(step)}};
+  card.addEventListener('pointerenter',()=>go(1));card.addEventListener('pointerleave',()=>go(0));
+  card.addEventListener('focusin',()=>go(1));card.addEventListener('focusout',()=>go(0));
+  for(let i=0;i<n;i++)lag[i]=0;draw(0);if(svg.dataset.icon!=='bars')for(let i=0;i<n;i++)lag[i]=Math.random()*50;
+});
+}
+document.querySelectorAll('a[href="#"]').forEach(a=>a.addEventListener('click',e=>e.preventDefault()));
+}
+</script>
+</body>
+</html>
