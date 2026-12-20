@@ -1247,7 +1247,7 @@ INST.forEach(F=>{let L=LOOPS[F.id];if(L===undefined){if(STILL.has(F.id))L=0;else
   const sz=F.fr.querySelector('figcaption>span:nth-child(2)');if(sz)sz.textContent+=L===0?'  ·  STILL':L>0?`  ·  ${(+L.toFixed(1))}S LOOP`:'  ·  CONTINUOUS'});
 INST.forEach(F=>{const d=document.createElement('span');d.className='dl';d.innerHTML='<button type="button" data-k="png">PNG</button><button type="button" data-k="mp4">MP4</button>';F.fr.querySelector('figcaption').appendChild(d);
   d.addEventListener('click',e=>{e.stopPropagation();const k=e.target.dataset.k;if(k==='png')enqueue(png,F);else if(k==='mp4')enqueue(mp4,F)})});
-const bar=document.createElement('div');bar.className='xset';bar.innerHTML='<span>EXPORT</span><label>RATE <select id="xfps"><option>24</option><option selected>30</option><option>60</option></select> FPS</label><span class="xsolo"><button type="button" data-k="png">PNG</button><button type="button" data-k="mp4">MP4</button></span>';document.body.appendChild(bar);
+const bar=document.createElement('div');bar.className='xset';bar.innerHTML='<span>EXPORT</span><label>RATE <select id="xfps"><option>12</option><option>24</option><option selected>30</option><option>60</option></select> FPS</label><span class="xsolo"><button type="button" data-k="png">PNG</button><button type="button" data-k="mp4">MP4</button></span>';document.body.appendChild(bar);
 bar.querySelector('.xsolo').addEventListener('click',e=>{const F=INST.find(x=>x.fr.classList.contains('solo'));if(!F)return;const k=e.target.dataset.k;if(k==='png')enqueue(png,F);else if(k==='mp4')enqueue(mp4,F)});
 })();
 </script></body></html>
