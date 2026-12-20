@@ -234,6 +234,7 @@ body.solo .hint{display:block}
 <figure class="fr" data-id="components" data-r="169" data-w="1920" data-h="1080"><div class="stage"><div class="art"></div></div><figcaption><span><b>163</b>Components</span><span>1920 × 1080</span></figcaption></figure>
 </main>
 <div class="hint">ESC TO CLOSE</div>
+<script src="lib/scalemark.js"></script>
 <script>
 const C={blue:'#5323F6',red:'#ED5423',pink:'#EB40F7',teal:'#76FBE7',green:'#D7FC4F',yellow:'#FFFA50',white:'#F5F5F5',black:'#000'};
 const RAMP=['',C.blue,C.red,C.pink,C.teal,C.green,C.yellow,C.white];
@@ -1226,6 +1227,18 @@ const skel2=(o={})=>F=>{const L=mkLayer(F),L2=mkLayer(F),vid=video('media/case/r
       if(i%2===0&&n!=='head'){const right=x>F.w*.5;c.textAlign=right?'left':'right';const tx=right?x+sz/2+8:x-sz/2-8;c.fillStyle='#F5F5F5';c.font='700 20px "PP NeueBit"';c.fillText(P2L[n],tx,y-5);c.fillStyle='rgba(245,245,245,.6)';c.fillText(Math.round(x)+' '+Math.round(y),tx,y+15);c.textAlign='left'}})}}};
 art('r2a',skel2({cx:.55}));art('r2s',skel2({cx:.55}));
 
+/* ======================================================================
+   LOGO: more pixels = more scale
+   ====================================================================== */
+const LV=[6,4,3,2,1.5,1,.5,.25];
+const drawLogo=(c,k,x0,y0,W,col,o={})=>{const s=ScaleMark.sample(k),cw=W/s.cols,ch=cw*(o.sy||1);for(let j=0;j<s.rows;j++)for(let i=0;i<s.cols;i++){if(!s.c[j*s.cols+i]){if(o.off){c.fillStyle=o.off;c.beginPath();c.ellipse(x0+i*cw+cw/2,y0+j*ch+ch/2,cw*.42,ch*.42,0,0,7);c.fill()}continue}const cc=typeof col==='function'?col(i,j,s):col;c.fillStyle=cc;if(o.sq)c.fillRect(x0+i*cw,y0+j*ch,cw+.5,ch+.5);else{c.beginPath();c.ellipse(x0+i*cw+cw/2,y0+j*ch+ch/2,cw*.42,ch*.42,0,0,7);c.fill()}}};
+let LOGOOK=false;ScaleMark.ready.then(()=>LOGOOK=true);
+art('lgRes',F=>{const L=mkLayer(F);return{frame(t){const c=L.begin('#000');if(!LOGOOK)return;const D=1.1,n=LV.length,u=Math.floor(t/D)%(n*2-2),i=u<n?u:2*n-2-u,W=F.w-240,H=W*ScaleMark.aspect;drawLogo(c,LV[i],120,(F.h-H)/2,W,'#F5F5F5',{sq:i<3})}}});
+art('lgResSq',F=>{const L=mkLayer(F);return{frame(t){const c=L.begin(C.blue);if(!LOGOOK)return;const D=1.1,n=LV.length,u=Math.floor(t/D)%(n*2-2),i=u<n?u:2*n-2-u,W=F.w-160,H=W*ScaleMark.aspect;drawLogo(c,LV[i],80,(F.h-H)/2,W,'#F5F5F5',{sq:i<3})}}});
+art('lgGrid',F=>{const L=mkLayer(F);return{frame(){const c=L.begin('#000');if(!LOGOOK)return;const W=F.w-240,H=W*ScaleMark.aspect;drawLogo(c,1,120,(F.h-H)/2,W,C.green,{off:'#1a1a1a'})}}});
+art('lgSheet',F=>{const L=mkLayer(F),K=[3,1.5,1,.34];return{frame(t){const c=L.begin('#000');if(!LOGOOK)return;const w=(F.w-240-80)/2,h=w*ScaleMark.aspect,gy=(F.h-2*h)/3;K.forEach((k,i)=>drawLogo(c,k,120+(i%2)*(w+80),gy+(i/2|0)*(h+gy),w,[C.blue,C.pink,C.teal,C.green][i],{sq:k>=1.5}))}}});
+art('lgHeat',F=>{const L=mkLayer(F);return{frame(t){const c=L.begin('#000');if(!LOGOOK)return;const D=1.4,n=LV.length,u=Math.floor(t/D)%(n*2-2),i=u<n?u:2*n-2-u,W=F.w-240,H=W*ScaleMark.aspect,s=ScaleMark.sample(LV[i]);drawLogo(c,LV[i],120,(F.h-H)/2,W,(x,y)=>{const v=.5+.5*Math.sin(x/s.cols*6-t*1.5+y/s.rows*2);return RAMP[1+Math.min(6,Math.floor(v*6.99))]},{sq:i<3})}}});
+
 /* ---------- run ---------- */
 document.querySelectorAll('.fr').forEach(fr=>{const F={fr,id:fr.dataset.id,w:+fr.dataset.w,h:+fr.dataset.h,stage:fr.querySelector('.stage'),el:fr.querySelector('.art'),layers:[],vis:false};
   CURF=F;Object.assign(F,ARTS[F.id](F));CURF=null;INST.push(F);new IntersectionObserver(es=>F.vis=es[0].isIntersecting,{rootMargin:'100px'}).observe(fr)});
@@ -1280,7 +1293,7 @@ async function mp4(F){const secs=F.loop>0?F.loop:F.loop===0?4:8,fps=+document.ge
     await enc.flush();muxer.finalize();save(new Blob([target.buffer],{type:useAVC?'video/mp4':'video/webm'}),name(F)+`-${fps}fps.`+(useAVC?'mp4':'webm'))}
   catch(e){if(e.message!=='cancelled')alert('Export failed: '+e.message)}
   finally{for(const a of anims){try{a.play()}catch(e){}}anims.clear();(F.vids||[]).forEach(v=>{if(v.loop)v.play().catch(()=>{})});F.exporting=false;F._dk=null;fit()}}
-const LOOPS={r2a:8,r2s:8,mapui:14,worldmap:14,mapocean:14,mapdots:14,mapband:14,mapcol:14,mapplus:14,mapfeed:14,mapnone:14,stMap:14,x11:14,hWorld:14,nlogo:8,nsquare:9,nsettle:7.6,stSettle:9,nsort:9,button:6,dissolve:5,palanim:20.8,pairbt:5.46,pairoy:5.46,pairpg:5.46,kinetic:7.2,stKinetic:7.2,orbit:17.6,rhover:10,rskel:13.84,rskel2:13.84,robotsq:13.84,mono:13.84,split:13.84,stHalf:13.84,sysPost:13.84,sys43:13.84,x20:13.84,hero:6,mono2:6,hFunnel:9,stBoard:7,stTicker:14,stPoll:7,gTimelineStory:8,gTimeline:8,x17:7,gD2D:5,qLoader:6,wLoader:7,qCount:60,gTag:4,layers:2,social3:2,stIcon:2,typewrite:12,bRSI:7,bClini:8,bHSS:8,bSWE:6,bRubrics:6,bTutor:6,bHLE:8,s1:7,s2:7.2,s3:7,c5:8.7,w1:7,w2:6,w5:8,hs1:17.1,hs2:16.8,hs3:8,flickA:7.2,flickB:7.2,x3:8,x8:6,x13:7,x15:6,x16:10.4,stack:10.4,x24:4.9,bayer:9,decode:13.6,stats:14.4,contributors:8,ripple:9,heatword:0};
+const LOOPS={lgRes:15.4,lgResSq:15.4,lgHeat:19.6,r2a:8,r2s:8,mapui:14,worldmap:14,mapocean:14,mapdots:14,mapband:14,mapcol:14,mapplus:14,mapfeed:14,mapnone:14,stMap:14,x11:14,hWorld:14,nlogo:8,nsquare:9,nsettle:7.6,stSettle:9,nsort:9,button:6,dissolve:5,palanim:20.8,pairbt:5.46,pairoy:5.46,pairpg:5.46,kinetic:7.2,stKinetic:7.2,orbit:17.6,rhover:10,rskel:13.84,rskel2:13.84,robotsq:13.84,mono:13.84,split:13.84,stHalf:13.84,sysPost:13.84,sys43:13.84,x20:13.84,hero:6,mono2:6,hFunnel:9,stBoard:7,stTicker:14,stPoll:7,gTimelineStory:8,gTimeline:8,x17:7,gD2D:5,qLoader:6,wLoader:7,qCount:60,gTag:4,layers:2,social3:2,stIcon:2,typewrite:12,bRSI:7,bClini:8,bHSS:8,bSWE:6,bRubrics:6,bTutor:6,bHLE:8,s1:7,s2:7.2,s3:7,c5:8.7,w1:7,w2:6,w5:8,hs1:17.1,hs2:16.8,hs3:8,flickA:7.2,flickB:7.2,x3:8,x8:6,x13:7,x15:6,x16:10.4,stack:10.4,x24:4.9,bayer:9,decode:13.6,stats:14.4,contributors:8,ripple:9,heatword:0};
 const STILL=new Set(['logo','card','statgrid','social','social2','barsposter','papers','x6','pStats','hPrize','x26','lockup','palette','palcards','palprop','type','typescale','components','colorblock','manifesto','pSplit','x1','x2','x12','x21','x22','x23','x28','x29','hCover','hNature','gLabs','gWho','gSEAL','gQuoteStory','gBillboard','gIndex','gSince','gLabsTag','q1','q2','q4','q6','q8','q10','w3','bn2','bn4','s4','s5','f1','f2','f3','f4','f5','f6','f7','f8','qStickers','x4']);
 INST.forEach(F=>{let L=LOOPS[F.id];if(L===undefined){if(STILL.has(F.id))L=0;else{const src=ARTS[F.id].toString(),m=src.match(/fract\(t\/([\d.]+)\)/)||src.match(/phase\(t,([\d.]+)\)/);L=m?+m[1]:/drawMark/.test(src)?2.86:(/video\('media\/hands/.test(src)?6:/video\('media\/case\/robot/.test(src)?13.84:-1)}}F.loop=L;
   const sz=F.fr.querySelector('figcaption>span:nth-child(2)');if(sz)sz.textContent+=L===0?'  ·  STILL':L>0?`  ·  ${(+L.toFixed(1))}S LOOP`:'  ·  CONTINUOUS'});

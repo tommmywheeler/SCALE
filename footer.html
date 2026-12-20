@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SCALE — Footer prototype</title>
+<style>
+@font-face{font-family:"PP NeueBit";src:url(fonts/PPNeueBit-Bold.otf) format("opentype");font-weight:700;font-display:block}
+@font-face{font-family:"PP Agrandir Narrow";src:url(fonts/PPAgrandir-NarrowRegular.otf) format("opentype");font-weight:400;font-display:block}
+*{box-sizing:border-box}html,body{margin:0;background:#000;color:#F5F5F5;font:16px/1.4 "PP Agrandir Narrow",system-ui,sans-serif;letter-spacing:.015em}
+a{color:inherit;text-decoration:none}
+.filler{max-width:1288px;margin:0 auto;padding:120px 16px}
+.filler h1{margin:0 0 24px;font-weight:400;font-size:clamp(44px,6vw,92px);line-height:1;letter-spacing:-.012em}
+.filler p{color:#9a9a9a;max-width:52ch;font-size:18px}
+.filler .blk{height:120vh;border-top:1px solid #1e1e1e;margin-top:80px;display:grid;place-items:center;color:#333;font:700 20px/1 "PP NeueBit",monospace;letter-spacing:.08em}
+#foot{margin-top:0;border-top:1px solid #1e1e1e;overflow:hidden}
+#foot .fwrap{max-width:1288px;margin:0 auto;padding:72px 16px 0}
+#foot .ftop{display:grid;grid-template-columns:140px minmax(0,1fr);gap:24px}
+#foot .flogo{font:700 46px/1 "PP NeueBit",monospace;letter-spacing:.05em;color:#F5F5F5;align-self:start;margin-top:-4px}
+#foot .fcols{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:24px}
+#foot h4{margin:0 0 16px;font:700 18px/1 "PP NeueBit",monospace;letter-spacing:.08em;text-transform:uppercase;color:#6a6a6a}
+#foot ul{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+#foot li a{position:relative;font-size:14px;line-height:1.3;color:#bdbdbd;transition:color .2s,padding .25s}
+#foot li a::before{content:"";position:absolute;left:0;top:50%;width:5px;height:5px;margin-top:-3px;border-radius:50%;background:#D7FC4F;opacity:0;transform:scale(0);transition:opacity .2s,transform .25s}
+#foot li a:hover,#foot li a:focus-visible{color:#F5F5F5;padding-left:12px}
+#foot li a:hover::before,#foot li a:focus-visible::before{opacity:1;transform:none}
+#foot .ftag{margin:120px 0 0;font-size:clamp(40px,6vw,84px);line-height:1.02;letter-spacing:-.012em;max-width:16ch}
+#foot .fbar{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-top:96px;padding-bottom:40px}
+#foot .soc{display:flex;gap:8px}
+#foot .sq{position:relative;display:grid;place-items:center;width:36px;height:36px;border:1.5px solid #F5F5F5;color:#F5F5F5;overflow:hidden}
+#foot .sq canvas{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated}
+#foot .sq span{position:relative;display:grid}
+#foot .sq svg{width:15px;height:15px}
+#foot .legal{margin:0;text-align:right;font-size:12px;line-height:1.7;font-weight:400;letter-spacing:.03em;color:#6a6a6a}
+#foot .legal a{color:#9a9a9a;text-decoration:underline;text-underline-offset:2px}
+#foot .legal a:hover{color:#F5F5F5}
+#foot .fmark{--pad:clamp(16px,3vw,44px);margin-top:72px;padding:var(--pad);border-top:1px solid #1e1e1e}
+#foot .fmark canvas{display:block;width:100%}
+#foot .mpick{display:flex;align-items:center;gap:4px;font:700 16px/1 "PP NeueBit",monospace;letter-spacing:.08em;color:#6a6a6a}
+#foot .mpick span{margin-right:6px}
+#foot .mpick button{width:26px;height:26px;border:1px solid #333;background:none;color:#9a9a9a;font:inherit;cursor:pointer}
+#foot .mpick button[aria-pressed=true]{background:#F5F5F5;border-color:#F5F5F5;color:#000}
+#foot .mpick em{margin-left:8px;font-style:normal;color:#9a9a9a}
+#foot .ftop{grid-template-columns:minmax(0,1fr)}
+#foot .fcols{grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 24px}
+#foot .ftag{margin-top:88px}
+#foot .fbar{flex-direction:column;align-items:flex-start}
+#foot .legal{text-align:left}
+#foot .sq').forEach(b=>pxButton(b,null,'#F5F5F5','#F5F5F5','#000'));
+
+/* ---------- latest: dot thumbnails for research, drawn like the hero (brand ramp, dithered), warm up under the cursor ---------- */
+function dotThumb(cv){
+  const ctx=cv.getContext('2d'),im=new Image(),n=+cv.dataset.cols||50,R=['',C.blue,C.red,C.pink,C.teal,C.green,C.yellow,'#F5F5F5'],M=R.length,BY=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5];
+  let lum=null,cols=0,rows=0,pitch=0,dpr=1,heat=null,mx=-1e4,my=-1e4,raf=0,last=0;
+  const prep=()=>{const w=cv.clientWidth,h=cv.clientHeight;if(!w||!im.naturalWidth)return;dpr=Math.min(2,devicePixelRatio||1);cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr);
+    cols=n;pitch=w/n;rows=Math.ceil(h/pitch);const o=document.createElement('canvas');o.width=cols;o.height=rows;const x=o.getContext('2d');
+    const s=Math.max(cols/im.naturalWidth,rows/im.naturalHeight),iw=im.naturalWidth*s,ih=im.naturalHeight*s;x.drawImage(im,(cols-iw)/2,(rows-ih)/2,iw,ih);
+    const d=x.getImageData(0,0,cols,rows).data;lum=new Float32Array(cols*rows);for(let i=0;i<lum.length;i++)lum[i]=(d[i*4]*.3+d[i*4+1]*.59+d[i*4+2]*.11)/255;
+    const so=[...lum].sort((a,b)=>a-b),lo=so[Math.floor(so.length*.04)],hi=so[Math.floor(so.length*.985)];for(let i=0;i<lum.length;i++)lum[i]=Math.max(0,Math.min(1,(lum[i]-lo)/(hi-lo||1)));
+    heat=new Float32Array(cols*rows);draw()}
+#foot .flogo{visibility:hidden}
+#foot .bigmark{position:relative;margin-top:64px;padding:0 16px}
+#foot .bigmark canvas{display:block;width:100%}
+</style></head><body>
+<section class="filler"><span style="font:700 18px/1 'PP NeueBit',monospace;letter-spacing:.08em;color:#6a6a6a">FOOTER PROTOTYPE</span><h1>Scroll to the bottom.</h1><p>As the footer comes into view the wordmark gains resolution, more pixels as you go. Keep scrolling at the very bottom and it stretches, then springs back when you stop.</p><div class="blk">CONTENT</div></section>
+<footer id="foot"><div class="fwrap"><div class="ftop"><a class="flogo" href="#" aria-label="Scale home">SCALE</a><div class="fcols" role="navigation" aria-label="Footer"><div><h4>Products</h4><ul><li><a href="#">Scale Data Engine</a></li><li><a href="#">Scale GenAI Portfolio</a></li><li><a href="#">Scale Donovan</a></li></ul></div><div><h4>Solutions</h4><ul><li><a href="#">Enterprise</a></li><li><a href="#">Insurance</a></li><li><a href="#">Healthcare</a></li><li><a href="#">National Security</a></li><li><a href="#">US Public Sector</a></li><li><a href="#">Global Public Sector</a></li></ul></div><div><h4>Resources</h4><ul><li><a href="#">Blog</a></li><li><a href="#">Contact Us</a></li><li><a href="#">Events</a></li><li><a href="#">Partnerships</a></li><li><a href="#">Data Partnerships</a></li><li><a href="#">Documentation</a></li><li><a href="#">Brand Guidelines</a></li></ul></div><div><h4>Research</h4><ul><li><a href="#">Research Papers</a></li><li><a href="#">Frontier Leaderboards</a></li><li><a href="#">Labs</a></li><li><a href="#">Research Blog</a></li><li><a href="#">Research Careers</a></li></ul></div><div><h4>Company</h4><ul><li><a href="#">About</a></li><li><a href="#">Careers</a></li><li><a href="#">Security</a></li><li><a href="#">Terms</a></li><li><a href="#">Privacy</a></li><li><a href="#">Modern Slavery Statement</a></li></ul></div></div></div><div class="fbar"><div class="soc"><a class="sq" href="#" aria-label="LinkedIn"><canvas></canvas><span><svg viewBox="60 60 336 336" aria-hidden="true"><g fill="currentColor"><path d="M107.255,69.215c20.873,0.017,38.088,17.257,38.043,38.234c-0.05,21.965-18.278,38.52-38.3,38.043c-20.308,0.411-38.155-16.551-38.151-38.188C68.847,86.319,86.129,69.199,107.255,69.215z"/><path d="M129.431,386.471H84.71c-5.804,0-10.509-4.705-10.509-10.509V185.18c0-5.804,4.705-10.509,10.509-10.509h44.721c5.804,0,10.509,4.705,10.509,10.509v190.783C139.939,381.766,135.235,386.471,129.431,386.471z"/><path d="M386.884,241.682c0-39.996-32.423-72.42-72.42-72.42h-11.47c-21.882,0-41.214,10.918-52.842,27.606c-1.268,1.819-2.442,3.708-3.52,5.658c-0.373-0.056-0.594-0.085-0.599-0.075v-23.418c0-2.409-1.953-4.363-4.363-4.363h-55.795c-2.409,0-4.363,1.953-4.363,4.363V382.11c0,2.409,1.952,4.362,4.361,4.363l57.011,0.014c2.41,0.001,4.364-1.953,4.364-4.363V264.801c0-20.28,16.175-37.119,36.454-37.348c10.352-0.117,19.737,4.031,26.501,10.799c6.675,6.671,10.802,15.895,10.802,26.079v117.808c0,2.409,1.953,4.362,4.361,4.363l57.152,0.014c2.41,0.001,4.364-1.953,4.364-4.363V241.682z"/></g></svg></span></a><a class="sq" href="#" aria-label="X"><canvas></canvas><span><svg viewBox="0 0 300 271" aria-hidden="true"><path fill="currentColor" d="m236 0h46l-101 115 118 156h-92.6l-72.5-94.8-83 94.8h-46l107-123-113-148h94.9l65.5 86.6zm-16.1 244h25.5l-165-218h-27.4z"/></svg></span></a></div><p class="legal">Manage your <a href="#">cookie preferences</a><br>Copyright © 2026 Scale AI, Inc. All rights reserved <a href="#">Terms of use</a> &amp; <a href="#">Privacy policy</a></p></div></div></footer>
+<script src="lib/scalemark.js"></script>
+<script>
+(()=>{const host=document.querySelector('#foot .fwrap'),wrap=document.createElement('div');wrap.className='bigmark';const cv=document.createElement('canvas');wrap.appendChild(cv);host.appendChild(wrap);const ctx=cv.getContext('2d');
+const LV=[8,6,4,3,2,1.5,1,.5,.34,.25],MAXS=.7;let W=0,H=0,dpr=1,stretch=0,vel=0,lastInput=0,lastY=scrollY,lvl=-1;
+const size=()=>{dpr=Math.min(2,devicePixelRatio||1);W=wrap.clientWidth-32;H=W*ScaleMark.aspect;cv.width=W*dpr;cv.height=H*(1+MAXS)*dpr;cv.style.height=H*(1+MAXS)+'px'};
+const atBottom=()=>innerHeight+scrollY>=document.documentElement.scrollHeight-2;
+addEventListener('wheel',e=>{if(atBottom()&&e.deltaY>0){vel+=Math.min(60,e.deltaY)*.0009;lastInput=performance.now()}},{passive:true});
+let ty=null;addEventListener('touchstart',e=>ty=e.touches[0].clientY,{passive:true});addEventListener('touchmove',e=>{if(ty===null)return;const y=e.touches[0].clientY,d=ty-y;ty=y;if(atBottom()&&d>0){vel+=d*.003;lastInput=performance.now()}},{passive:true});addEventListener('touchend',()=>ty=null);
+addEventListener('scroll',()=>{const d=scrollY-lastY;lastY=scrollY;if(d>0&&innerHeight+scrollY>=document.documentElement.scrollHeight-160){vel+=Math.min(d,120)*.0012;lastInput=performance.now()}},{passive:true});
+const frame=now=>{requestAnimationFrame(frame);if(!W)return;
+  /* resolution: how far the mark has come into view */
+  const r=cv.getBoundingClientRect(),p=Math.max(0,Math.min(1,(innerHeight-r.top-H*MAXS)/(H*1.1))),i=Math.min(LV.length-1,Math.floor(Math.pow(p,1.2)*LV.length)),k=LV[i];
+  /* stretch: pushed by scrolling at the bottom, springs back once input stops */
+  const idle=now-lastInput>90;vel+=-stretch*(idle?.16:.04);vel*=idle?.72:.86;stretch=Math.max(-.08,Math.min(MAXS,stretch+vel));
+  const s=ScaleMark.sample(k),cw=W/s.cols,hh=H*(1+stretch),ch=hh/s.rows,top=H*(1+MAXS)-hh;ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H*(1+MAXS));ctx.fillStyle='#F5F5F5';
+  for(let j=0;j<s.rows;j++)for(let x=0;x<s.cols;x++){if(!s.c[j*s.cols+x])continue;if(k>=2)ctx.fillRect(x*cw,top+j*ch,cw+.4,ch+.4);else{ctx.beginPath();ctx.ellipse(x*cw+cw/2,top+j*ch+ch/2,cw*.42,ch*.42,0,0,7);ctx.fill()}}};
+ScaleMark.ready.then(()=>{size();addEventListener('resize',size);requestAnimationFrame(frame)});
+document.querySelectorAll('a[href="#"]').forEach(a=>a.addEventListener('click',e=>e.preventDefault()));
+})();
+</script></body></html>
