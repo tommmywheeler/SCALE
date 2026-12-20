@@ -920,7 +920,7 @@ art('x30',F=>{const L=mkLayer(F),P=20,cols=Math.ceil(F.w/P),rows=Math.ceil(F.h/P
 /* the system, 4:3: one full-bleed video that switches between source, data and dots */
 art('sys43',F=>{const L=mkLayer(F),vid=video('media/case/robot.mp4'),P=8,V=videoK(F,vid,P,{br:.4}),mk=document.createElement('canvas');mk.width=V.cols;mk.height=V.rows;const sk={ix:SKN.reduce((a,n,i)=>(a[n]=i,a),{}),mx:mk.getContext('2d',{willReadFrequently:true})},CS=24;
   return{frame(t){const c=L.begin('#000');if(vid.readyState<2)return;V.sample();const D=3.4,n=Math.floor(t/D),u=fract(t/D),a=(n+2)%3,b=n%3,w=ss(Math.min(1,u/.3));
-    sysStage(c,w>=1?b:a,vid,0,0,F.w,F.h,V,P,t,sk);if(w<1&&w>0){c.save();c.beginPath();for(let y=0;y<F.h/CS;y++)for(let x=0;x<F.w/CS;x++)if((x/(F.w/CS))*.7+BY[(y&3)*4+(x&3)]*.3<w*1.02)c.rect(x*CS,y*CS,CS+.5,CS+.5);c.clip();sysStage(c,b,vid,0,0,F.w,F.h,V,P,t,sk);c.restore()}}}});
+    sysStage(c,w>=1?b:a,vid,0,0,F.w,F.h,V,P,t,sk);if(w<1&&w>0){c.save();c.beginPath();for(let y=0;y<F.h/CS;y++)for(let x=0;x<F.w/CS;x++)if((x/(F.w/CS))*.7+BY[(y&3)*4+(x&3)]*.3<w*1.02)c.rect(x*CS,y*CS,CS+.5,CS+.5);c.clip();c.fillStyle='#000';c.fillRect(0,0,F.w,F.h);sysStage(c,b,vid,0,0,F.w,F.h,V,P,t,sk);c.restore()}}}});
 
 /* statement, developed */
 const QM=(F,P,x0,y0,size)=>{let pts=null;document.fonts.load('400 40px "PP Agrandir Narrow"').then(()=>{const o=document.createElement('canvas');o.width=F.w;o.height=F.h;const x=o.getContext('2d');x.font=`400 ${size}px "PP Agrandir Narrow"`;x.fillStyle='#fff';x.textBaseline='top';x.fillText('“',x0,y0);const d=x.getImageData(0,0,F.w,F.h).data;pts=[];for(let y=P/2;y<F.h;y+=P)for(let i=P/2;i<F.w;i+=P)if(d[((y|0)*F.w+(i|0))*4+3]>110)pts.push([i,y])});return()=>pts};
@@ -1169,7 +1169,7 @@ const r2Stage=(c,mode,K,F,t,cx,P=8)=>{const{vid,V,sk}=K,{Q,ox,oy,s,VW,VH}=R2Q(vi
 const skel3=cx=>F=>{const L=mkLayer(F),K=r2Kit(F,cx);return{frame(t){const c=L.begin('#000');if(K.vid.readyState<2)return;K.V.sample();r2Stage(c,2,K,F,t,cx)}}};
 /* the #35 system, robot 2: full bleed, switching */
 const r2Sys=cx=>F=>{const L=mkLayer(F),K=r2Kit(F,cx),CS=24;return{frame(t){const c=L.begin('#000');if(K.vid.readyState<2)return;K.V.sample();const D=3.4,n=Math.floor(t/D),u=fract(t/D),a=(n+2)%3,b=n%3,w=ss(Math.min(1,u/.3));
-  r2Stage(c,w>=1?b:a,K,F,t,cx);if(w<1&&w>0){c.save();c.beginPath();for(let y=0;y<F.h/CS;y++)for(let x=0;x<F.w/CS;x++)if((x/(F.w/CS))*.7+BY[(y&3)*4+(x&3)]*.3<w*1.02)c.rect(x*CS,y*CS,CS+.5,CS+.5);c.clip();r2Stage(c,b,K,F,t,cx);c.restore()}}}};
+  r2Stage(c,w>=1?b:a,K,F,t,cx);if(w<1&&w>0){c.save();c.beginPath();for(let y=0;y<F.h/CS;y++)for(let x=0;x<F.w/CS;x++)if((x/(F.w/CS))*.7+BY[(y&3)*4+(x&3)]*.3<w*1.02)c.rect(x*CS,y*CS,CS+.5,CS+.5);c.clip();c.fillStyle='#000';c.fillRect(0,0,F.w,F.h);r2Stage(c,b,K,F,t,cx);c.restore()}}}};
 art('r2a',skel3(.55));art('r2s',skel3(.55));art('r2sys',r2Sys(.55));art('r2sysSq',r2Sys(.55));
 /* the ten benchmark marks, square */
 art('famSq',F=>{const L=mkLayer(F),P=12,M=13*P,gx=(F.w-2*96-4*M)/3,gy=(F.h-2*150-3*M)/2;return{frame(t){const c=L.begin('#000');[[0,1,2],[3,4,5,6],[7,8,9]].forEach((r,ri)=>r.forEach((i,j)=>{const[id,,,a,b]=FAM[i],x=r.length===4?96+j*(M+gx):96+(M+gx)/2+j*(M+gx);drawMark(c,id,x,150+ri*(M+gy),P,t+i*.3,a,b,'#141414')}))}}});
