@@ -2771,7 +2771,7 @@ art('lgBreath',F=>{const P=10,K=noiseKit(F,P),w=lgType(F);
 /* S108 — 7s square brand reel: original S09, opening of S18, square S04. */
 art('brandReelSquare', F=>{
   // Compose the tracked robot first, then run S18's dot refinement over EVERYTHING.
-  const L=mkLayer(F),clip=video('media/case/robot.mp4'),P=8;
+  const L=mkLayer(F),clip=video('media/case/robot.mp4'),P=8,dotScale=1.2;
   const source=document.createElement('canvas');source.width=F.w;source.height=F.h;
   source.videoWidth=F.w;source.videoHeight=F.h;source.readyState=2;
   const raw=source.getContext('2d'),V=videoK(F,source,P,{br:.6}),dd=dotDraw(L,P),nz=NZ(V.N);
@@ -2806,11 +2806,11 @@ art('brandReelSquare', F=>{
   const robot={frame(t){
     const c=L.begin('#000');if(clip.readyState<2)return;
     trackedComposite(t);if(!V.sample())return;flick(nz,.2);
-    const u=fract(t/9),p=u<.16?0:u<.5?ss((u-.16)/.34):u<.86?1:1-ss((u-.86)/.14);
+    const u=fract(t/9),p=u<.16?0:u<.37?ss((u-.16)/.21):u<.86?1:1-ss((u-.86)/.14);
     const B=LV[Math.min(6,Math.floor(p*6.999))];c.setTransform(1,0,0,1,0,0);
     for(let y=0,i=0;y<V.rows;y++)for(let x=0;x<V.cols;x++,i++){
       let k;if(!B)k=nz[i];else{const bx=Math.min(V.cols-1,(x/B|0)*B+(B>>1)),by=Math.min(V.rows-1,(y/B|0)*B+(B>>1));k=V.K[by*V.cols+bx]}
-      dd(c,k,x*P+P/2,y*P+P/2);
+      dd(c,k,x*P+P/2,y*P+P/2,dotScale);
     }
   }};
   const box=()=>{const el=document.createElement('div');el.className='abs';el.style.cssText='position:absolute;inset:0;overflow:hidden;';F.el.appendChild(el);return el};
