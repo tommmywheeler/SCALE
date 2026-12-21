@@ -2770,8 +2770,22 @@ art('lgBreath',F=>{const P=10,K=noiseKit(F,P),w=lgType(F);
 
 /* S108 — 5.4s square brand reel: the original S09, S18 and a reflowed S04. */
 art('brandReelSquare', F=>{
-  const robot=ARTS.nsquare(F);
-  const video=F.vids?.[F.vids.length-1];
+  // S18 source and palette, with a reel-only dot-radius animation.
+  const L=mkLayer(F), P=16, clip=video('media/case/robot.mp4');
+  const V=videoK(F,clip,P,{br:.6});
+  function growRobot(local){
+    const c=L.begin('#000'); if(!V.sample())return;
+    for(let y=0,i=0;y<V.rows;y++)for(let x=0;x<V.cols;x++,i++){
+      const k=V.K[i]; if(!k)continue;
+      // Stagger the expanding circles outwards, then settle at S18's original size.
+      const cx=x*P+P/2,cy=y*P+P/2;
+      const dist=Math.hypot((cx-F.w/2)/(F.w/2),(cy-F.h/2)/(F.h/2))/Math.SQRT2;
+      const delay=dist*.23+fract(Math.sin(i*127.1+7.85)*43758.5453)*.10;
+      const p=Math.max(0,Math.min(1,(local-delay)/.72));
+      const scale=.10+.90*ss(p)+.20*Math.sin(Math.PI*p)*ss(p);
+      c.fillStyle=RAMP[k];c.beginPath();c.arc(cx,cy,P*.42*scale,0,Math.PI*2);c.fill();
+    }
+  }
   const box=()=>{const el=document.createElement('div');el.className='abs';el.style.cssText='position:absolute;inset:0;overflow:hidden;';F.el.appendChild(el);return el};
   const logoEl=box(),typeEl=box();
   const logo=ARTS.logo({el:logoEl,w:F.w,h:F.h,layers:[]});
@@ -2787,15 +2801,12 @@ art('brandReelSquare', F=>{
     typeEl.style.display=shot===2?'block':'none';
     if(shot===0)logo.frame(0,dt);
     if(shot===1){
-      if(video&&!F.exporting&&video.readyState>=2){
-        const target=F.vt(t,video);
-        if(!video.seeking&&(prev!==1||Math.abs(video.currentTime-target)>.35))video.currentTime=target;
-        if(video.paused)video.play().catch(()=>{});
+      if(!F.exporting&&clip.readyState>=2){
+        const target=F.vt(t,clip);
+        if(!clip.seeking&&(prev!==1||Math.abs(clip.currentTime-target)>.35))clip.currentTime=target;
+        if(clip.paused)clip.play().catch(()=>{});
       }
-      // Play the original S18 noise-to-robot refinement in 1.15s, then hold
-      // its finest dot grid while the source video continues moving.
-      const local=u-1.4, build=Math.max(0,Math.min(1,local/1.15));
-      robot.frame(1.30+(4.50-1.30)*build,dt);
+      growRobot(u-1.4);
     }
     if(shot===2)type.frame((u-3)*1.25,dt);
     prev=shot;
