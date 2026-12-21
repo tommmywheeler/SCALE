@@ -170,6 +170,18 @@ body.solo .hint{display:block}
 
 
 
+<h2 class="sec-h" id="experiments"><span>Experiments</span><span>Instagram stories · 1080 × 1920 · 10 frames</span></h2>
+<figure class="fr" data-id="expOrigin" data-r="916" data-w="1080" data-h="1920"><div class="stage"><div class="art"></div></div><figcaption><span><b>98</b>Intelligence starts with data</span><span>1080 × 1920</span></figcaption></figure>
+<figure class="fr" data-id="expHuman" data-r="916" data-w="1080" data-h="1920"><div class="stage"><div class="art"></div></div><figcaption><span><b>99</b>Human by design</span><span>1080 × 1920</span></figcaption></figure>
+<figure class="fr" data-id="expWorld" data-r="916" data-w="1080" data-h="1920"><div class="stage"><div class="art"></div></div><figcaption><span><b>100</b>The world is our dataset</span><span>1080 × 1920</span></figcaption></figure>
+<figure class="fr" data-id="expLens" data-r="916" data-w="1080" data-h="1920"><div class="stage"><div class="art"></div></div><figcaption><span><b>101</b>What can AI really do?</span><span>1080 × 1920</span></figcaption></figure>
+<figure class="fr" data-id="expPoint" data-r="916" data-w="1080" data-h="1920"><div class="stage"><div class="art"></div></div><figcaption><span><b>102</b>One point changes everything</span><span>1080 × 1920</span></figcaption></figure>
+<figure class="fr" data-id="expSignal" data-r="916" data-w="1080" data-h="1920"><div class="stage"><div class="art"></div></div><figcaption><span><b>103</b>Turn noise into signal</span><span>1080 × 1920</span></figcaption></figure>
+<figure class="fr" data-id="expPhysical" data-r="916" data-w="1080" data-h="1920"><div class="stage"><div class="art"></div></div><figcaption><span><b>104</b>The next frontier is physical</span><span>1080 × 1920</span></figcaption></figure>
+<figure class="fr" data-id="expQuestion" data-r="916" data-w="1080" data-h="1920"><div class="stage"><div class="art"></div></div><figcaption><span><b>105</b>Better questions. Better models.</span><span>1080 × 1920</span></figcaption></figure>
+<figure class="fr" data-id="expTrust" data-r="916" data-w="1080" data-h="1920"><div class="stage"><div class="art"></div></div><figcaption><span><b>106</b>Trust is earned</span><span>1080 × 1920</span></figcaption></figure>
+<figure class="fr" data-id="expBuild" data-r="916" data-w="1080" data-h="1920"><div class="stage"><div class="art"></div></div><figcaption><span><b>107</b>Build what comes next</span><span>1080 × 1920</span></figcaption></figure>
+
 <a class="showall" href="case-archive.html" style="display:grid;place-items:center">Open the archive of earlier explorations →</a>
 
 </main>
@@ -1792,6 +1804,233 @@ art('lgScan2',F=>{const P=10,K=noiseKit(F,P),w=lgType(F,C.green);
 art('lgBreath',F=>{const P=10,K=noiseKit(F,P),w=lgType(F);
   return{frame(t){const c=K.L.begin('#000');c.setTransform(1,0,0,1,0,0);flick(K.nz,.2);const u=fract(t/8),cx=K.cols/2,cy=K.rows/2,f=ss(Math.min(1,Math.max(0,(u-.55)/.35))),R=f*K.cols*.6;
     for(let y=0,i=0;y<K.rows;y++)for(let x=0;x<K.cols;x++,i++){let k=K.nz[i];const d=Math.hypot(x-cx,(y-cy)*1.6);if(d<R)k=K.nz[i]>3?K.nz[i]-3:0;K.dd(c,k,x*P+P/2,y*P+P/2)}w.style.clipPath=`ellipse(${(R*P).toFixed(0)}px ${(R*P/1.6).toFixed(0)}px at 50% 50%)`}}});
+/* ---------- Instagram story experiments / 1080 × 1920 ----------
+   New, independent art directions. All motion is a function of time,
+   so a frame can be rendered deterministically by the gallery exporter. */
+(()=>{
+  const W=1080,H=1920,M=76,TAU=Math.PI*2;
+  const ink='#000000',paper='#F5F5F5',blue='#5323F6',pink='#EB40F7',lime='#D7FC4F',teal='#76FBE7',yellow='#FFFA50',orange='#ED5423';
+  const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
+  const mod=(n,m)=>((n%m)+m)%m;
+  const rand=(x,y=0)=>{const n=Math.sin(x*127.1+y*311.7+23.74)*43758.5453;return n-Math.floor(n)};
+  const mix=(a,b,t)=>a+(b-a)*t;
+  const pulse=(t,seconds)=>.5-.5*Math.cos(TAU*t/seconds);
+  const bayer=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5];
+  const pics={};
+  function photo(name){if(!pics[name]){const im=new Image();im.src='media/img/'+name+'.webp';pics[name]=im}return pics[name]}
+  function rect(c,x,y,w,h,color){c.fillStyle=color;c.fillRect(x,y,w,h)}
+  function line(c,x1,y1,x2,y2,color,width=2){c.strokeStyle=color;c.lineWidth=width;c.beginPath();c.moveTo(x1,y1);c.lineTo(x2,y2);c.stroke()}
+  function dot(c,x,y,r,col){if(r<=0)return;c.fillStyle=col;c.beginPath();c.arc(x,y,r,0,TAU);c.fill()}
+  function text(c,s,x,y,size,color=ink,style='ag',max=Infinity,align='left'){
+    c.textBaseline='alphabetic';c.textAlign=align;c.fillStyle=color;
+    const font=style==='bit'?'700':'400',family=style==='bit'?'PP NeueBit':'PP Agrandir Narrow';
+    c.font=font+' '+size+'px "'+family+'"';
+    const w=c.measureText(s).width;if(w>max)c.font=font+' '+(size*max/w)+'px "'+family+'"';
+    c.fillText(s,x,y);c.textAlign='left';
+  }
+  function words(c,ls,x,y,size,color=ink,leading=.99,max=W-2*M,style='ag'){ls.forEach((s,i)=>text(c,s,x,y+i*size*leading,size,color,style,max))}
+  function label(c,s,x,y,color=ink,align='left'){text(c,s,x,y,34,color,'bit',W-2*M,align)}
+  function brand(c,color=ink,x=M,y=218){text(c,'SCALE',x,y,76,color,'bit',320)}
+  function arrow(c,x,y,col,sz=36){line(c,x,y,x+sz,y-sz,col,3);line(c,x+sz*.25,y-sz,x+sz,y-sz,col,3);line(c,x+sz,y-sz,x+sz,y-sz*.25,col,3)}
+  function foot(c,s,col=ink,y=1690){label(c,s,M,y,col);arrow(c,W-M-36,y-5,col,35)}
+  function coverPhoto(c,name,x,y,w,h,fx=.5,fy=.5){
+    const im=photo(name);rect(c,x,y,w,h,'#202020');if(!im.complete||!im.naturalWidth)return;
+    const s=Math.max(w/im.naturalWidth,h/im.naturalHeight),iw=im.naturalWidth*s,ih=im.naturalHeight*s;
+    c.save();c.beginPath();c.rect(x,y,w,h);c.clip();c.drawImage(im,x+(w-iw)*fx,y+(h-ih)*fy,iw,ih);c.restore()
+  }
+  function cross(c,x,y,r,col){line(c,x-r,y,x+r,y,col,2);line(c,x,y-r,x,y+r,col,2)}
+  const rasters={};
+  function halftone(name,nx,ny,fx=.5,fy=.5){
+    const key=[name,nx,ny,fx,fy].join(':');if(rasters[key])return rasters[key];
+    const im=photo(name);if(!im.complete||!im.naturalWidth)return null;
+    const cv=document.createElement('canvas');cv.width=nx;cv.height=ny;const c=cv.getContext('2d',{willReadFrequently:true});
+    const scale=Math.max(nx/im.naturalWidth,ny/im.naturalHeight),w=im.naturalWidth*scale,h=im.naturalHeight*scale;
+    c.drawImage(im,(nx-w)*fx,(ny-h)*fy,w,h);const p=c.getImageData(0,0,nx,ny).data;
+    const vals=new Float32Array(nx*ny);for(let i=0;i<vals.length;i++)vals[i]=(.2126*p[i*4]+.7152*p[i*4+1]+.0722*p[i*4+2])/255;
+    return rasters[key]=vals;
+  }
+  function htPhoto(c,name,x,y,w,h,p,color,bg,fx=.5,fy=.5,negative=false){
+    rect(c,x,y,w,h,bg);let nx=Math.floor(w/p),ny=Math.floor(h/p),vals=halftone(name,nx,ny,fx,fy);if(!vals)return;
+    for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){
+      const v=negative?1-vals[j*nx+i]:vals[j*nx+i],a=clamp((v-.1)*1.17);
+      dot(c,x+(i+.5)*p,y+(j+.5)*p,Math.sqrt(a)*p*.48,color)
+    }
+  }
+  function story(id,bg,render){art(id,F=>{const L=mkLayer(F);return{frame(t){const c=L.begin(bg);c.imageSmoothingEnabled=true;render(c,t)}}})}
+
+  // 01 — an optical sculpture assembled from a precisely projected dot lattice.
+  story('expOrigin',ink,(c,t)=>{
+    brand(c,paper);label(c,'DATA → INTELLIGENCE',W-M,215,lime,'right');
+    // Fold two ribbons around an empty axis; depth controls the intensity and dot radius.
+    const a=TAU*t/8,points=[];
+    for(let j=0;j<78;j++)for(let i=0;i<35;i++){
+      const u=j/77,v=(i/34-.5),angle=(u*1.72-.78)*Math.PI+.23*Math.sin(a);
+      const r=282+v*252,xx=Math.cos(angle)*r,zz=Math.sin(angle)*r;
+      const yy=(u-.5)*810+v*200*Math.cos(angle*1.4);
+      const rot=.27*Math.sin(a+.4),x=xx*Math.cos(rot)+zz*Math.sin(rot),z=-xx*Math.sin(rot)+zz*Math.cos(rot);
+      const persp=1.14+z/1000;
+      points.push({x:540+x*persp,y:825+yy*.97+z*.20,z,v,j,i})
+    }
+    points.sort((p,q)=>p.z-q.z);const ramp=[blue,blue,pink,teal,lime,yellow,paper];
+    for(const p of points){const q=clamp((p.z+425)/850),i=Math.min(ramp.length-1,Math.floor((q*.85+rand(p.j,p.i)*.12)*ramp.length));dot(c,p.x,p.y,3.8+q*5.2,ramp[i])}
+    words(c,['Intelligence','starts with data.'],M,1480,142,paper,.96);
+    line(c,M,1648,W-M,1648,'#555555',1);label(c,'THE FOUNDATION OF AI',M,1693,lime)
+  });
+
+  // 02 — documentary photograph, asymmetric editorial frame.
+  story('expHuman',paper,(c)=>{
+    brand(c,ink);label(c,'HUMAN EXPERTISE',W-M,215,ink,'right');
+    coverPhoto(c,'teleop',M,286,928,918,.28,.5);
+    // A single high-contrast strip reframes the image as data.
+    htPhoto(c,'teleop',790,286,214,918,11,lime,ink,.77,.5);
+    line(c,790,286,790,1204,paper,3);
+    rect(c,M,286,120,14,lime);
+    words(c,['Human by','design.'],M,1360,174,ink,.89);
+    line(c,M,1598,W-M,1598,ink,2);
+    text(c,'Expertise is the starting point.',M,1678,55,ink,'ag',928);
+  });
+
+  // 03 — an editorial triptych, showing the breadth of data without fabricated metrics.
+  story('expWorld',ink,(c)=>{
+    brand(c,paper);label(c,'THE REAL WORLD',W-M,215,teal,'right');
+    words(c,['The world is','our dataset.'],M,396,151,paper,.94);
+    const rows=[['robot','PHYSICAL AI',lime,.55],['turbines','ENERGY',yellow,.43],['space','EXPLORATION',pink,.54]];
+    rows.forEach(([im,lab,col,fx],i)=>{
+      const y=604+i*326;
+      coverPhoto(c,im,M,y,928,300,fx,.5);
+      rect(c,M,y,12,300,col);rect(c,M+12,y+240,360,60,ink);
+      label(c,lab,M+32,y+281,paper);
+      // A single registration cross, not a simulated data annotation.
+      cross(c,W-M-28,y+28,10,col)
+    });
+    line(c,M,1610,W-M,1610,'#5a5a5a',1);
+    foot(c,'FROM SOURCE TO DEPLOYMENT',teal,1690)
+  });
+
+  // 04 — benchmark lens: a pulsing, regular dot grid bends into a luminous target.
+  story('expLens',blue,(c,t)=>{
+    brand(c,paper);label(c,'SCALE LABS',W-M,215,teal,'right');
+    words(c,['What can AI','really do?'],M,390,160,paper,.93);
+    const phase=TAU*t/6,P=20,cx=540,cy=1070;
+    for(let y=680;y<=1460;y+=P)for(let x=100;x<=980;x+=P){
+      const dx=x-cx,dy=y-cy,r=Math.hypot(dx,dy),ang=Math.atan2(dy,dx);
+      const R=310+30*Math.cos(phase);
+      const ring=Math.min(Math.abs(r-R),Math.abs(r-R*.67),Math.abs(r-R*.31));
+      const gate=clamp(1-ring/56),vis=clamp((490-r)/75);
+      const spin=.5+.5*Math.cos(ang*3-phase+r*.015);
+      const col=gate>.64?(spin>.58?lime:paper):'#8264FA';
+      if(vis>0)dot(c,x,y,(1.7+7.5*gate)*vis,col)
+    }
+    cross(c,cx,cy,26,lime);
+    line(c,M,1555,W-M,1555,'#A893FD',1);
+    text(c,'Testing the limits of intelligence.',M,1624,54,paper,'ag',928);foot(c,'EXPLORE RESEARCH',teal,1698)
+  });
+
+  // 05 — one data point, then a cascade. The point remains the hero throughout.
+  story('expPoint',lime,(c,t)=>{
+    brand(c,ink);label(c,'EVERY POINT COUNTS',W-M,215,ink,'right');
+    words(c,['One point','changes','everything.'],M,395,158,ink,.91);
+    const u=pulse(t,5),x0=M+25,y0=917,P=63,cols=15,rows=10,ix=7,iy=4;
+    for(let y=0;y<rows;y++)for(let x=0;x<cols;x++){
+      const d=Math.hypot(x-ix,y-iy),q=clamp((u*9-d+.4)/2.5);
+      dot(c,x0+x*P,y0+y*P,4+q*7.5,q>.72?blue:ink);
+    }
+    const X=x0+ix*P,Y=y0+iy*P;
+    dot(c,X,Y,35+u*21,lime);dot(c,X,Y,28+u*16,blue);
+    line(c,M,1575,W-M,1575,ink,2);
+    text(c,'Precision begins at the smallest scale.',M,1650,52,ink,'ag',928);
+  });
+
+  // 06 — noise and a coherent traveling signal from a single data lattice.
+  story('expSignal',ink,(c,t)=>{
+    brand(c,paper);label(c,'SIGNAL PROCESSING',W-M,215,teal,'right');
+    const phase=TAU*t/7,P=12,y0=390,rows=79,cols=77;
+    const colors=[blue,blue,pink,pink,teal,lime,yellow,paper];
+    for(let j=0;j<rows;j++)for(let i=0;i<cols;i++){
+      const x=M+(i+.5)*P,y=y0+(j+.5)*P,xx=i/(cols-1),yy=j/(rows-1);
+      // A fixed gradient blends stochastic input into a sharply readable modulated waveform.
+      const wave=.49+(.22+.05*Math.cos(phase+yy*5))*Math.sin(xx*9.5+phase);
+      const spread= Math.abs(yy-wave);
+      const signal=Math.exp(-spread*13.5),noise=rand(i,j);
+      const f=clamp(xx*1.3-.09);
+      const v=mix(noise*.58,signal*.94,f);const k=Math.floor(clamp(v+(bayer[(j%4)*4+i%4]/16-.5)*.13)*7);
+      if(v>.09)dot(c,x,y,1.5+4.1*clamp(v*1.3),colors[k])
+    }
+    label(c,'NOISE',M,372,'#A0A0A0');label(c,'SIGNAL',W-M,372,lime,'right');
+    words(c,['Turn noise','into signal.'],M,1480,150,paper,.92);
+    foot(c,'HIGH-QUALITY DATA',teal,1690)
+  });
+
+  // 07 — two-ink poster with a halftone image from the existing robotics assets.
+  story('expPhysical',pink,(c)=>{
+    brand(c,ink);label(c,'PHYSICAL AI',W-M,215,ink,'right');
+    words(c,['The next','frontier is','physical.'],M,390,158,ink,.9);
+    htPhoto(c,'robot',M,854,928,728,11,ink,pink,.62,.45,true);
+    // Deliberate, cut-off grid edge and solid type panel.
+    line(c,M,826,W-M,826,ink,2);line(c,M,1608,W-M,1608,ink,2);
+    label(c,'TEACHING MACHINES THE REAL WORLD',M,1685,ink)
+  });
+
+  // 08 — giant typographic question, rebuilt from the brand's bit-grid.
+  // The question mark is sampled from the actual typeface once it is loaded.
+  let question=null,lastFont=false;
+  function qMask(){
+    const ready=document.fonts.check('700 620px "PP NeueBit"');if(question&&lastFont===ready)return question;
+    const cv=document.createElement('canvas');cv.width=720;cv.height=820;const c=cv.getContext('2d',{willReadFrequently:true});
+    c.font='700 1050px "PP NeueBit"';c.textAlign='center';c.textBaseline='middle';c.fillText('?',360,405);
+    const data=c.getImageData(0,0,720,820).data;const p=[];for(let y=9;y<820;y+=15)for(let x=9;x<720;x+=15){if(data[(y*720+x)*4+3]>120)p.push([x,y])}
+    if(p.length){question=p;lastFont=ready}return question||[];
+  }
+  story('expQuestion',paper,(c,t)=>{
+    brand(c,ink);label(c,'SCALE LABS',W-M,215,blue,'right');
+    const a=TAU*t/6,ps=qMask();
+    if(ps.length){
+      const minX=Math.min(...ps.map(p=>p[0])),maxX=Math.max(...ps.map(p=>p[0])),
+        minY=Math.min(...ps.map(p=>p[1])),maxY=Math.max(...ps.map(p=>p[1]));
+      const k=Math.min(810/(maxX-minX),930/(maxY-minY)),ox=540-(minX+maxX)*k/2,oy=750-(minY+maxY)*k/2;
+      for(const [x,y] of ps){
+        const v=.5+.5*Math.sin(a+y*.012+x*.007),i=v>.78?0:v>.53?1:v>.27?2:3;
+        dot(c,ox+x*k,oy+y*k,k*5.8,[pink,blue,ink,'#B6B6B6'][i])
+      }
+    }
+    words(c,['Better questions.','Better models.'],M,1400,150,ink,.94);
+    line(c,M,1585,W-M,1585,ink,2);
+    foot(c,'RESEARCH & EVALUATION',blue,1690)
+  });
+
+  // 09 — a photographic test strip / scan. No simulated performance scores.
+  story('expTrust',teal,(c,t)=>{
+    brand(c,ink);label(c,'RELIABLE AI',W-M,215,ink,'right');
+    words(c,['Trust is','earned.'],M,405,177,ink,.91);
+    const x=M,y=650,w=928,h=735,scan=x+w*(.10+.80*pulse(t,7));
+    coverPhoto(c,'xray',x,y,w,h,.55,.5);
+    c.save();c.beginPath();c.rect(x,y,scan-x,h);c.clip();htPhoto(c,'xray',x,y,w,h,12,teal,ink,.55,.5);c.restore();
+    line(c,scan,y,scan,y+h,teal,3);
+    rect(c,scan-12,y+h-12,24,24,teal);
+    line(c,M,1420,W-M,1420,ink,2);
+    words(c,['Measure what','matters.'],M,1510,80,ink,1.02);
+    foot(c,'EVALUATION & SAFETY',ink,1690)
+  });
+
+  // 10 — recruitment / expertise: three portrait crops with a unified, coloured rhythm.
+  story('expBuild',yellow,(c)=>{
+    brand(c,ink);label(c,'PEOPLE POWER AI',W-M,215,ink,'right');
+    const imgs=[['p2',pink,.52],['p4',blue,.52],['p1',orange,.52]],colW=304;
+    imgs.forEach(([im,col,fx],i)=>{
+      const x=M+i*(colW+8);rect(c,x,290,colW,732,col);
+      coverPhoto(c,im,x,290,colW,650,fx,.48);
+      rect(c,x,940,colW,82,col);
+      for(let j=0;j<4;j++)for(let q=0;q<15;q++){
+        const v=clamp((q+j*2-i*4)/12);dot(c,x+14+q*19,953+j*18,2+v*5,ink);
+      }
+    });
+    words(c,['Build what','comes next.'],M,1210,175,ink,.94);
+    line(c,M,1450,W-M,1450,ink,2);
+    words(c,['Bring your expertise','to the frontier.'],M,1535,69,ink,1.02);
+    foot(c,'EXPLORE OPPORTUNITIES',ink,1690)
+  });
+})();
+
 /* ---------- run ---------- */
 document.querySelectorAll('.fr').forEach(fr=>{const F={fr,id:fr.dataset.id,w:+fr.dataset.w,h:+fr.dataset.h,stage:fr.querySelector('.stage'),el:fr.querySelector('.art'),layers:[],vis:false};
   CURF=F;Object.assign(F,ARTS[F.id](F));CURF=null;INST.push(F);new IntersectionObserver(es=>F.vis=es[0].isIntersecting,{rootMargin:'100px'}).observe(fr)});
@@ -1849,7 +2088,7 @@ async function mp4(F){const secs=F.loop>0?F.loop:F.loop===0?4:8,fps=+document.ge
   catch(e){if(e.message!=='cancelled')alert('Export failed: '+e.message)}
   finally{for(const a of anims){try{a.play()}catch(e){}}anims.clear();(F.vids||[]).forEach(v=>{if(v.loop)v.play().catch(()=>{})});F.exporting=false;F._dk=null;fit()}}
 window.__x={prepFonts,compose,stepAnims,stepVideos,setScale};
-const LOOPS={sxPoll:6,sxCountdown:10,sxDotPhoto:7,sxStrip:12,sxSwipe:6,sxCount:6,sxLeader:6,sxWords:4,sxBefore:6,sxBars:6,sxEnd:4,sxPhotoFull:0,sxPhotoCard:0,sxQuote:0,sxSplitPhoto:0,sxPaper:0,sxDay:0,sxAMA:0,sxPin:0,sxSpeaker:0,soTilt:10,soMarq:12,soProfile:14,soPhotoBg:5.236,soIso:3.927,soReveal:8,soFan:7.854,soScatter:10,soFeed:12,soBanner:12,soZoom:9,soSpot:12.8,soCarousel:10.8,styTilt:15,soGrid:0,soPink:0,soIGgrid:0,soEditorial:0,soSplit:0,soGutter:0,soStripes:0,stySlide:15,styCube:15,styDots:16.0,styWipe:15,styZoom:15,styFlick:13.0,styCircle:15,styPush:15,styPixel:15,styPhoto:18.2,styMix:18,styCut:8.0,styThree:15,styPhotoBg:15,styFive:15,styHero:15,styHalf:15,stySquare:15,styBoard:15,lgNoise:7,lgSettle:9.25,lgRes2:7,lgScan2:7,lgBreath:8,evAud:13.96,evAudSplit:0,evSpace:-1,evRobot:8,evHands:6,evWind:8,evDisc:31.4,evBand:0,evBlueHalf:0,evPanels:8,gWaffle:7,gSwarm:8,gSlope:7,gDumbbell:7,gBump:9,gUnits:8,gCalendar:8,gTree:8,gRadial:8,gStack:8,r7Dither:8,r7Grid:6,r7Scan:7,r7Portrait:0,r7Trio:0,r7Detect:8,r7Xray:0,r7Space:10.4,r7Strips:0,r7Teleop:0,r7Fill:0,r7Manifesto:0,r7Numbers:0,r7Count:8,r7AI:13.96,r7Flap:10.4,r7Board:9,r7Ladder:0,r7Sort:9,r7Carve:15.7,r7Tunnel:8.33,r7Powers:0,r7Bloom:4,r7Contour:25.1,r7Spectrum:-1,r7Rain:-1,r7Ticker:-1,r7Moire:15.7,r7Scatter:7,r7Rings:0,r7OOH:0,r7App:0,r7Badge:0,r7Stickers:0,r7Slide:0,r7Tool:10,r7Report:0,r7Book:0,r7Way:0,r7Title:7,r7Quote:0,r7Speaker:0,r7Hiring:0,r7Paper:0,r7StatStory:7,r7Teaser:6,r7Launch:2.86,r7Reveal:8,r7Wall:0,r7End:6,chBars:6,chLine:6,chMatrix:6,globe:28.56,globeMono:28.56,globeBlue:28.56,globeHeat:28.56,globeHalf:28.56,globeRise:78.5,chLeader:7,chArea:8,chDonut:7,chScatter:8,chMulti:10.47,evRings:4,evDither:7.85,evScan:8.33,evField:10.47,famGrid:0,eventBlue:-1,wSite:12.6,wPhones:12.6,wPhone:12.6,wDuo:12.6,heroCropV:12.6,wZoom:9,wWall:-1,wWipe:12.6,bayer:6.98,rampW:4.49,palDots:5.24,counterSq:10,stream:-1,chartKit:6,eventSlide:-1,btnStates:5.71,ringLoader:3.93,quoteW:3.33,resTri:8,motion:4,heroCrop:12.6,flickDots:11.2,flickSplit:9.6,flickStack:8.8,globe:25.13,papers:9,flickA:7.2,orbitW:17.6,windDot:8,windTrack:8,windSys:10.2,r2sys:10.2,r2sysSq:10.2,lgRes:15.4,lgResSq:15.4,lgHeat:19.6,r2a:8,r2s:8,mapui:14,worldmap:14,mapocean:14,mapdots:14,mapband:14,mapcol:14,mapplus:14,mapfeed:14,mapnone:14,stMap:14,x11:14,hWorld:14,nlogo:8,nsquare:9,nsettle:7.606,stSettle:9,nsort:9,button:6,dissolve:5,palanim:20.8,pairbt:5.46,pairoy:5.46,pairpg:5.46,kinetic:7.2,stKinetic:7.2,orbit:17.6,rhover:10,rskel:13.84,rskel2:13.84,robotsq:13.84,mono:13.84,split:8,stHalf:13.84,sysPost:13.84,sys43:13.84,x20:13.84,hero:6,mono2:6,hFunnel:9,stBoard:7,stTicker:14,stPoll:7,gTimelineStory:8,gTimeline:8,x17:7,gD2D:5,qLoader:5,wLoader:7,qCount:60,gTag:4,layers:2,social3:2,stIcon:2,typewrite:17.33,bRSI:7,bClini:8,bHSS:8,bSWE:6,bRubrics:6,bTutor:6,bHLE:8,s1:7,s2:7.2,s3:7,c5:8.7,w1:7,w2:6,w5:8,hs1:17.1,hs2:16.8,hs3:8,flickA:7.2,flickB:7.2,x3:8,x8:6,x13:7,x15:6,x16:10.4,stack:10.4,x24:4.9,bayer:9,decode:13.6,stats:14.4,contributors:8,ripple:9,heatword:0};
+const LOOPS={expOrigin:8,expHuman:0,expWorld:0,expLens:6,expPoint:5,expSignal:7,expPhysical:0,expQuestion:6,expTrust:7,expBuild:0,sxPoll:6,sxCountdown:10,sxDotPhoto:7,sxStrip:12,sxSwipe:6,sxCount:6,sxLeader:6,sxWords:4,sxBefore:6,sxBars:6,sxEnd:4,sxPhotoFull:0,sxPhotoCard:0,sxQuote:0,sxSplitPhoto:0,sxPaper:0,sxDay:0,sxAMA:0,sxPin:0,sxSpeaker:0,soTilt:10,soMarq:12,soProfile:14,soPhotoBg:5.236,soIso:3.927,soReveal:8,soFan:7.854,soScatter:10,soFeed:12,soBanner:12,soZoom:9,soSpot:12.8,soCarousel:10.8,styTilt:15,soGrid:0,soPink:0,soIGgrid:0,soEditorial:0,soSplit:0,soGutter:0,soStripes:0,stySlide:15,styCube:15,styDots:16.0,styWipe:15,styZoom:15,styFlick:13.0,styCircle:15,styPush:15,styPixel:15,styPhoto:18.2,styMix:18,styCut:8.0,styThree:15,styPhotoBg:15,styFive:15,styHero:15,styHalf:15,stySquare:15,styBoard:15,lgNoise:7,lgSettle:9.25,lgRes2:7,lgScan2:7,lgBreath:8,evAud:13.96,evAudSplit:0,evSpace:-1,evRobot:8,evHands:6,evWind:8,evDisc:31.4,evBand:0,evBlueHalf:0,evPanels:8,gWaffle:7,gSwarm:8,gSlope:7,gDumbbell:7,gBump:9,gUnits:8,gCalendar:8,gTree:8,gRadial:8,gStack:8,r7Dither:8,r7Grid:6,r7Scan:7,r7Portrait:0,r7Trio:0,r7Detect:8,r7Xray:0,r7Space:10.4,r7Strips:0,r7Teleop:0,r7Fill:0,r7Manifesto:0,r7Numbers:0,r7Count:8,r7AI:13.96,r7Flap:10.4,r7Board:9,r7Ladder:0,r7Sort:9,r7Carve:15.7,r7Tunnel:8.33,r7Powers:0,r7Bloom:4,r7Contour:25.1,r7Spectrum:-1,r7Rain:-1,r7Ticker:-1,r7Moire:15.7,r7Scatter:7,r7Rings:0,r7OOH:0,r7App:0,r7Badge:0,r7Stickers:0,r7Slide:0,r7Tool:10,r7Report:0,r7Book:0,r7Way:0,r7Title:7,r7Quote:0,r7Speaker:0,r7Hiring:0,r7Paper:0,r7StatStory:7,r7Teaser:6,r7Launch:2.86,r7Reveal:8,r7Wall:0,r7End:6,chBars:6,chLine:6,chMatrix:6,globe:28.56,globeMono:28.56,globeBlue:28.56,globeHeat:28.56,globeHalf:28.56,globeRise:78.5,chLeader:7,chArea:8,chDonut:7,chScatter:8,chMulti:10.47,evRings:4,evDither:7.85,evScan:8.33,evField:10.47,famGrid:0,eventBlue:-1,wSite:12.6,wPhones:12.6,wPhone:12.6,wDuo:12.6,heroCropV:12.6,wZoom:9,wWall:-1,wWipe:12.6,bayer:6.98,rampW:4.49,palDots:5.24,counterSq:10,stream:-1,chartKit:6,eventSlide:-1,btnStates:5.71,ringLoader:3.93,quoteW:3.33,resTri:8,motion:4,heroCrop:12.6,flickDots:11.2,flickSplit:9.6,flickStack:8.8,globe:25.13,papers:9,flickA:7.2,orbitW:17.6,windDot:8,windTrack:8,windSys:10.2,r2sys:10.2,r2sysSq:10.2,lgRes:15.4,lgResSq:15.4,lgHeat:19.6,r2a:8,r2s:8,mapui:14,worldmap:14,mapocean:14,mapdots:14,mapband:14,mapcol:14,mapplus:14,mapfeed:14,mapnone:14,stMap:14,x11:14,hWorld:14,nlogo:8,nsquare:9,nsettle:7.606,stSettle:9,nsort:9,button:6,dissolve:5,palanim:20.8,pairbt:5.46,pairoy:5.46,pairpg:5.46,kinetic:7.2,stKinetic:7.2,orbit:17.6,rhover:10,rskel:13.84,rskel2:13.84,robotsq:13.84,mono:13.84,split:8,stHalf:13.84,sysPost:13.84,sys43:13.84,x20:13.84,hero:6,mono2:6,hFunnel:9,stBoard:7,stTicker:14,stPoll:7,gTimelineStory:8,gTimeline:8,x17:7,gD2D:5,qLoader:5,wLoader:7,qCount:60,gTag:4,layers:2,social3:2,stIcon:2,typewrite:17.33,bRSI:7,bClini:8,bHSS:8,bSWE:6,bRubrics:6,bTutor:6,bHLE:8,s1:7,s2:7.2,s3:7,c5:8.7,w1:7,w2:6,w5:8,hs1:17.1,hs2:16.8,hs3:8,flickA:7.2,flickB:7.2,x3:8,x8:6,x13:7,x15:6,x16:10.4,stack:10.4,x24:4.9,bayer:9,decode:13.6,stats:14.4,contributors:8,ripple:9,heatword:0};
 const STILL=new Set(['logo','card','statgrid','social','social2','barsposter','papers','x6','pStats','hPrize','x26','lockup','palette','palcards','palprop','type','typescale','components','colorblock','manifesto','pSplit','x1','x2','x12','x21','x22','x23','x28','x29','hCover','hNature','gLabs','gWho','gSEAL','gQuoteStory','gBillboard','gIndex','gSince','gLabsTag','q1','q2','q4','q6','q8','q10','w3','bn2','bn4','s4','s5','f1','f2','f3','f4','f5','f6','f7','f8','qStickers','x4']);
 INST.forEach(F=>{let L=LOOPS[F.id];if(L===undefined){if(STILL.has(F.id))L=0;else{const src=ARTS[F.id].toString(),m=src.match(/fract\(t\/([\d.]+)\)/)||src.match(/phase\(t,([\d.]+)\)/);L=m?+m[1]:/drawMark/.test(src)?2.86:(/video\('media\/hands/.test(src)?6:/video\('media\/case\/robot/.test(src)?13.84:-1)}}F.loop=L;
   const sz=F.fr.querySelector('figcaption>span:nth-child(2)');if(sz)sz.textContent+=L===0?'  ·  STILL':L>0?`  ·  ${(+L.toFixed(1))}S LOOP`:'  ·  CONTINUOUS'});
