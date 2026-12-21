@@ -225,7 +225,7 @@ if(new URLSearchParams(location.search).get('view')==='case-study'){
 }
 
 if(new URLSearchParams(location.search).get('view')==='case-study'){
-  document.querySelector('#gal').insertAdjacentHTML('beforeend',"<h2 class=\"sec-h\"><span>Brand reel</span><span>1 film</span></h2><figure class=\"fr\" data-id=\"brandReelSquare\" data-r=\"11\" data-w=\"1080\" data-h=\"1080\"><div class=\"stage\"><div class=\"art\"></div></div><figcaption><span><b>S108</b>Brand reel — Logo → S18 → S04, square</span><span>1080 × 1080 · 6s</span></figcaption></figure>");
+  document.querySelector('#gal').insertAdjacentHTML('beforeend',"<h2 class=\"sec-h\"><span>Brand reel</span><span>1 film</span></h2><figure class=\"fr\" data-id=\"brandReelSquare\" data-r=\"11\" data-w=\"1080\" data-h=\"1080\"><div class=\"stage\"><div class=\"art\"></div></div><figcaption><span><b>S108</b>Brand reel — Logo → tracked robot → S04, square</span><span>1080 × 1080 · 6s</span></figcaption></figure>");
 }
 </script>
 
@@ -2770,9 +2770,47 @@ art('lgBreath',F=>{const P=10,K=noiseKit(F,P),w=lgType(F);
 
 /* S108 — 6s square brand reel: original S09, opening of S18, square S04. */
 art('brandReelSquare', F=>{
-  // Reuse the very same animation that renders S18 in Brand visuals.
-  const robot=ARTS.nsquare(F);
-  const clip=F.vids?.[F.vids.length-1];
+  // Compose the tracked robot first, then run S18's dot refinement over EVERYTHING.
+  const L=mkLayer(F),clip=video('media/case/robot.mp4'),P=8;
+  const source=document.createElement('canvas');source.width=F.w;source.height=F.h;
+  source.videoWidth=F.w;source.videoHeight=F.h;source.readyState=2;
+  const raw=source.getContext('2d'),V=videoK(F,source,P,{br:.6}),dd=dotDraw(L,P),nz=NZ(V.N);
+  const LV=[0,48,24,12,6,3,1],ix=SKN.reduce((a,n,i)=>(a[n]=i,a),{});
+  function trackedComposite(t){
+    const scale=Math.max(F.w/512,F.h/360),ox=(F.w-512*scale)/2,oy=(F.h-360*scale)/2;
+    raw.fillStyle='#000';raw.fillRect(0,0,F.w,F.h);
+    raw.drawImage(clip,ox,oy,512*scale,360*scale);
+    raw.fillStyle='rgba(0,0,0,.22)';raw.fillRect(0,0,F.w,F.h);
+    const ft=Math.min(SKF-1.001,clip.currentTime*25),f0=Math.floor(ft),e=ft-f0,Q={};
+    SKN.forEach(n=>{const j=(f0*SKN.length+ix[n])*2,k=j+SKN.length*2;
+      Q[n]=[ox+lerp(SKD[j],SKD[k],e)*scale,oy+lerp(SKD[j+1],SKD[k+1],e)*scale]});
+    // Slightly heavier type and strokes retain the original annotations on the dot grid.
+    raw.strokeStyle='#F5F5F5';raw.lineWidth=7;raw.beginPath();
+    SKB.forEach(([a,b])=>{raw.moveTo(...Q[a]);raw.lineTo(...Q[b])});raw.stroke();
+    function handBox(ns,label,col){
+      const xs=ns.map(n=>Q[n][0]),ys=ns.map(n=>Q[n][1]),x0=Math.min(...xs)-40,x1=Math.max(...xs)+40,y0=Math.min(...ys)-40,y1=Math.max(...ys)+40;
+      raw.strokeStyle=col;raw.lineWidth=7;raw.beginPath();
+      [[x0,y0,1,1],[x1,y0,-1,1],[x0,y1,1,-1],[x1,y1,-1,-1]].forEach(([x,y,a,b])=>{raw.moveTo(x+a*30,y);raw.lineTo(x,y);raw.lineTo(x,y+b*30)});raw.stroke();
+      raw.fillStyle=col;raw.font='700 42px "PP NeueBit"';raw.fillText(label+' '+(.9+.06*Math.sin(t*1.3+x0)).toFixed(2),x0,y0-14);
+    }
+    handBox(['rwri','rhand','rpalm','rtip'],'HAND_R',C.green);handBox(['lwri','lhand','ltip'],'HAND_L',C.yellow);
+    SKN.forEach((n,i)=>{const[x,y]=Q[n],z=n==='eye'?32:24;
+      raw.strokeStyle=C.green;raw.lineWidth=6;raw.strokeRect(x-z/2,y-z/2,z,z);
+      raw.fillStyle=C.yellow;raw.fillRect(x-5,y-5,10,10);
+      if(i%2===0){raw.fillStyle='#F5F5F5';raw.font='700 38px "PP NeueBit"';raw.fillText(SKL[n],x+z/2+10,y-6);
+        raw.fillStyle='rgba(245,245,245,.8)';raw.font='700 30px "PP NeueBit"';raw.fillText(Math.round(x)+' '+Math.round(y),x+z/2+10,y+23)}
+    });
+  }
+  const robot={frame(t){
+    const c=L.begin('#000');if(clip.readyState<2)return;
+    trackedComposite(t);if(!V.sample())return;flick(nz,.2);
+    const u=fract(t/9),p=u<.16?0:u<.5?ss((u-.16)/.34):u<.86?1:1-ss((u-.86)/.14);
+    const B=LV[Math.min(6,Math.floor(p*6.999))];c.setTransform(1,0,0,1,0,0);
+    for(let y=0,i=0;y<V.rows;y++)for(let x=0;x<V.cols;x++,i++){
+      let k;if(!B)k=nz[i];else{const bx=Math.min(V.cols-1,(x/B|0)*B+(B>>1)),by=Math.min(V.rows-1,(y/B|0)*B+(B>>1));k=V.K[by*V.cols+bx]}
+      dd(c,k,x*P+P/2,y*P+P/2);
+    }
+  }};
   const box=()=>{const el=document.createElement('div');el.className='abs';el.style.cssText='position:absolute;inset:0;overflow:hidden;';F.el.appendChild(el);return el};
   const logoEl=box(),typeEl=box();
   const logo=ARTS.logo({el:logoEl,w:F.w,h:F.h,layers:[]});
