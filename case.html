@@ -2792,7 +2792,10 @@ art('brandReelSquare', F=>{
         if(!video.seeking&&(prev!==1||Math.abs(video.currentTime-target)>.35))video.currentTime=target;
         if(video.paused)video.play().catch(()=>{});
       }
-      robot.frame(5.5,dt);
+      // Play the original S18 noise-to-robot refinement in 1.15s, then hold
+      // its finest dot grid while the source video continues moving.
+      const local=u-1.4, build=Math.max(0,Math.min(1,local/1.15));
+      robot.frame(1.30+(4.50-1.30)*build,dt);
     }
     if(shot===2)type.frame((u-3)*1.25,dt);
     prev=shot;
