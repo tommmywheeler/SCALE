@@ -7,18 +7,18 @@
 header{max-width:1560px;margin:auto;padding:28px 32px;display:flex;align-items:center;gap:40px;justify-content:space-between}.wordmark{font-size:28px;letter-spacing:-.04em}
 nav{display:flex;gap:20px;flex-wrap:wrap;font-size:14px;color:#6a6d6e}nav a:hover,nav a[aria-current]{color:#242729}nav a[aria-current]{border-bottom:1px solid;padding-bottom:2px}
 main{max-width:1560px;padding:56px 32px 110px;margin:auto}.heading{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:68px;gap:24px}h1{font-size:clamp(52px,7vw,96px);font-weight:400;line-height:.97;letter-spacing:-.045em;margin:0}.heading p{margin:8px 0 4px;color:#6b6b65;font-size:16px}
-.play{background:transparent;border:1px solid #bab9b4;border-radius:40px;flex-shrink:0;padding:10px 18px;font-size:14px}
+.heading-actions{display:flex;gap:8px;flex-wrap:wrap}.play{background:transparent;border:1px solid #bab9b4;border-radius:40px;flex-shrink:0;padding:10px 18px;font-size:14px}
 .group{padding-top:22px;border-top:1px solid #c8c5bf;margin-bottom:65px}.section-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 0 22px}h2{font-size:25px;font-weight:400;margin:0;letter-spacing:-.025em}.section-head span{font-size:13px;color:#77776f}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 18px}figure{margin:0;min-width:0}figure canvas{display:block;width:100%;height:auto;background:#d4cac3;cursor:zoom-in;aspect-ratio:4/3}figure[data-square="true"] canvas{aspect-ratio:1}figcaption{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:10px 0 0;font-size:14px}figcaption .id{font:12px/1.2 ui-monospace,monospace;color:#7a7972;margin-right:12px}figcaption .motion{font-size:12px;color:#77776f}
 dialog{border:0;background:#f4f2ee;color:#222;padding:14px;width:min(96vw,1200px);max-height:96vh;max-width:none;box-shadow:0 12px 64px #201c1533}dialog::backdrop{background:#2e3032bb;backdrop-filter:blur(10px)}.dialogbar{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:8px 3px 15px}#detailTitle{font-size:16px;margin:0}.actions{display:flex;gap:8px}.actions button{background:none;border:1px solid #bdbbb4;padding:8px 12px;border-radius:30px;font-size:13px}#detail{display:block;max-height:78vh;max-width:100%;width:auto;height:auto;margin:auto}.loading{font-size:15px;color:#686864;padding:16px 0}
 @media(max-width:760px){header{align-items:flex-start;flex-direction:column;gap:12px;padding:24px 16px}nav{gap:15px}main{padding:36px 16px 80px}.heading{flex-wrap:wrap;margin-bottom:42px}.grid{grid-template-columns:1fr;gap:24px}.group{margin-bottom:44px}.dialogbar{flex-wrap:wrap}.section-head{margin-bottom:16px}}
 </style></head><body>
 <header><a class="wordmark" href="index.html">SCALE</a><nav><a href="index.html">Home</a><a href="labs.html">Labs</a><a href="case.html">Brand visuals</a><a href="case.html?view=chosen-social">Chosen Social</a><a href="case.html?view=case-study">Case Study</a><a href="scale2.html" aria-current="page">Scale 2</a><a href="footer.html">Footer</a><a href="lottie.html">Lottie</a><a href="json.html">JSON files</a><a href="case-archive.html">Archive</a></nav></header>
-<main><div class="heading"><div><h1>Scale 2.</h1><p>Image and material studies</p></div><button class="play" id="motion">Pause motion</button></div><div id="gallery"><p class="loading">Preparing image studies…</p></div></main>
-<dialog id="viewer"><div class="dialogbar"><p id="detailTitle"></p><div class="actions"><button id="download">Download PNG</button><button id="close">Close</button></div></div><canvas id="detail"></canvas></dialog>
+<main><div class="heading"><div><h1>Scale 2.</h1><p>Image and material studies</p></div><div class="heading-actions"><a class="play" href="#round-two">New studies ↓</a><button class="play" id="motion">Pause motion</button></div></div><div id="gallery"><p class="loading">Preparing image studies…</p></div></main>
+<dialog id="viewer"><div class="dialogbar"><p id="detailTitle"></p><div class="actions"><button id="detailMotion" hidden>Pause</button><button id="download">Download PNG</button><button id="close">Close</button></div></div><canvas id="detail"></canvas></dialog>
 <script>
 'use strict';
-const pics={scan:load('media/img/xray.webp'),robot:load('media/img/robot.webp')};
+const pics={scan:load('media/img/xray.webp'),robot:load('media/img/robot.webp'),wind:load('media/img/turbines.webp'),human:load('media/img/teleop.webp')};
 function load(src){const im=new Image();im.src=src;return im}
 const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),mix=(a,b,t)=>a+(b-a)*t,fract=x=>x-Math.floor(x),ease=(a,b,x)=>{const t=clamp((x-a)/(b-a));return t*t*(3-2*t)},TAU=Math.PI*2;
 const rnd=(x,y,seed=0)=>fract(Math.sin(x*127.1+y*311.7+seed*71.9)*43758.5453);
@@ -28,7 +28,8 @@ const palette={
  bloom:['#6699b4','#769eb2','#d67f79','#ed9c87','#ffe6bd'],dusk:['#7778a0','#a2a0c0','#d691a7','#f1b9b6','#fcdfc5'],
  tidal:['#537d83','#83b1b5','#a1c4a2','#d5ddad','#f3efcb'],apricot:['#817da6','#b5acb5','#e7a585','#f5c49e','#fff0d7'],
  glass:['#8aa9bc','#b0c9d0','#c8d9d0','#e2c3ac','#fff2d4'],ink:['#39556d','#678694','#c3a0af','#e4b594','#f9e9ca'],
- frost:['#84aaba','#a4c1cd','#d2cfdc','#e9c8c4','#fff4de'],nectar:['#b7a4d9','#d4b7e2','#dcc2ab','#ed946d','#f2d7a1']
+ frost:['#84aaba','#a4c1cd','#d2cfdc','#e9c8c4','#fff4de'],nectar:['#b7a4d9','#d4b7e2','#dcc2ab','#ed946d','#f2d7a1'],
+ mist:['#597a8d','#8fa6b0','#b9c3c6','#d8c2b7','#f0e5d4'],moss:['#546f69','#829c86','#b6c0a3','#d4baa1','#f3e7d0'],rosewood:['#6d7887','#a3a9b1','#bd9997','#e2b4a5','#f1e4ce'],oat:['#7b8d8f','#a1aba4','#c2bea9','#ddc6a9','#fbefd8'],petal:['#7089a5','#9daec0','#b6a7c0','#d9aeae','#f1d6b8']
 };
 const lut=Object.fromEntries(Object.entries(palette).map(([k,v])=>[k,v.map(rgb)]));
 function ramp(p,x){const v=clamp(x)*4,i=Math.min(3,Math.floor(v));return lerp3(p[i],p[i+1],v-i)}
@@ -65,7 +66,7 @@ function paintBase(o,W,H){
   const im=pics[o.src],cr=cropFor(im,bw,bh,o.zoom||1,o.cx||.5,o.cy||.5);
   const r=capture(im,bw,bh,cr),s=soften(r,(o.blur??3.2)*B/540),f=soften(r,14);
   raw=ctx(r).getImageData(0,0,bw,bh).data;soft=ctx(s).getImageData(0,0,bw,bh).data;far=ctx(f).getImageData(0,0,bw,bh).data;
-  if(o.src==='robot')mask=ctx(robotMask(im,bw,bh,cr)).getImageData(0,0,bw,bh).data;
+  if(o.src==='robot'&&!o.unmasked)mask=ctx(robotMask(im,bw,bh,cr)).getImageData(0,0,bw,bh).data;
   const l=new Float32Array(bw*bh);for(let i=0;i<l.length;i++)l[i]=lumAt(raw,i*4);[lo,hi]=percentiles(l);
  }
  const strength=new Float32Array(bw*bh),tone=new Float32Array(bw*bh),detail=new Float32Array(bw*bh);
@@ -73,7 +74,7 @@ function paintBase(o,W,H){
   const j=i*4,u=x/(bw-1),v=y/(bh-1);let color,l=.45,m=1,sharp=0;
   if(raw){
    const rr=lumAt(raw,j),ss=lumAt(soft,j),ff=lumAt(far,j);l=clamp((mix(rr,ss,o.blurMix??.66)-lo)/Math.max(.20,hi-lo));sharp=rr-ss;
-   if(o.src==='robot'){
+   if(o.src==='robot'&&mask){
     m=mask[j+3]/255;const backdrop=mix(ff,ss,.14),bg=lerp3(p[0],p[1],clamp(backdrop*.92+.12)),subject=ramp(p,clamp(.12+.83*l+sharp*.26));
     color=lerp3(bg,subject,m);if(o.native)color=lerp3(color,[soft[j],soft[j+1],soft[j+2]],o.native*(.36+.64*m));strength[i]=m*ease(.11,.77,l)*.98;
    }else{
@@ -111,7 +112,26 @@ const studies=[
  {id:'S2-15',group:'Colour without imagery',title:'Chromatic atmosphere',pal:'bloom',mode:'plain',square:true},
  {id:'S2-16',group:'Colour without imagery',title:'Binary mist',pal:'tidal',mode:'chars',pitch:22,opacity:.70,charset:'binary',animated:true,square:true},
  {id:'S2-17',group:'Colour without imagery',title:'Luminous steps',pal:'nectar',mode:'pixels',abstract:'mosaic',pixel:76},
- {id:'S2-18',group:'Colour without imagery',title:'Soft screen',pal:'glass',mode:'screen',pitch:9,opacity:.56}
+ {id:'S2-18',group:'Colour without imagery',title:'Soft screen',pal:'glass',mode:'screen',pitch:9,opacity:.56},
+ // Round two: each composition is a separate material experiment, not a recolour grid.
+ {id:'S2-19',group:'Pixels and characters',title:'Fine encoded radiograph',src:'scan',pal:'bloom',mode:'cellmarks',pixel:18,mark:'numbers',opacity:.84,blur:3.0,blurMix:.48,gamma:.78,zoom:1.10,cx:.61},
+ {id:'S2-20',group:'Pixels and characters',title:'Porcelain in cells',src:'robot',pal:'petal',mode:'cellmarks',pixel:20,mark:'numbers',opacity:.8,blur:4.5,blurMix:.62,zoom:1.25,cx:.53,cy:.42},
+ {id:'S2-21',group:'Pixels and characters',title:'Fine dot lithograph',src:'scan',pal:'mist',mode:'cellmarks',pixel:12,mark:'dots',opacity:.73,ink:'#526a79',texture:'paper',textureAmount:.8,blur:2.4,blurMix:.42,gamma:.72,zoom:1.13,cx:.64},
+ {id:'S2-22',group:'Pixels and characters',title:'A softer data portrait',src:'human',pal:'rosewood',mode:'cellmarks',pixel:15,mark:'numbers',opacity:.65,selectMarks:true,blur:2.6,blurMix:.48,native:.43,zoom:1.12,cx:.40,cy:.5},
+ {id:'S2-23',group:'Pixels and characters',title:'Vellum mosaic',src:'robot',pal:'oat',mode:'cellmarks',pixel:11,mark:'dots',opacity:.66,ink:'#64736d',texture:'vellum',textureAmount:.8,unmasked:true,native:.28,blur:2.5,zoom:1.16,cx:.52,cy:.43},
+ {id:'S2-24',group:'Pixels and characters',title:'Faint binary bloom',pal:'tidal',mode:'cellmarks',pixel:21,mark:'numbers',opacity:.70,texture:'paper',textureAmount:.66,square:true},
+ {id:'S2-25',group:'Tactile surfaces',title:'Wind on uncoated paper',src:'wind',pal:'oat',mode:'material',pixel:13,texture:'paper',textureAmount:1.05,native:.53,blur:1.6,blurMix:.36,pixelMix:.88,zoom:1.04,cx:.50},
+ {id:'S2-26',group:'Tactile surfaces',title:'Woven porcelain',src:'robot',pal:'petal',mode:'material',pixel:26,texture:'weave',textureAmount:.84,native:.17,blur:5.8,blurMix:.7,pixelMix:.98,zoom:1.26,cx:.52,cy:.42,square:true},
+ {id:'S2-27',group:'Tactile surfaces',title:'Photogravure',src:'human',pal:'mist',mode:'screened',pixel:12,pitch:6,ink:'#536a72',opacity:.66,texture:'paper',textureAmount:.62,native:.56,blur:1.2,blurMix:.36,zoom:1.1,cx:.43},
+ {id:'S2-28',group:'Tactile surfaces',title:'Mineral impression',src:'scan',pal:'moss',mode:'material',pixel:9,texture:'stone',textureAmount:1.1,blur:1.8,blurMix:.35,gamma:.9,pixelMix:.58,zoom:1.2,cx:.60},
+ {id:'S2-29',group:'Tactile surfaces',title:'Silk in soft squares',pal:'petal',mode:'material',abstract:'mosaic',pixel:36,texture:'weave',textureAmount:.93,pixelMix:1,square:true},
+ {id:'S2-30',group:'Tactile surfaces',title:'Pigment and atmosphere',pal:'moss',mode:'material',pixel:10,texture:'stone',textureAmount:1,pixelMix:.55,square:true},
+ {id:'S2-31',group:'Moving material',title:'Hands — soft encoding',src:'human',video:'media/hands.mp4',pal:'bloom',mode:'cellmarks',pixel:18,mark:'numbers',opacity:.7,blur:3,native:.20,zoom:1.02,animated:true,texture:'paper',textureAmount:.45},
+ {id:'S2-32',group:'Moving material',title:'Robot — translucent mosaic',src:'robot',video:'media/case/robot2.mp4',pal:'petal',mode:'cellmarks',pixel:14,mark:'dots',ink:'#fdf0dc',opacity:.83,native:.24,unmasked:true,zoom:1.08,animated:true},
+ {id:'S2-33',group:'Moving material',title:'Landscape on film',src:'wind',video:'media/case/wind.mp4',pal:'oat',mode:'material',pixel:10,texture:'paper',textureAmount:1.08,pixelMix:.52,native:.50,zoom:1.02,animated:true},
+ {id:'S2-34',group:'Moving material',title:'Robot — woven colour',src:'robot',video:'media/case/robot2.mp4',pal:'moss',mode:'material',pixel:22,texture:'weave',textureAmount:.87,pixelMix:.89,native:.22,unmasked:true,zoom:1.10,animated:true},
+ {id:'S2-35',group:'Moving material',title:'Gesture — frosted pixels',src:'human',video:'media/hands.mp4',pal:'rosewood',mode:'material',pixel:12,texture:'vellum',textureAmount:.95,pixelMix:.87,native:.37,zoom:1.05,animated:true},
+ {id:'S2-36',group:'Moving material',title:'Wind — printed motion',src:'wind',video:'media/case/wind.mp4',pal:'mist',mode:'screened',pixel:14,pitch:7,ink:'#5e7483',opacity:.46,texture:'paper',textureAmount:.75,native:.38,zoom:1,animated:true}
 ];
 function sample(data,arr,x,y,W,H){const ix=clamp(Math.round(x/W*(data.bw-1)),0,data.bw-1),iy=clamp(Math.round(y/H*(data.bh-1)),0,data.bh-1);return arr[iy*data.bw+ix]}
 function drawBase(c,W,H,data){c.globalAlpha=1;c.imageSmoothingEnabled=true;c.drawImage(data.base,0,0,W,H)}
@@ -141,8 +161,106 @@ function chars(c,W,H,data,o,t=0,hybrid=false){
 function screen(c,W,H,data,o){const P=o.pitch||8;for(let y=P*.5;y<H;y+=P)for(let x=P*.5;x<W;x+=P){
  const q=sample(data,data.tone,x,y,W,H),s=sample(data,data.strength,x,y,W,H),wave=ease(.12,.86,s)*(.74+.26*Math.sin(x/W*7+y/H*3));if(wave<.04)continue;c.globalAlpha=wave*o.opacity;c.fillStyle=q>.54?'#fff9e5':'#64838f';c.beginPath();c.arc(x,y,P*.40*(.5+.5*s),0,TAU);c.fill()
 }c.globalAlpha=1}
+
+// A registered micro-grid: the pixel colour and its mark share exactly the same cell.
+// This lets the image read from afar while the embedded material becomes visible close up.
+function cellmarks(c,W,H,data,o){
+ const P=o.pixel,nx=Math.ceil(W/P),ny=Math.ceil(H/P),low=surface(nx,ny),lc=ctx(low);lc.imageSmoothingQuality='high';lc.drawImage(data.base,0,0,nx,ny);
+ c.imageSmoothingEnabled=false;c.drawImage(low,0,0,nx*P,ny*P);c.imageSmoothingEnabled=true;
+ const ink=o.ink||'#fff6df',marks=['.','/','+','e','=','2','2','2'];
+ c.textAlign='center';c.textBaseline='middle';c.font='400 '+Math.max(8,Math.round(P*.82))+'px ui-monospace, SFMono-Regular, Menlo, monospace';
+ c.fillStyle=ink;
+ for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){
+  const x=(i+.5)*P,y=(j+.5)*P,u=x/W,v=y/H,b=sample(data,data.strength,x,y,W,H),l=sample(data,data.tone,x,y,W,H),n=rnd(i,j,61);
+  let a=ease(.11,.76,b)*o.opacity*(.62+.38*n);
+  if(o.selectMarks)a*=.12+.88*gaussian(u,v,.40,.50,.37,.47);
+  if(o.mark==='dots'){
+   // A single printed impression per cell, softly varied by the underlying exposure.
+   a=(o.ink?(.22+.55*(1-l)):(.15+.75*b))*o.opacity*(.75+.25*n);if(a<.035)continue;
+   c.globalAlpha=a;const r=P*(.095+.13*(o.ink?1-l:l));c.beginPath();c.arc(x,y,r,0,TAU);c.fill();
+  }else{
+   if(a<.045)continue;c.globalAlpha=a;c.fillText(marks[clamp(Math.floor((l*.85+n*.12)*marks.length),0,marks.length-1)],x,y+P*.018);
+  }
+ }c.globalAlpha=1;
+}
+const textureCache={};
+function textureTile(kind){
+ if(textureCache[kind])return textureCache[kind];
+ const S=384,cv=surface(S,S),c=ctx(cv),im=c.createImageData(S,S),d=im.data;
+ for(let y=0,i=0;y<S;y++)for(let x=0;x<S;x++,i++){
+  const a=rnd(x,y,87),b=rnd(x>>1,y>>1,41),f=rnd(x>>3,y>>3,18);
+  let v=128+(a-.5)*86+(b-.5)*34+(f-.5)*18;
+  if(kind==='stone')v=128+(a-.5)*112+(b-.5)*58+(f-.5)*54;
+  if(kind==='vellum')v=128+(a-.5)*45+(b-.5)*47+(f-.5)*24+Math.sin(x*.056+y*.029)*10;
+  if(kind==='weave'){
+   const lineX=(x%4===0?-36:x%4===1?28:0),lineY=(y%4===0?-34:y%4===1?29:0);
+   v=128+lineX+lineY+(a-.5)*32+(b-.5)*32;
+  }
+  d[i*4]=d[i*4+1]=d[i*4+2]=clamp(v,0,255);d[i*4+3]=255;
+ }
+ c.putImageData(im,0,0);
+ if(kind==='paper'||kind==='stone'){
+  // Tiny irregular fibers and mineral specks create tactile rather than digital noise.
+  for(let i=0;i<680;i++){
+   const x=rnd(i,31,2)*S,y=rnd(i,13,5)*S,a=rnd(i,47,1),length=kind==='stone'?1.1+2.4*a:1.8+4.5*a;
+   c.strokeStyle=a>.50?'rgba(230,230,230,.30)':'rgba(40,40,40,.20)';c.lineWidth=.64;
+   c.beginPath();c.moveTo(x,y);c.lineTo(x+length,y+length*(rnd(i,71,8)-.5));c.stroke();
+  }
+ }
+ return textureCache[kind]=cv;
+}
+function applyTexture(c,W,H,o){
+ if(!o.texture)return;
+ c.save();c.globalCompositeOperation='soft-light';c.globalAlpha=clamp(o.textureAmount??.8);
+ c.fillStyle=c.createPattern(textureTile(o.texture),'repeat');c.fillRect(0,0,W,H);c.restore();
+}
+function material(c,W,H,data,o){
+ c.globalAlpha=o.pixelMix??1;blocks(c,W,H,data,o.pixel||14);c.globalAlpha=1;
+}
+function screened(c,W,H,data,o){
+ c.globalAlpha=.78;blocks(c,W,H,data,o.pixel||12);c.globalAlpha=1;
+ const P=o.pitch||7;c.fillStyle=o.ink||'#718284';
+ for(let j=0,y=P*.5;y<H;y+=P,j++)for(let i=0,x=P*.5;x<W;x+=P,i++){
+  const l=sample(data,data.tone,x,y,W,H),n=rnd(i,j,53),a=ease(.10,.84,1-l)*o.opacity*(.74+.26*n);
+  if(a<.045)continue;c.globalAlpha=a;c.beginPath();c.arc(x+(j%2)*.75,y,P*(.11+.27*(1-l)),0,TAU);c.fill();
+ }c.globalAlpha=1;
+}
+// Native moving footage is sampled in linear time, with fixed optical grading.
+// Each visible treatment shares a source decoder; the pixels are recalculated from
+// actual video frames rather than animating the still image or overlay alone.
+const videoPool=new Map();
+function mediaFor(path){
+ if(videoPool.has(path))return videoPool.get(path);
+ const v=document.createElement('video');v.src=path;v.muted=true;v.defaultMuted=true;v.loop=true;v.playsInline=true;v.preload='metadata';v.addEventListener('error',()=>{for(const b of bindings)if(b.o.video===path){const cap=b.cv.parentElement?.querySelector('.motion');if(cap)cap.textContent='Video unavailable'}});videoPool.set(path,v);return v;
+}
+function makeVideoBase(binding,v){
+ const o=binding.o,W=binding.w,H=binding.h,bh=180,bw=Math.round(bh*W/H);
+ let q=binding.live;if(!q){
+  const raw=surface(bw,bh),base=surface(bw,bh);
+  q=binding.live={raw,base,bw,bh,rawCtx:ctx(raw),bc:ctx(base),strength:new Float32Array(bw*bh),tone:new Float32Array(bw*bh),detail:new Float32Array(bw*bh),lastTime:-1};
+ }
+ if(v.readyState<2||!v.videoWidth||v.currentTime===q.lastTime)return q.lastTime<0?null:q;
+ const scale=Math.max(bw/v.videoWidth,bh/v.videoHeight)*(o.zoom||1),sw=bw/scale,sh=bh/scale,sx=clamp((o.cx||.5)*v.videoWidth-sw/2,0,v.videoWidth-sw),sy=clamp((o.cy||.5)*v.videoHeight-sh/2,0,v.videoHeight-sh);
+ q.rawCtx.drawImage(v,sx,sy,sw,sh,0,0,bw,bh);
+ const src=q.rawCtx.getImageData(0,0,bw,bh).data,out=q.bc.createImageData(bw,bh),p=lut[o.pal];
+ for(let y=0,i=0;y<bh;y++)for(let x=0;x<bw;x++,i++){
+  const j=i*4,l=clamp((lumAt(src,j)-.06)/.85),k=Math.pow(l,.85),rgb0=ramp(p,k),tone=lerp3(rgb0,[src[j],src[j+1],src[j+2]],o.native??.20);
+  out.data[j]=tone[0];out.data[j+1]=tone[1];out.data[j+2]=tone[2];out.data[j+3]=255;
+  q.tone[i]=l;q.strength[i]=ease(.17,.82,k);
+ }q.bc.putImageData(out,0,0);q.lastTime=v.currentTime;return q;
+}
+function frameBinding(binding,canvas,t){
+ if(binding.o.video){const v=mediaFor(binding.o.video),data=makeVideoBase(binding,v);render(canvas,binding.o,data||binding.base,t)}
+ else render(canvas,binding.o,binding.base,t);
+}
+function syncVideos(){
+ const wanted=new Set();if(playing){for(const b of bindings)if(b.o.video&&(modal.open?active===b:b.vis))wanted.add(b.o.video)}
+ for(const path of wanted){const v=mediaFor(path);if(v.paused&&!v._starting){v._starting=true;v.play().catch(()=>{}).finally(()=>{v._starting=false})}}
+ for(const [path,v] of videoPool)if(!wanted.has(path)&&!v.paused)v.pause();
+}
+
 function render(canvas,study,data,t){
- const c=canvas.getContext('2d'),W=canvas.width,H=canvas.height;drawBase(c,W,H,data);
+ const c=canvas.getContext('2d'),W=study.square?1080:1440,H=1080;c.setTransform(canvas.width/W,0,0,canvas.height/H,0,0);drawBase(c,W,H,data);
  switch(study.mode){
   case 'chars':case 'drift':chars(c,W,H,data,study,t);break;
   case 'pixels':blocks(c,W,H,data,study.pixel);break;
@@ -150,30 +268,34 @@ function render(canvas,study,data,t){
   case 'hybrid':blocks(c,W,H,data,study.pixel,true);chars(c,W,H,data,study,t,true);break;
   case 'refine':{const q=.5-.5*Math.cos(t*TAU/8),sizes=[90,72,57,45,34,26,19,14,10,6],p=sizes[Math.min(sizes.length-1,Math.floor(q*sizes.length))];blocks(c,W,H,data,p);chars(c,W,H,data,study,t);break}
   case 'screen':screen(c,W,H,data,study);break;
+  case 'cellmarks':cellmarks(c,W,H,data,study);break;
+  case 'material':material(c,W,H,data,study);break;
+  case 'screened':screened(c,W,H,data,study);break;
  }
+ applyTexture(c,W,H,study);
 }
 const gallery=document.querySelector('#gallery'),modal=document.querySelector('#viewer'),detailCanvas=document.querySelector('#detail'),bindings=[];
 let active=null,playing=!matchMedia('(prefers-reduced-motion: reduce)').matches,elapsed=0,last=0,lastPaint=-1;
-function open(binding){active=binding;detailCanvas.width=binding.w;detailCanvas.height=binding.h;document.querySelector('#detailTitle').textContent=binding.o.id+' — '+binding.o.title;render(detailCanvas,binding.o,binding.base,elapsed);modal.showModal()}
+function open(binding){active=binding;detailCanvas.width=binding.w;detailCanvas.height=binding.h;document.querySelector('#detailMotion').hidden=!binding.o.animated;document.querySelector('#detailTitle').textContent=binding.o.id+' — '+binding.o.title;frameBinding(binding,detailCanvas,elapsed);modal.showModal();syncVideos()}
 async function build(){
  gallery.replaceChildren();
  for(const group of [...new Set(studies.map(o=>o.group))]){
-  const list=studies.filter(o=>o.group===group),section=document.createElement('section');section.className='group';
+  const list=studies.filter(o=>o.group===group),section=document.createElement('section');section.className='group';if(group==='Pixels and characters')section.id='round-two';
   section.innerHTML='<div class="section-head"><h2>'+group+'</h2><span>'+list.length+' studies</span></div><div class="grid"></div>';gallery.appendChild(section);const grid=section.querySelector('.grid');
   for(const o of list){
    const w=o.square?1080:1440,h=1080,fig=document.createElement('figure');fig.dataset.id=o.id;fig.dataset.square=String(!!o.square);
-   const cv=surface(w,h);cv.tabIndex=0;cv.setAttribute('role','button');cv.setAttribute('aria-label','Open '+o.id+' '+o.title);fig.appendChild(cv);
-   const cap=document.createElement('figcaption');cap.innerHTML='<span><span class="id">'+o.id+'</span>'+o.title+'</span><span class="motion">'+(o.animated?'Motion · 8s':'Still')+'</span>';fig.appendChild(cap);grid.appendChild(fig);
+   const cv=surface(Math.round(w*2/3),Math.round(h*2/3));cv.tabIndex=0;cv.setAttribute('role','button');cv.setAttribute('aria-label','Open '+o.id+' '+o.title);fig.appendChild(cv);
+   const cap=document.createElement('figcaption');cap.innerHTML='<span><span class="id">'+o.id+'</span>'+o.title+'</span><span class="motion">'+(o.video?'Video loop':o.animated?'Motion · 8s':'Still')+'</span>';fig.appendChild(cap);grid.appendChild(fig);
    const binding={o,w,h,cv,base:paintBase(o,w,h),vis:false};bindings.push(binding);render(cv,o,binding.base,0);
-   if(o.animated)new IntersectionObserver(entries=>binding.vis=entries[0].isIntersecting,{rootMargin:'100px'}).observe(fig);
+   if(o.animated)new IntersectionObserver(entries=>{binding.vis=entries[0].isIntersecting;if(o.video)syncVideos()},{rootMargin:'100px'}).observe(fig);
    cv.addEventListener('click',()=>open(binding));cv.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open(binding)}});
    await new Promise(r=>setTimeout(r,0));
   }
  }
 }
-function tick(now){if(last&&playing)elapsed+=Math.min(.1,(now-last)/1000);last=now;if(playing&&now-lastPaint>64){lastPaint=now;for(const b of bindings)if(b.o.animated&&b.vis)render(b.cv,b.o,b.base,elapsed);if(active&&modal.open&&active.o.animated)render(detailCanvas,active.o,active.base,elapsed)}requestAnimationFrame(tick)}
-const motionBtn=document.querySelector('#motion');function updateMotion(){motionBtn.textContent=playing?'Pause motion':'Play motion'}motionBtn.onclick=()=>{playing=!playing;updateMotion()};updateMotion();
-document.querySelector('#close').onclick=()=>modal.close();modal.addEventListener('close',()=>{active=null});
+function tick(now){if(last&&playing)elapsed+=Math.min(.1,(now-last)/1000);last=now;if(playing&&now-lastPaint>70){lastPaint=now;syncVideos();for(const b of bindings)if(b.o.animated&&b.vis&&!modal.open)frameBinding(b,b.cv,elapsed);if(active&&modal.open&&active.o.animated)frameBinding(active,detailCanvas,elapsed)}requestAnimationFrame(tick)}
+const motionBtn=document.querySelector('#motion');function updateMotion(){motionBtn.textContent=playing?'Pause motion':'Play motion';document.querySelector('#detailMotion').textContent=playing?'Pause':'Play'}function toggleMotion(){playing=!playing;updateMotion();syncVideos()}motionBtn.onclick=toggleMotion;document.querySelector('#detailMotion').onclick=toggleMotion;updateMotion();
+document.querySelector('#close').onclick=()=>modal.close();modal.addEventListener('close',()=>{active=null;syncVideos()});
 document.querySelector('#download').onclick=()=>{if(!active)return;const name=active.o.id+'-'+active.o.title.toLowerCase().replace(/[^a-z0-9]+/g,'-')+'.png';detailCanvas.toBlob(b=>{if(!b)return;const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)})};
 Promise.all(Object.values(pics).map(im=>im.decode())).then(async()=>{await build();requestAnimationFrame(tick)}).catch(e=>{gallery.textContent='Unable to prepare the image studies. Reload to try again.';console.error(e)});
 </script></body></html>
