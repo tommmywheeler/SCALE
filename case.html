@@ -2774,10 +2774,10 @@ art('lgBreath',F=>{const P=10,K=noiseKit(F,P),w=lgType(F);
 /* S108 — 7s square brand reel: original S09, opening of S18, square S04. */
 art('brandReelSquare', F=>{
   // Compose the tracked robot first, then run S18's dot refinement over EVERYTHING.
-  const L=mkLayer(F),clip=video('media/case/robot.mp4'),P=12,dotScale=1;
+  const L=mkLayer(F),clip=video('media/case/robot.mp4'),P=F.w===F.h?15:12; // Square reel: 25% larger pitch and dots, retaining gaps.
   const source=document.createElement('canvas');source.width=F.w;source.height=F.h;
   source.videoWidth=F.w;source.videoHeight=F.h;source.readyState=2;
-  const raw=source.getContext('2d'),V=videoK(F,source,P,{br:.6}),dd=dotDraw(L,P*dotScale),nz=NZ(V.N);
+  const raw=source.getContext('2d'),V=videoK(F,source,P,{br:.6}),dd=dotDraw(L,P),nz=NZ(V.N);
   const LV=[0,32,16,8,4,2,1],ix=SKN.reduce((a,n,i)=>(a[n]=i,a),{});
   function trackedComposite(t){
     const scale=Math.max(F.w/512,F.h/360),ox=(F.w-512*scale)/2,oy=(F.h-360*scale)/2;
@@ -2908,12 +2908,13 @@ art('caseMapFull',F=>{const P=F.w/240;return mapArt(F,'flash',{P,lonL:-180,X0:0,
   }
   // Measure the longest line and use ONE font size for the whole statement.
   // No line-by-line horizontal scaling, separate percentage or added copy.
-  function headline(c,lines,x,y,w,size,color,align='left'){
+  function headline(c,lines,x,y,w,size,color,align='left',bottom=false){
     c.textAlign=align;c.textBaseline='alphabetic';c.fillStyle=color;
     const font=n=>'400 '+n+'px "PP Agrandir Narrow"';
     c.font=font(size);const max=Math.max(...lines.map(s=>c.measureText(s).width));
     const n=Math.min(size,Math.floor(size*w/Math.max(1,max)));
     c.font=font(n);
+    if(bottom)y-=(lines.length-1)*n*1.055+(c.measureText(lines[lines.length-1]).actualBoundingBoxDescent??n*.18);
     lines.forEach((s,i)=>c.fillText(s,x,y+i*n*1.055));
     c.textAlign='left';
   }
@@ -2941,7 +2942,7 @@ art('caseMapFull',F=>{const P=F.w/240;return mapArt(F,'flash',{P,lonL:-180,X0:0,
       const k=Math.floor(v*7+(b-.5));
       return k<1?null:RAMP[Math.min(7,k)];
     });
-    mark(c,M,64,paper);headline(c,claim3,M,292,830,90,paper);
+    mark(c,M,64,paper);headline(c,claim3,M,750-M,830,90,paper,'left',true);
   });
   // 02 — S61: a held frame of the scanning transition, with a sharp vertical
   // white data edge, blue residual noise and a full multicolour active field.
