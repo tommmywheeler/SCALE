@@ -14,7 +14,7 @@ dialog{border:0;background:#f4f2ee;color:#222;padding:14px;width:min(96vw,1200px
 @media(max-width:760px){header{align-items:flex-start;flex-direction:column;gap:12px;padding:24px 16px}nav{gap:15px}main{padding:36px 16px 80px}.heading{flex-wrap:wrap;margin-bottom:42px}.grid{grid-template-columns:1fr;gap:24px}.group{margin-bottom:44px}.dialogbar{flex-wrap:wrap}.section-head{margin-bottom:16px}}
 </style></head><body>
 <header><a class="wordmark" href="index.html">SCALE</a><nav><a href="index.html">Home</a><a href="labs.html">Labs</a><a href="case.html">Brand visuals</a><a href="case.html?view=chosen-social">Chosen Social</a><a href="case.html?view=case-study">Case Study</a><a href="scale2.html" aria-current="page">Scale 2</a><a href="footer.html">Footer</a><a href="lottie.html">Lottie</a><a href="json.html">JSON files</a><a href="case-archive.html">Archive</a></nav></header>
-<main><div class="heading"><div><h1>Scale 2.</h1><p>Image and material studies</p></div><div class="heading-actions"><a class="play" href="#round-eight">Latest 30 ↓</a><a class="play" href="#round-seven">Round 7 ↓</a><a class="play" href="#round-six">Round 6 ↓</a><a class="play" href="#round-five">Round 5 ↓</a><a class="play" href="#round-four">Round 4 ↓</a><a class="play" href="#round-three">Round 3 ↓</a><a class="play" href="#round-two">Round 2 ↓</a><button class="play" id="motion">Pause motion</button></div></div><div id="gallery"><p class="loading">Preparing image studies…</p></div></main>
+<main><div class="heading"><div><h1>Scale 2.</h1><p>Image and material studies</p></div><div class="heading-actions"><a class="play" href="#round-nine">Latest 20 ↓</a><a class="play" href="#round-eight">Round 8 ↓</a><a class="play" href="#round-seven">Round 7 ↓</a><a class="play" href="#round-six">Round 6 ↓</a><a class="play" href="#round-five">Round 5 ↓</a><a class="play" href="#round-four">Round 4 ↓</a><a class="play" href="#round-three">Round 3 ↓</a><a class="play" href="#round-two">Round 2 ↓</a><button class="play" id="motion">Pause motion</button></div></div><div id="gallery"><p class="loading">Preparing image studies…</p></div></main>
 <dialog id="viewer"><div class="dialogbar"><p id="detailTitle"></p><div class="actions"><button id="detailMotion" hidden>Pause</button><button id="download">Download PNG</button><button id="close">Close</button></div></div><canvas id="detail"></canvas></dialog>
 <script>
 'use strict';
@@ -36,6 +36,7 @@ Object.assign(palette,{"ceramic":["#566e8a","#7893ab","#aaa8c2","#e0b8b9","#fae2
 Object.assign(palette,{"glacier":["#405675","#6d90b0","#a9c5d4","#d4dce0","#f6eedb"],"petal2":["#6b6994","#9a95c0","#d2b0c8","#f0aa9a","#ffe3b5"],"vermilion":["#586994","#9c99c7","#d4a8bf","#ef997a","#ffdfab"],"mintink":["#415f64","#72999b","#b4c9bd","#d1d8b4","#f4ebc9"],"oatfield":["#666c75","#a0a0a6","#c6c0bb","#e1c8ae","#f7ead5"],"orchid":["#55486f","#8e80ad","#c2aed4","#e9bcc8","#f8e1ca"],"evening":["#33465f","#60799f","#a4a8d2","#d9b5c5","#f2daba"],"peachmint":["#64858e","#8db1b0","#bed0bb","#efb39a","#ffe4bf"],"roseink":["#594d70","#927a9c","#cf9fb9","#edb6ad","#fff0c8"],"aurora":["#455e83","#718bb2","#a4bacc","#d3c7ae","#ffdeb0"],"sageblue":["#526b80","#829eaf","#afc0bb","#c9d0b0","#efe8cb"],"silverblue":["#53647b","#8e9db3","#b9c4d1","#d7d7d6","#f4ece0"]});
 Object.assign(palette,{"oxide":["#3f686e","#729397","#bdab95","#cd8068","#f5d2a2"],"prussian":["#233d59","#496988","#8da8c4","#c3d2d6","#f6ebcc"],"chartreuse":["#495a43","#788858","#a4b47c","#d0cf8d","#f6efd5"],"mulberry":["#483b5d","#79638b","#b195aa","#dda9a2","#f8d5b4"],"ultramarine":["#464b83","#6a77b0","#a3abc9","#d8b3c3","#ffe2a9"],"coralreef":["#546d86","#83a4ac","#c5b8a9","#e18e79","#ffdfaa"],"clay":["#685359","#9e796f","#bd9c84","#e1c6a4","#f4e6d1"],"forest":["#294c4b","#527978","#8ba9a0","#c6c8ae","#efdfb8"],"ochre":["#4d526d","#828291","#beaa8a","#deaf59","#f4e4b9"],"porcelain2":["#58536d","#9290b0","#c6c4d3","#e4c9c0","#fff1db"],"aubergine":["#40334c","#785b79","#b58d9d","#e3b4b1","#fae5cf"],"smoke":["#41464a","#777d80","#afaaa1","#d4c6ad","#f4ecdd"],"marine":["#294c70","#5a82a3","#90b6c5","#cee1dc","#f7efd3"],"wine":["#4c435d","#806e8b","#c49ba7","#e4b6a2","#ffe7bb"]});
 Object.assign(palette,{"cobaltice":["#344c85","#687eb4","#a2b8d4","#cfcbdb","#fff1c8"],"warmjade":["#345959","#6e9c95","#b4c7a8","#d9b58d","#ffe6bd"],"cinnamon":["#4b4c63","#897486","#bf9899","#e3a47d","#ffe4b7"],"jadeink":["#25484b","#537a72","#96b199","#cbc5a3","#f3e5c5"],"ultraplume":["#3c3965","#7770a8","#bba8d3","#e8b8bd","#ffe3ac"],"pearlgray":["#485363","#8492a1","#b7bec7","#d7d0c5","#fff0db"],"midnightrose":["#2f3e58","#5f697f","#a58ba8","#dfaaae","#fbe0c3"],"violetmint":["#514f79","#888bb3","#bfc5cb","#c2d6bb","#f4e9cd"],"goldenlake":["#344d66","#718ba1","#b3b7bb","#d3b27c","#ffe9af"],"tealcoral":["#305b6a","#63949a","#b4c7bf","#e4a99b","#ffe6bf"],"aubergine2":["#4c3859","#8e6389","#c79aaa","#e9b7a5","#f9e2bf"]});
+Object.assign(palette,{"basaltjade":["#2b4b4b","#567a72","#98b09b","#c5c8a7","#f4e5bf"],"springsteel":["#3f5368","#7d91a6","#b2c4ca","#d6d3bd","#fff0cd"],"softcobalt":["#3b4c83","#7086b8","#aabacf","#d9bfce","#ffdfb2"],"copperblue":["#395a6d","#658b9a","#b5bcaf","#dbac8d","#fce2b5"],"lapislilac":["#434064","#7d78a9","#b6acd0","#e0b6c3","#f9dfbd"],"olivechalk":["#414e43","#79896d","#b2bd95","#d8d5b1","#fff0ce"],"sepiaindigo":["#4a5266","#878c9c","#b5aea6","#dfbc8c","#ffebc5"],"inkpeach":["#3d536d","#7d92ad","#c0b1c8","#e8a990","#ffe5bd"],"carminejade":["#435d65","#779693","#c7b9a4","#d89283","#fce4c4"]});
 const lut=Object.fromEntries(Object.entries(palette).map(([k,v])=>[k,v.map(rgb)]));
 function ramp(p,x){const v=clamp(x)*4,i=Math.min(3,Math.floor(v));return lerp3(p[i],p[i+1],v-i)}
 function surface(w,h){const cv=document.createElement('canvas');cv.width=w;cv.height=h;return cv}
@@ -474,7 +475,28 @@ const studies=[
  {"id":"S2-243","group":"Data plates and signal studies","title":"Wind / before-after exposure register","mode":"uniform","shape":"code","src":"wind","video":"media/case/wind.mp4","low":0.1,"high":0.94,"pal":"goldenlake","pixel":22,"dataEffect":"dual","blur":1.1,"gamma":0.92,"native":0.11,"codeAlpha":0.71,"animated":true,"calibratedCode":true,"ratio":1.7777777777777777,"accent":"#f6cf83","alt":"#a7d7e2","decay":0.9,"panel":"dataTrail","glyphSet":"digits"},
  {"id":"S2-244","group":"Data plates and signal studies","title":"Machine / cell-edge density","mode":"uniform","shape":"code","src":"robot","video":"media/case/robot.mp4","low":0.05,"high":0.86,"pal":"jadeink","pixel":21,"dataEffect":"pixelFrame","blur":1.1,"gamma":0.92,"native":0.11,"codeAlpha":0.71,"animated":true,"calibratedCode":true,"ratio":1.3333333333333333,"cy":0.32,"accent":"#e4e9b1","panel":"dataEdge","glyphSet":"marks"},
  {"id":"S2-245","group":"Data plates and signal studies","title":"Gesture / cumulative gesture heat","mode":"uniform","shape":"code","src":"human","video":"media/hands.mp4","low":0.06,"high":0.86,"pal":"aubergine2","pixel":15,"dataEffect":"heat","blur":1.1,"gamma":0.92,"native":0.11,"codeAlpha":0.71,"animated":true,"calibratedCode":true,"ratio":1.7777777777777777,"accent":"#eebd99","alt":"#d6a3cf","decay":1.8,"panel":"dataTrail","glyphSet":"binary"},
- {"id":"S2-246","group":"Data plates and signal studies","title":"Robot / directional data trace","mode":"uniform","shape":"code","src":"robot","video":"media/case/robot2.mp4","low":0.06,"high":0.87,"pal":"cobaltice","pixel":20,"dataEffect":"poseFlow","blur":1.1,"gamma":0.92,"native":0.11,"codeAlpha":0.71,"animated":true,"calibratedCode":true,"ratio":1.3333333333333333,"cy":0.32,"accent":"#ffd8aa","flow":true,"panel":"dataFlow","glyphSet":"signal"}
+ {"id":"S2-246","group":"Data plates and signal studies","title":"Robot / directional data trace","mode":"uniform","shape":"code","src":"robot","video":"media/case/robot2.mp4","low":0.06,"high":0.87,"pal":"cobaltice","pixel":20,"dataEffect":"poseFlow","blur":1.1,"gamma":0.92,"native":0.11,"codeAlpha":0.71,"animated":true,"calibratedCode":true,"ratio":1.3333333333333333,"cy":0.32,"accent":"#ffd8aa","flow":true,"panel":"dataFlow","glyphSet":"signal"},
+ // Round nine — refined measured edges, signed exposure, moving path history.
+ {"id":"S2-247","group":"Spatial edge energy / derived from S2-244","title":"Machine / edge seam register","mode":"uniform","shape":"code","src":"robot","video":"media/case/robot.mp4","low":0.05,"high":0.86,"pal":"jadeink","pixel":21,"dataEffect":"pixelFrame","blur":1.1,"gamma":0.92,"native":0.11,"codeAlpha":0.71,"animated":true,"calibratedCode":true,"ratio":1.3333333333333333,"cy":0.3,"accent":"#e9edbb","panel":"dataEdge","glyphSet":"marks","edgeMode":"seam","edgeGain":0.65},
+ {"id":"S2-248","group":"Spatial edge energy / derived from S2-244","title":"Machine / etched contours","mode":"uniform","shape":"code","src":"robot","video":"media/case/robot.mp4","low":0.05,"high":0.86,"pal":"basaltjade","pixel":19,"dataEffect":"edgeInk","blur":1.1,"gamma":0.92,"native":0.11,"codeAlpha":0.71,"animated":true,"calibratedCode":true,"ratio":1.3333333333333333,"cy":0.3,"accent":"#e9e2a9","panel":"dataEdge","edgeMode":"tangent","edgeGain":0.77,"texture":"paper","textureAmount":0.38},
+ {"id":"S2-249","group":"Spatial edge energy / derived from S2-244","title":"Machine / energy nodes","mode":"uniform","shape":"code","src":"robot","video":"media/case/robot.mp4","low":0.05,"high":0.86,"pal":"springsteel","pixel":24,"dataEffect":"pixelFrame","blur":1.1,"gamma":0.92,"native":0.11,"codeAlpha":0.71,"animated":true,"calibratedCode":true,"square":true,"accent":"#f2d6a2","glyphSet":"digits","edgeMode":"node","edgeGain":0.82,"texture":"stone","textureAmount":0.49},
+ {"id":"S2-250","group":"Spatial edge energy / derived from S2-244","title":"Robot / edge intensity in code","mode":"uniform","shape":"code","src":"robot","video":"media/case/robot2.mp4","low":0.06,"high":0.87,"pal":"lapislilac","pixel":18,"dataEffect":"edgeInk","blur":1.1,"gamma":0.92,"native":0.11,"codeAlpha":0.71,"animated":true,"calibratedCode":true,"ratio":1.25,"cy":0.39,"accent":"#f9dcaa","edgeMode":"number","edgeGain":0.75,"panel":"dataEdge","glyphSet":"digits"},
+ {"id":"S2-251","group":"Spatial edge energy / derived from S2-244","title":"Gesture / oriented edge seams","mode":"uniform","shape":"code","src":"human","video":"media/hands.mp4","low":0.06,"high":0.86,"pal":"copperblue","pixel":17,"dataEffect":"edgeColor","blur":1.1,"gamma":0.92,"native":0.11,"codeAlpha":0.71,"animated":true,"calibratedCode":true,"ratio":1.7777777777777777,"accent":"#f7d6a0","alt":"#8bd4d2","edgeMode":"seam","edgeGain":0.69,"panel":"dataEdge","texture":"vellum","textureAmount":0.38},
+ {"id":"S2-252","group":"Pixel frames / derived from S2-227","title":"Wind / structured energy frames","mode":"uniform","shape":"code","src":"wind","video":"media/case/wind.mp4","low":0.1,"high":0.94,"pal":"olivechalk","pixel":19,"dataEffect":"pixelFrame","blur":1.1,"gamma":0.92,"native":0.11,"codeAlpha":0.71,"animated":true,"calibratedCode":true,"ratio":1.7777777777777777,"accent":"#e8ce93","edgeMode":"frame","edgeGain":0.7,"glyphSet":"marks"},
+ {"id":"S2-253","group":"Pixel frames / derived from S2-227","title":"Gesture / copper outlined cells","mode":"uniform","shape":"code","src":"human","video":"media/hands.mp4","low":0.06,"high":0.86,"pal":"carminejade","pixel":21,"dataEffect":"pixelFrame","blur":1.1,"gamma":0.92,"native":0.11,"codeAlpha":0.71,"animated":true,"calibratedCode":true,"ratio":1.25,"accent":"#ffe2b0","edgeMode":"frame","edgeGain":0.78,"texture":"stone","textureAmount":0.52},
+ {"id":"S2-254","group":"Pixel frames / derived from S2-227","title":"Orbit / light registration","mode":"uniform","shape":"code","src":"space","video":"media/labs/space.mp4","low":0.015,"high":0.83,"pal":"softcobalt","pixel":18,"dataEffect":"pixelFrame","blur":1.1,"gamma":0.92,"native":0.11,"codeAlpha":0.71,"animated":true,"calibratedCode":true,"ratio":1.7777777777777777,"accent":"#f9ccad","edgeMode":"corner","edgeGain":0.87,"panel":"dataEdge","glyphSet":"signal"},
+ {"id":"S2-255","group":"Pixel frames / derived from S2-227","title":"Robot / motion and edge register","mode":"uniform","shape":"code","src":"robot","video":"media/case/robot2.mp4","low":0.06,"high":0.87,"pal":"springsteel","pixel":20,"dataEffect":"trail","blur":1.1,"gamma":0.92,"native":0.11,"codeAlpha":0.71,"animated":true,"calibratedCode":true,"square":true,"zoom":1.14,"cy":0.42,"accent":"#ffd8a2","alt":"#afe0d9","edgeMode":"seam","edgeGain":0.6,"decay":1.25,"texture":"weave","textureAmount":0.43},
+ {"id":"S2-256","group":"Exposure memory / derived from S2-243 and S2-224","title":"Wind / signed exposure seams","mode":"uniform","shape":"code","src":"wind","video":"media/case/wind.mp4","low":0.1,"high":0.94,"pal":"goldenlake","pixel":20,"dataEffect":"dual","blur":1.1,"gamma":0.92,"native":0.11,"codeAlpha":0.71,"animated":true,"calibratedCode":true,"ratio":1.7777777777777777,"accent":"#fac681","alt":"#8ddcdd","decay":1.25,"registerMode":"signedSeam","dataStrength":1.22,"panel":"dataTrail","glyphSet":"digits"},
+ {"id":"S2-257","group":"Exposure memory / derived from S2-243 and S2-224","title":"Wind / paired blade residues","mode":"uniform","shape":"code","src":"wind","video":"media/case/wind.mp4","low":0.1,"high":0.94,"pal":"softcobalt","pixel":19,"dataEffect":"dual","blur":1.1,"gamma":0.92,"native":0.11,"codeAlpha":0.71,"animated":true,"calibratedCode":true,"ratio":1.7777777777777777,"accent":"#ffcea5","alt":"#7cdae1","decay":1.8,"registerMode":"signedGlyph","dataStrength":1.32,"texture":"paper","textureAmount":0.48},
+ {"id":"S2-258","group":"Exposure memory / derived from S2-243 and S2-224","title":"Wind / temporal contour atlas","mode":"uniform","shape":"code","src":"wind","video":"media/case/wind.mp4","low":0.1,"high":0.94,"pal":"violetmint","pixel":15,"dataEffect":"motionEdge","blur":1.1,"gamma":0.92,"native":0.11,"codeAlpha":0.71,"animated":true,"calibratedCode":true,"ratio":1.7777777777777777,"accent":"#ffdf9f","alt":"#a4dcd4","decay":1.45,"registerMode":"contourFrame","dataStrength":1.28,"panel":"dataTrail","glyphSet":"binary"},
+ {"id":"S2-259","group":"Exposure memory / derived from S2-243 and S2-224","title":"Wind / elapsed-time contours","mode":"uniform","shape":"code","src":"wind","video":"media/case/wind.mp4","low":0.1,"high":0.94,"pal":"sepiaindigo","pixel":18,"dataEffect":"age","blur":1.1,"gamma":0.92,"native":0.11,"codeAlpha":0.71,"animated":true,"calibratedCode":true,"ratio":1.7777777777777777,"accent":"#ffcd80","alt":"#97d6df","decay":2,"registerMode":"ageLine","dataStrength":1.28,"panel":"dataTrail"},
+ {"id":"S2-260","group":"Exposure memory / derived from S2-243 and S2-224","title":"Gesture / positive-negative registration","mode":"uniform","shape":"code","src":"human","video":"media/hands.mp4","low":0.06,"high":0.86,"pal":"inkpeach","pixel":20,"dataEffect":"dual","blur":1.1,"gamma":0.92,"native":0.11,"codeAlpha":0.71,"animated":true,"calibratedCode":true,"ratio":1.25,"accent":"#ffbc95","alt":"#90d9d4","decay":1.15,"registerMode":"signedSeam","dataStrength":1.12,"texture":"film","textureAmount":0.52},
+ {"id":"S2-261","group":"Joint and motion history / derived from S2-232 and S2-221","title":"Robot / articulated path memory","mode":"uniform","shape":"code","src":"robot","video":"media/case/robot2.mp4","low":0.06,"high":0.87,"pal":"tealcoral","pixel":18,"dataEffect":"poseTrail","blur":1.1,"gamma":0.92,"native":0.11,"codeAlpha":0.71,"animated":true,"calibratedCode":true,"ratio":1.25,"cy":0.38,"accent":"#fdc29b","alt":"#a5e9df","poseWeight":1.25,"historyMode":"pose","texture":"stone","textureAmount":0.59},
+ {"id":"S2-262","group":"Joint and motion history / derived from S2-232 and S2-221","title":"Machine / joint constellation trails","mode":"uniform","shape":"code","src":"robot","video":"media/case/robot.mp4","low":0.05,"high":0.86,"pal":"lapislilac","pixel":21,"dataEffect":"poseTrail","blur":1.1,"gamma":0.92,"native":0.11,"codeAlpha":0.71,"animated":true,"calibratedCode":true,"ratio":1.3333333333333333,"cy":0.32,"accent":"#ffdaaf","alt":"#afd8d8","poseWeight":1.2,"historyMode":"pose","panel":"dataTrack","texture":"vellum","textureAmount":0.41},
+ {"id":"S2-263","group":"Joint and motion history / derived from S2-232 and S2-221","title":"Gesture / measured local paths","mode":"uniform","shape":"code","src":"human","video":"media/hands.mp4","low":0.06,"high":0.86,"pal":"copperblue","pixel":18,"dataEffect":"flowStream","blur":1.1,"gamma":0.92,"native":0.11,"codeAlpha":0.71,"animated":true,"calibratedCode":true,"ratio":1.25,"accent":"#fcd0a5","alt":"#9de3db","flow":true,"historyMode":"flow","texture":"stone","textureAmount":0.56},
+ {"id":"S2-264","group":"Joint and motion history / derived from S2-232 and S2-221","title":"Wind / blade movement paths","mode":"uniform","shape":"code","src":"wind","video":"media/case/wind.mp4","low":0.1,"high":0.94,"pal":"basaltjade","pixel":16,"dataEffect":"flowStream","blur":1.1,"gamma":0.92,"native":0.11,"codeAlpha":0.71,"animated":true,"calibratedCode":true,"ratio":1.7777777777777777,"accent":"#f1d79e","alt":"#a5ded7","flow":true,"historyMode":"flow","panel":"dataFlow","texture":"paper","textureAmount":0.4},
+ {"id":"S2-265","group":"Joint and motion history / derived from S2-232 and S2-221","title":"Robot / persistence and joint inlay","mode":"uniform","shape":"code","src":"robot","video":"media/case/robot2.mp4","low":0.06,"high":0.87,"pal":"ultraplume","pixel":20,"dataEffect":"trail","blur":1.1,"gamma":0.92,"native":0.11,"codeAlpha":0.71,"animated":true,"calibratedCode":true,"square":true,"zoom":1.16,"cy":0.4,"accent":"#fed7a0","alt":"#aedfdf","decay":1.8,"historyMode":"pose","dataStrength":1.26,"texture":"stone","textureAmount":0.58},
+ {"id":"S2-266","group":"Joint and motion history / derived from S2-232 and S2-221","title":"Gesture / delayed radiance traces","mode":"uniform","shape":"code","src":"human","video":"media/hands.mp4","low":0.06,"high":0.86,"pal":"carminejade","pixel":17,"dataEffect":"trail","blur":1.1,"gamma":0.92,"native":0.11,"codeAlpha":0.71,"animated":true,"calibratedCode":true,"ratio":1.7777777777777777,"accent":"#ffd0a3","alt":"#a7d9d5","decay":1.7,"dataStrength":1.24,"registerMode":"ageLine","panel":"dataTrail","texture":"stone","textureAmount":0.48}
 ];
 function sample(data,arr,x,y,W,H){const ix=clamp(Math.round(x/W*(data.bw-1)),0,data.bw-1),iy=clamp(Math.round(y/H*(data.bh-1)),0,data.bh-1);return arr[iy*data.bw+ix]}
 function drawBase(c,W,H,data){c.globalAlpha=1;c.imageSmoothingEnabled=true;c.drawImage(data.base,0,0,W,H)}
@@ -669,7 +691,7 @@ function analysisPlate(d,o){
   a.active=field;
   for(let y=0,i=0;y<H;y++)for(let x=0;x<W;x++,i++){
    const u=x/(W-1),v=y/(H-1),f=analysisSample(a,field,u,v),q=analysisSample(a,tint,u,v);if(f<.015)continue;
-   const j=i*4,col=lerp3(accent,alt,q),strength=clamp(f*.9);
+   const j=i*4,col=lerp3(accent,alt,q),strength=clamp(f*.9*(o.dataStrength??1));
    px[j]=mix(px[j],col[0],strength);px[j+1]=mix(px[j+1],col[1],strength);px[j+2]=mix(px[j+2],col[2],strength);
   }c.putImageData(base,0,0);
  }
@@ -727,6 +749,108 @@ function dataGlyph(data,o,u,v,original){
  return original
 }
 
+
+/* Higher-resolution, non-maximum-suppressed spatial energy. This is a
+   gradient measurement from raw frames, not a semantic object detector. */
+function spatialEdge(d,o){
+ const h=112,w=Math.round(h*d.bw/d.bh),N=w*h;let S=d.spatial;
+ if(!S||S.w!==w||S.h!==h){const cv=surface(w,h);S=d.spatial={w,h,cv,c:ctx(cv),e:new Float32Array(N),thin:new Float32Array(N),gx:new Float32Array(N),gy:new Float32Array(N)}}
+ S.c.drawImage(d.raw,0,0,w,h);const raw=S.c.getImageData(0,0,w,h).data,L=new Float32Array(N),M=new Float32Array(N);
+ for(let i=0;i<N;i++)L[i]=lumAt(raw,i*4);
+ for(let y=1;y<h-1;y++)for(let x=1;x<w-1;x++){
+  const i=y*w+x,gx=(L[i-w+1]+2*L[i+1]+L[i+w+1]-L[i-w-1]-2*L[i-1]-L[i+w-1])/4,gy=(L[i+w-1]+2*L[i+w]+L[i+w+1]-L[i-w-1]-2*L[i-w]-L[i-w+1])/4;
+  S.gx[i]=gx;S.gy[i]=gy;M[i]=Math.hypot(gx,gy);S.e[i]=ease(.035,.30,M[i])
+ }
+ S.thin.fill(0);let total=0;
+ for(let y=2;y<h-2;y++)for(let x=2;x<w-2;x++){
+  const i=y*w+x,gx=S.gx[i],gy=S.gy[i],m=M[i],a=Math.abs(gx),b=Math.abs(gy),dx=a>b*.55?Math.sign(gx):0,dy=b>a*.55?Math.sign(gy):0;
+  if(m>=M[i+dx+dy*w]&&m>=M[i-dx-dy*w])S.thin[i]=ease(.04,.29,m);
+  total+=S.e[i]
+ }S.mean=total/N;return S;
+}
+function spatialPlate(d,o){
+ const S=d.spatial;if(!S)return;
+ const W=d.bw,H=d.bh,c=d.bc,out=c.getImageData(0,0,W,H),a=rgb(o.accent||'#f3dfb1'),b=rgb(o.alt||'#b4dddd'),p=out.data;
+ for(let y=0,i=0;y<H;y++)for(let x=0;x<W;x++,i++){
+  const u=x/(W-1),v=y/(H-1),e=analysisSample(S,S.e,u,v),t=analysisSample(S,S.thin,u,v);
+  // Thin actual edge cores with a much softer local halo. Their colour is
+  // mixed before the cell raster, leaving the base photographic grade legible.
+  const q=clamp((t*.65+e*.28)*(o.edgeGain??.72));if(q<.025)continue;
+  const sign=analysisSample(S,S.gx,u,v),col=sign<0?lerp3(a,b,.32):a,j=i*4;
+  p[j]=mix(p[j],col[0],q);p[j+1]=mix(p[j+1],col[1],q);p[j+2]=mix(p[j+2],col[2],q)
+ }c.putImageData(out,0,0);
+}
+function cellSpatial(S,u0,v0,u1,v1){
+ if(!S)return null;const x0=clamp(Math.floor(u0*S.w),0,S.w-1),x1=clamp(Math.ceil(u1*S.w),x0+1,S.w),y0=clamp(Math.floor(v0*S.h),0,S.h-1),y1=clamp(Math.ceil(v1*S.h),y0+1,S.h);let best=0,ix=x0,iy=y0,sum=0,count=0;
+ for(let y=y0;y<y1;y++)for(let x=x0;x<x1;x++){const i=y*S.w+x,q=S.e[i]*.45+S.thin[i]*.70;sum+=S.e[i];count++;if(q>best){best=q;ix=x;iy=y}}
+ const j=iy*S.w+ix,energy=clamp(best*.72+sum/Math.max(1,count)*.28);
+ return{e:energy,nx:S.gx[j],ny:S.gy[j],u:(ix+.5)/S.w,v:(iy+.5)/S.h}
+}
+function emphasizeCell(c,data,o,x,y,p,ph,W,H,mark){
+ const S=data.spatial,A=data.analysis,mode=o.edgeMode,reg=o.registerMode,ink=o.accent||'#f7ddb2',alt=o.alt||'#9bdad7',cx=x+p*.5,cy=y+ph*.5,u=cx/W,v=cy/H;
+ if(mode&&S){
+  const e=cellSpatial(S,x/W,y/H,(x+p)/W,(y+ph)/H),a=ease(.16,.76,e.e)*(o.edgeGain??.75);
+  if(a>.055){
+   c.save();c.strokeStyle=ink;c.fillStyle=ink;c.globalAlpha=clamp(.17+a*.84);c.lineWidth=Math.max(1.05,p*.066);c.lineCap='square';
+   const inset=1.1;
+   if(mode==='frame'){c.strokeRect(x+inset,y+inset,p-inset*2,ph-inset*2)}
+   else if(mode==='corner'){const r=p*(.18+.15*e.e);c.beginPath();[[x+inset,y+inset,1,1],[x+p-inset,y+inset,-1,1],[x+inset,y+ph-inset,1,-1],[x+p-inset,y+ph-inset,-1,-1]].forEach(([xx,yy,dx,dy])=>{c.moveTo(xx+dx*r,yy);c.lineTo(xx,yy);c.lineTo(xx,yy+dy*r)});c.stroke()}
+   else if(mode==='seam'){
+    // Snap the gradient normal to the closest cell border. Adjacent high
+    // energy cells form a structured, stepped edge along the actual boundary.
+    c.beginPath();const ax=Math.abs(e.nx),ay=Math.abs(e.ny);if(ax>ay*.70){const xx=e.u<u?x+inset:x+p-inset;c.moveTo(xx,y+inset);c.lineTo(xx,y+ph-inset)}if(ay>ax*.70){const yy=e.v<v?y+inset:y+ph-inset;c.moveTo(x+inset,yy);c.lineTo(x+p-inset,yy)}c.stroke()
+   }else if(mode==='tangent'){
+    const theta=Math.atan2(e.ny,e.nx)+Math.PI/2,rr=p*(.23+.18*e.e);c.beginPath();c.moveTo(cx-Math.cos(theta)*rr,cy-Math.sin(theta)*rr);c.lineTo(cx+Math.cos(theta)*rr,cy+Math.sin(theta)*rr);c.stroke();mark=e.e>.58?'·':mark
+   }else if(mode==='node'){
+    const r=Math.max(1.5,p*(.06+.12*e.e));c.beginPath();c.arc(x+p*.82,y+ph*.18,r,0,TAU);c.fill();if(e.e>.64){c.globalAlpha=.42;c.strokeRect(x+inset,y+inset,p-2*inset,ph-2*inset)}
+   }else if(mode==='number'){
+    c.globalAlpha=a*.52;c.fillRect(x+.8,y+.8,p-1.6,ph-1.6);mark=String(Math.min(9,Math.round(e.e*9)))
+   }c.restore();
+  }
+ }
+ if(reg&&A){
+  const rise=analysisSample(A,A.rise,u,v),fall=analysisSample(A,A.fall,u,v),tail=analysisSample(A,A.trail,u,v),age=analysisSample(A,A.age,u,v),act=analysisSample(A,A.active,u,v);
+  let a=reg==='contourFrame'?act:Math.max(rise,fall);if(reg==='ageLine')a=tail;
+  if(a>.12){
+   const positive=rise>=fall;c.save();c.strokeStyle=positive?ink:alt;c.fillStyle=c.strokeStyle;c.lineWidth=Math.max(1.1,p*.075);c.globalAlpha=ease(.12,.70,a)*.74;
+   if(reg==='signedSeam'){c.beginPath();if(positive){c.moveTo(x+1.2,y+1.2);c.lineTo(x+p-1.2,y+1.2);c.lineTo(x+p-1.2,y+ph-1.2)}else{c.moveTo(x+1.2,y+1.2);c.lineTo(x+1.2,y+ph-1.2);c.lineTo(x+p-1.2,y+ph-1.2)}c.stroke();if(a>.44)mark=positive?'+':'−'}
+   else if(reg==='signedGlyph'){c.globalAlpha=ease(.12,.7,a)*.31;c.fillRect(x+.8,y+.8,p-1.6,ph-1.6);mark=positive?'+':'−'}
+   else if(reg==='contourFrame'){c.strokeRect(x+1.2,y+1.2,p-2.4,ph-2.4);if(a>.55)mark='×'}
+   else if(reg==='ageLine'){const q=clamp(age/1.7);c.strokeStyle=q<.35?ink:alt;c.beginPath();c.moveTo(x+1.2,y+ph-1.4);c.lineTo(x+1.2+(p-2.4)*(1-q),y+ph-1.4);c.stroke();if(a>.46)mark=String(Math.min(9,Math.floor(age*5)))}
+   c.restore()
+  }
+ }return mark;
+}
+/* Local block displacement pathlets. Vectors are linked only where their
+   estimated previous position is near a recent endpoint. These are not
+   semantic hand, blade or object identities. */
+function flowPathlets(d,o){
+ const a=d.analysis;if(!a)return;
+ if(!a.paths||a.last<(a.pathTime??-1)||a.last-(a.pathTime??a.last)>.65)a.paths=[];
+ a.pathTime=a.last;const paths=a.paths.filter(path=>a.last-path[path.length-1].t<1.2);
+ const vectors=[...a.flow].sort((a,b)=>b.q-a.q).slice(0,48),used=new Set();
+ for(const f of vectors){
+  const px=f.x-f.dx,py=f.y-f.dy;let best=-1,dist=.035**2;
+  for(let i=0;i<paths.length;i++){if(used.has(i))continue;const last=paths[i][paths[i].length-1],e=(last.x-px)**2+(last.y-py)**2;if(e<dist){dist=e;best=i}}
+  const q={x:f.x,y:f.y,t:a.last,q:f.q};
+  if(best>=0){paths[best].push(q);paths[best]=paths[best].filter(v=>a.last-v.t<1.5);used.add(best)}
+  else{paths.push([{x:px,y:py,t:a.last-.07,q:f.q},q]);used.add(paths.length-1)}
+ }a.paths=paths.slice(-85);
+}
+function enhancedHistory(d,o){
+ const a=d.analysis,W=d.bw,H=d.bh,c=d.bc,ink=o.accent||'#ffe1b7',alt=o.alt||'#a1dcd9';
+ if(o.historyMode==='flow'&&a){flowPathlets(d,o);c.save();c.lineCap='round';
+  for(const path of a.paths){for(let i=1;i<path.length;i++){const p=path[i-1],q=path[i],age=a.last-q.t,f=clamp(1-age/1.5);c.globalAlpha=f*(.35+.5*q.q);c.strokeStyle=age<.32?ink:alt;c.lineWidth=1.1+2.6*f;c.beginPath();c.moveTo(p.x*W,p.y*H);c.lineTo(q.x*W,q.y*H);c.stroke()}}
+  c.restore();
+ }
+ if(o.historyMode==='pose'&&d.pose){
+  c.save();c.lineCap='round';const history=d.longPose||[],weight=o.poseWeight??1;
+  for(const name of ['head','eye','lwri','rwri','lhand','rhand']){
+   let last=d.pose.Q[name];for(let i=0;i<history.length;i++){const xy=history[i]?.Q[name],f=1-i/(history.length+1);if(!last||!xy){last=xy;continue}c.globalAlpha=f*.58*weight;c.strokeStyle=i<3?ink:alt;c.lineWidth=(1.4+3.1*f)*weight;c.beginPath();c.moveTo(last[0]*W,last[1]*H);c.lineTo(xy[0]*W,xy[1]*H);c.stroke();last=xy}
+  }c.restore()
+ }
+}
+
 function uniformVideo(binding,v){
  const o=binding.o,bh=270,bw=Math.round(bh*binding.w/imageHeight(o,binding.h));
  let q=binding.live;if(!q)q=binding.live=uniformData(bw,bh);
@@ -735,8 +859,8 @@ function uniformVideo(binding,v){
  if(v.currentTime<q.lastTime){q.hasPrev=false;q.motionHistory=[]}
  q.rawCtx.drawImage(v,sx,sy,sw,sh,0,0,bw,bh);uniformGrade(q,o);q.lastTime=v.currentTime;
  q.crop={x:sx/v.videoWidth,y:sy/v.videoHeight,w:sw/v.videoWidth,h:sh/v.videoHeight};
- if(o.track||o.panel||o.dataEffect?.startsWith('pose')){q.pose=poseAt(o,v.currentTime,q.crop);q.recentPose=[.16,.32,.48,.64].map(dt=>poseAt(o,v.currentTime-dt,q.crop));}
- if(o.dataEffect){if(o.dataEffect==='poseTrail')q.longPose=Array.from({length:9},(_,i)=>poseAt(o,v.currentTime-(i+1)*.125,q.crop));temporalAnalysis(q,o,v.currentTime);analysisPlate(q,o);}
+ if(o.track||o.panel||o.historyMode==='pose'||o.dataEffect?.startsWith('pose')){q.pose=poseAt(o,v.currentTime,q.crop);q.recentPose=[.16,.32,.48,.64].map(dt=>poseAt(o,v.currentTime-dt,q.crop));}
+ if(o.dataEffect){if(o.dataEffect==='poseTrail'||o.historyMode==='pose')q.longPose=Array.from({length:o.historyMode==='pose'?14:9},(_,i)=>poseAt(o,v.currentTime-(i+1)*.125,q.crop));temporalAnalysis(q,o,v.currentTime);analysisPlate(q,o);if(o.edgeMode){spatialEdge(q,o);spatialPlate(q,o)}if(o.historyMode)enhancedHistory(q,o);}
  if(o.panel==='motion'){q.motionHistory=q.motionHistory||[];q.motionHistory.push([v.currentTime,q.meanMotion||0]);q.motionHistory=q.motionHistory.filter(vv=>vv[0]>=v.currentTime-4)}
  if(o.panel==='histogram'){const bins=new Float32Array(24);for(let i=0;i<q.tone.length;i+=4)bins[Math.min(23,Math.floor(q.tone[i]*24))]++;q.hist=bins}
  return q;
@@ -933,7 +1057,8 @@ function uniformRaster(c,W,H,data,o){
      if(a>.065){const oldInk=c.fillStyle,amt=a*(o.trackStrength??.65),accent=o.accent||'#f6dcbb';c.globalAlpha=amt*.70;c.fillStyle=accent;c.fillRect(xx,yy,p+.25,ph+.25);
       c.fillStyle=amt>.35?'#3e4850':oldInk;c.globalAlpha=clamp(.48+amt*.53);mark=o.track==='joint'||o.track==='velocity'?'×':o.track==='outline'||o.track==='contour'||o.track==='edge'?'/':o.track==='body'?(q>.5?'1':'0'):o.track==='motion'?(a>.55?'*':'+'):'+';}
     }
-    if(o.dataEffect){mark=dataGlyph(data,o,cx/W,cy/H,mark);if(o.dataEffect==='pixelFrame'&&data.analysis){const e=analysisSample(data.analysis,data.analysis.edge,cx/W,cy/H);if(e>.16){c.save();c.strokeStyle=o.accent||'#f0dfbb';c.globalAlpha=clamp(e*.85);c.lineWidth=Math.max(.7,p*.047);c.strokeRect(xx+.6,yy+.6,p-1.2,ph-1.2);c.restore()}}}
+    if(o.dataEffect){mark=dataGlyph(data,o,cx/W,cy/H,mark);if(o.dataEffect==='pixelFrame'&&data.analysis&&!o.edgeMode){const e=analysisSample(data.analysis,data.analysis.edge,cx/W,cy/H);if(e>.16){c.save();c.strokeStyle=o.accent||'#f0dfbb';c.globalAlpha=clamp(e*.85);c.lineWidth=Math.max(.7,p*.047);c.strokeRect(xx+.6,yy+.6,p-1.2,ph-1.2);c.restore()}}}
+    if(o.edgeMode||o.registerMode)mark=emphasizeCell(c,data,o,xx,yy,p,ph,W,H,mark);
     c.fillText(mark,cx,cy+ph*.025);
    }else{
     c.fillStyle=l>.58?'#4f5069':'#fff1de';c.globalAlpha=(o.codeAlpha??.70)*(.55+.45*Math.abs(l-.5)*2);
@@ -1001,7 +1126,7 @@ function analysisPanel(c,W,H,VH,data,o){
  c.save();c.fillStyle=bg;c.fillRect(0,VH,W,ph);c.fillStyle=ink;c.textAlign='left';c.textBaseline='top';c.font='500 24px ui-monospace,Menlo,monospace';c.fillText(title,left,top);c.font='400 16px ui-monospace,Menlo,monospace';c.globalAlpha=.64;
  c.fillText(kind==='dataTrail'?'Frame difference / persistence':kind==='dataFlow'?'Block-match estimate / image cells':kind==='dataEdge'?'Local luminance gradient':'Existing pose tracks / image-space',left,top+36);c.globalAlpha=1;
  if(!A){c.font='400 17px ui-monospace,Menlo,monospace';c.fillText('Waiting for video frames',left,top+81);c.restore();return}
- const metric=kind==='dataTrail'?A.mean:kind==='dataFlow'?A.flowMean:kind==='dataEdge'?A.edgeMean:0;
+ const metric=kind==='dataTrail'?A.mean:kind==='dataFlow'?A.flowMean:kind==='dataEdge'?(data.spatial?.mean??A.edgeMean):0;
  c.font='400 30px ui-monospace,Menlo,monospace';
  if(kind==='dataTrack'){const q=data.pose?.Q?.rwri;if(q)c.fillText(q[0].toFixed(2)+' / '+q[1].toFixed(2),left,top+78);}
  else c.fillText(metric.toFixed(kind==='dataFlow'?2:3),left,top+78);
@@ -1021,7 +1146,7 @@ function analysisPanel(c,W,H,VH,data,o){
  }else if(kind==='dataTrack'&&data.pose){
   c.strokeStyle=accent;c.lineWidth=1.9;c.beginPath();for(const [na,nb] of data.pose.b){const a=data.pose.Q[na],b=data.pose.Q[nb];if(!a||!b)continue;c.moveTo(mapX+a[0]*mapW,mapY+a[1]*mapH);c.lineTo(mapX+b[0]*mapW,mapY+b[1]*mapH)}c.save();c.beginPath();c.rect(mapX,mapY,mapW,mapH);c.clip();c.beginPath();for(const [na,nb] of data.pose.b){const a=data.pose.Q[na],b=data.pose.Q[nb];if(!a||!b)continue;c.moveTo(mapX+a[0]*mapW,mapY+a[1]*mapH);c.lineTo(mapX+b[0]*mapW,mapY+b[1]*mapH)}c.stroke();c.restore()
  }else{
-  const f=kind==='dataEdge'?A.edge:A.trail,m=surface(A.w,A.h),mc=ctx(m),im=mc.createImageData(A.w,A.h),col=rgb(accent);
+  const field=kind==='dataEdge'&&data.spatial?data.spatial:A,f=kind==='dataEdge'?(data.spatial?field.e:A.edge):A.trail,m=surface(field.w,field.h),mc=ctx(m),im=mc.createImageData(field.w,field.h),col=rgb(accent);
   for(let i=0;i<f.length;i++){const q=clamp(f[i]);im.data[i*4]=mix(dark[0],col[0],q);im.data[i*4+1]=mix(dark[1],col[1],q);im.data[i*4+2]=mix(dark[2],col[2],q);im.data[i*4+3]=255}mc.putImageData(im,0,0);c.imageSmoothingEnabled=false;c.drawImage(m,mapX,mapY,mapW,mapH);c.imageSmoothingEnabled=true;
  }c.restore();
 }
@@ -1050,7 +1175,7 @@ function open(binding){active=binding;detailCanvas.width=binding.w;detailCanvas.
 async function build(){
  gallery.replaceChildren();
  for(const group of [...new Set(studies.map(o=>o.group))]){
-  const list=studies.filter(o=>o.group===group),section=document.createElement('section');section.className='group';if(group==='Pixels and characters')section.id='round-two';if(group==='Luminous colour fields')section.id='round-three';if(group==='Woven photography')section.id='round-four';if(group==='S2-26 / motion tests')section.id='round-five';if(group==='S2-149 / footage transpositions')section.id='round-six';if(group==='Mineral colour and tactile code')section.id='round-seven';if(group==='Memory of movement')section.id='round-eight';
+  const list=studies.filter(o=>o.group===group),section=document.createElement('section');section.className='group';if(group==='Pixels and characters')section.id='round-two';if(group==='Luminous colour fields')section.id='round-three';if(group==='Woven photography')section.id='round-four';if(group==='S2-26 / motion tests')section.id='round-five';if(group==='S2-149 / footage transpositions')section.id='round-six';if(group==='Mineral colour and tactile code')section.id='round-seven';if(group==='Memory of movement')section.id='round-eight';if(group==='Spatial edge energy / derived from S2-244')section.id='round-nine';
   section.innerHTML='<div class="section-head"><h2>'+group+'</h2><span>'+list.length+' studies</span></div><div class="grid"></div>';gallery.appendChild(section);const grid=section.querySelector('.grid');
   for(const o of list){
    const {w,h}=sizeOf(o),fig=document.createElement('figure');fig.dataset.id=o.id;fig.dataset.square=String(!!o.square);
