@@ -2287,8 +2287,9 @@ art('lgBreath',F=>{const P=10,K=noiseKit(F,P),w=lgType(F);
   /* Social direction 04: editorial, photographic, and generative.
      The native story controls belong in the mockup, not the artwork. */
   const S=76;
-  function swipe(c,s,col=paper,y=1700){
-    const cx=540,top=y-90,bot=y-48,r=19;
+  function swipe(c,s,col=paper){
+    // Shared 9:16 CTA: lower safe-area baseline, with a generous arrow-to-type gap.
+    const y=1780,cx=540,top=y-138,bot=y-82,r=21;
     line(c,cx,bot,cx,top,col,3.5);line(c,cx,top,cx-r,top+r,col,3.5);line(c,cx,top,cx+r,top+r,col,3.5);
     text(c,s,cx,y,50,col,'ag',840,'center');
   }
