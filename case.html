@@ -123,10 +123,10 @@ body.solo .hint{display:block}
 <figure class="fr" data-id="evBand" data-r="169" data-w="1920" data-h="1080"><div class="stage"><div class="art"></div></div><figcaption><span><b>55</b>Event, a band of the city</span><span>1920 × 1080</span></figcaption></figure>
 <figure class="fr" data-id="evBlueHalf" data-r="169" data-w="1920" data-h="1080"><div class="stage"><div class="art"></div></div><figcaption><span><b>56</b>Event, halftone on blue</span><span>1920 × 1080</span></figcaption></figure>
 <figure class="fr" data-id="evPanels" data-r="169" data-w="1920" data-h="1080"><div class="stage"><div class="art"></div></div><figcaption><span><b>57</b>Event, three panels</span><span>1920 × 1080</span></figcaption></figure>
-<h2 class="sec-h"><span>Noise to mark</span><span>02, taken to the logo: the mark settles out of the noise, then gives itself back.</span></h2>
+<h2 class="sec-h"><span>Noise to mark</span><span>02, taken to the logo: the wordmark, set in type, appears out of the noise and gives itself back.</span></h2>
 <figure class="fr" data-id="lgNoise" data-r="169" data-w="1920" data-h="1080"><div class="stage"><div class="art"></div></div><figcaption><span><b>58</b>Noise to mark, and back</span><span>1920 × 1080</span></figcaption></figure>
 <figure class="fr" data-id="lgSettle" data-r="169" data-w="1920" data-h="1080"><div class="stage"><div class="art"></div></div><figcaption><span><b>59</b>02, ending on the mark</span><span>1920 × 1080</span></figcaption></figure>
-<figure class="fr" data-id="lgRes2" data-r="169" data-w="1920" data-h="1080"><div class="stage"><div class="art"></div></div><figcaption><span><b>60</b>Mark resolving, coarse to fine</span><span>1920 × 1080</span></figcaption></figure>
+<figure class="fr" data-id="lgRes2" data-r="169" data-w="1920" data-h="1080"><div class="stage"><div class="art"></div></div><figcaption><span><b>60</b>The mark rises into place</span><span>1920 × 1080</span></figcaption></figure>
 <figure class="fr" data-id="lgScan2" data-r="169" data-w="1920" data-h="1080"><div class="stage"><div class="art"></div></div><figcaption><span><b>61</b>A scan line finds the mark</span><span>1920 × 1080</span></figcaption></figure>
 <figure class="fr" data-id="lgBreath" data-r="169" data-w="1920" data-h="1080"><div class="stage"><div class="art"></div></div><figcaption><span><b>62</b>The mark breathes out of the noise</span><span>1920 × 1080</span></figcaption></figure>
 
@@ -1586,32 +1586,35 @@ art('evPanels',F=>{const L=mkLayer(F),P=8,g=12,w=(F.w-2*96-2*g)/3,h=560,y0=110,v
 let LGOK=false;ScaleMark.ready.then(()=>LGOK=true);
 const lgMask=(cols,rows,P,W,k=1)=>{const s=ScaleMark.sample(k),cw=W/s.cols,H=cw*s.rows,x0=(cols*P-W)/2,y0=(rows*P-H)/2,m=new Uint8Array(cols*rows);for(let y=0;y<rows;y++)for(let x=0;x<cols;x++){const i=Math.floor((x*P+P/2-x0)/cw),j=Math.floor((y*P+P/2-y0)/cw);if(i>=0&&j>=0&&i<s.cols&&j<s.rows&&s.c[j*s.cols+i])m[y*cols+x]=1}return m};
 const noiseKit=(F,P)=>{const L=mkLayer(F),cols=Math.ceil(F.w/P),rows=Math.ceil(F.h/P),N=cols*rows,dd=dotDraw(L,P),nz=NZ(N),R=Float32Array.from({length:N},()=>Math.random());return{L,cols,rows,N,dd,nz,R}};
+/* the real wordmark, set in type, over the noise */
+const lgType=(F,col='#F5F5F5')=>{F.el.insertAdjacentHTML('beforeend',`<div class="abs lgw" style="inset:0;display:grid;place-items:center;pointer-events:none"><span class="nb" style="font-size:${Math.round(F.w*.172)}px;line-height:1;letter-spacing:.05em;color:${col};transform:translate(.025em,.04em);display:inline-block">SCALE</span></div>`);return F.el.querySelector('.lgw')};
+const dim=(k,d)=>d<=0?k:Math.max(0,k-Math.round(d*4));
 /* A: the mark settles out of the noise, then gives itself back */
-art('lgNoise',F=>{const P=10,K=noiseKit(F,P);let M=null;
-  return{frame(t){const c=K.L.begin('#000');c.setTransform(1,0,0,1,0,0);if(LGOK&&!M)M=lgMask(K.cols,K.rows,P,F.w*.62);flick(K.nz,.2);const u=fract(t/7),a=ss(Math.min(1,Math.max(0,(u-.15)/.3))),o=1-ss(Math.min(1,Math.max(0,(u-.72)/.18)));
-    for(let y=0,i=0;y<K.rows;y++)for(let x=0;x<K.cols;x++,i++){const lg=M&&M[i],on=lg&&K.R[i]<Math.min(a,o),k=on?7:(lg?K.nz[i]:(K.nz[i]>3&&a*o>.5?K.nz[i]-2:K.nz[i]));K.dd(c,k,x*P+P/2,y*P+P/2)}}}});
+art('lgNoise',F=>{const P=10,K=noiseKit(F,P),w=lgType(F);
+  return{frame(t){const c=K.L.begin('#000');c.setTransform(1,0,0,1,0,0);flick(K.nz,.2);const u=fract(t/7),a=ss(Math.min(1,Math.max(0,(u-.15)/.3))),o=1-ss(Math.min(1,Math.max(0,(u-.72)/.18))),v=Math.min(a,o);
+    for(let y=0,i=0;y<K.rows;y++)for(let x=0;x<K.cols;x++,i++)K.dd(c,dim(K.nz[i],v),x*P+P/2,y*P+P/2);w.style.opacity=v.toFixed(3);w.style.filter=`blur(${((1-v)*24).toFixed(1)}px)`}}});
 /* B: 02's story, then the mark at the end */
-art('lgSettle',F=>{const P=10,K=noiseKit(F,P),vid=video('media/hands.mp4'),V=videoK(F,vid,P);let M=null;
-  F.el.insertAdjacentHTML('beforeend','<h1 class="abs t-ag tg" style="left:0;right:0;top:50%;transform:translateY(-55%);margin:0;text-align:center;font-weight:400;font-size:118px;line-height:1.02;letter-spacing:-.012em;color:#F5F5F5">'+['The data powering','the world’s most advanced AI.'].map(l=>`<span style="display:block;overflow:hidden;padding:0 .04em .1em">${l.split(' ').map(w=>`<span class="wd" style="display:inline-block;margin-right:.24em">${w}</span>`).join('')}</span>`).join('')+'</h1>');
+art('lgSettle',F=>{const P=10,K=noiseKit(F,P),vid=video('media/hands.mp4'),V=videoK(F,vid,P);
+  F.el.insertAdjacentHTML('beforeend','<h1 class="abs t-ag tg" style="left:0;right:0;top:50%;transform:translateY(-55%);margin:0;text-align:center;font-weight:400;font-size:118px;line-height:1.02;letter-spacing:-.012em;color:#F5F5F5">'+['The data powering','the world’s most advanced AI.'].map(l=>`<span style="display:block;overflow:hidden;padding:0 .04em .1em">${l.split(' ').map(w=>`<span class="wd" style="display:inline-block;margin-right:.24em">${w}</span>`).join('')}</span>`).join('')+'</h1>');const lw=lgType(F);
   const WD=[...F.el.querySelectorAll('.wd')],eo=x=>1-Math.pow(1-x,4),S0=2.04,dur=()=>vid.duration||6,NS=1.4,VL=5.6,LS=NS+VL,TT=LS+4.2;F.vt=(t,v)=>{const u=t%TT;return u<NS||u>=LS?S0:(S0+(u-NS))%dur()};
-  return{frame(t){const c=K.L.begin('#000');c.setTransform(1,0,0,1,0,0);if(LGOK&&!M)M=lgMask(K.cols,K.rows,P,F.w*.62);const u=t%TT;flick(K.nz,.2);
+  return{frame(t){const c=K.L.begin('#000');c.setTransform(1,0,0,1,0,0);const u=t%TT;flick(K.nz,.2);
     let p=0;if(u>=NS&&u<LS){const e=u-NS;p=Math.min(ss(Math.min(1,e/1)),1-ss(Math.min(1,Math.max(0,(e-(VL-.8))/.7))));if(!F.exporting){const vt=(S0+e)%dur();if(vid.paused)vid.play().catch(()=>{});if(!vid.seeking&&Math.abs(vid.currentTime-vt)>.35)vid.currentTime=vt}}
-    const ok=V.sample();const lu=u-LS,a=lu<0?0:ss(Math.min(1,Math.max(0,(lu-.4)/.9))),o=lu<0?1:1-ss(Math.min(1,Math.max(0,(lu-2.9)/.9)));
-    for(let y=0,i=0;y<K.rows;y++)for(let x=0;x<K.cols;x++,i++){let k=K.nz[i];if(ok&&K.R[i]<p)k=V.K[i];if(M&&M[i]&&K.R[i]<Math.min(a,o))k=7;K.dd(c,k,x*P+P/2,y*P+P/2)}
-    const e2=u-NS;WD.forEach((w,q)=>{const r=eo(Math.min(1,Math.max(0,(e2-.6-q*.07)/.9))),f=ss(Math.min(1,Math.max(0,(LS-.5-u-(WD.length-1-q)*.03)/.45))),v=u<LS?Math.min(r,f):0;w.style.transform=`translateY(${((1-v)*110).toFixed(1)}%)`;w.style.opacity=Math.min(1,v*1.6).toFixed(3);w.style.filter=`blur(${((1-v)*10).toFixed(1)}px)`})}}});
-/* C: the mark resolves, coarse to fine */
-art('lgRes2',F=>{const P=10,K=noiseKit(F,P),LVS=[8,6,4,3,2,1.5,1];let MS=null;
-  return{frame(t){const c=K.L.begin('#000');c.setTransform(1,0,0,1,0,0);if(LGOK&&!MS)MS=LVS.map(k=>lgMask(K.cols,K.rows,P,F.w*.62,k));flick(K.nz,.2);const u=fract(t/7),st=u<.15?-1:u<.55?Math.min(LVS.length-1,Math.floor((u-.15)/.4*LVS.length)):u<.78?LVS.length-1:-2,fo=u>=.78&&u<.92?1-(u-.78)/.14:0;
-    for(let y=0,i=0;y<K.rows;y++)for(let x=0;x<K.cols;x++,i++){let k=K.nz[i];if(MS){const m=st>=0?MS[st][i]:st===-2&&fo>0?(MS[LVS.length-1][i]&&K.R[i]<fo):0;if(m)k=st>=0&&st<LVS.length-1?RAMP.length-1-((st+((x+y)&1))%3):7;else if(st>=0)k=K.nz[i]>2?K.nz[i]-1:K.nz[i]}K.dd(c,k,x*P+P/2,y*P+P/2)}}}});
+    const ok=V.sample(),lu=u-LS,a=lu<0?0:ss(Math.min(1,Math.max(0,(lu-.4)/.9))),o=lu<0?1:1-ss(Math.min(1,Math.max(0,(lu-2.9)/.9))),lv=Math.min(a,o);
+    for(let y=0,i=0;y<K.rows;y++)for(let x=0;x<K.cols;x++,i++){let k=K.nz[i];if(ok&&K.R[i]<p)k=V.K[i];K.dd(c,dim(k,lv),x*P+P/2,y*P+P/2)}
+    const e2=u-NS;WD.forEach((w,q)=>{const r=eo(Math.min(1,Math.max(0,(e2-.6-q*.07)/.9))),f=ss(Math.min(1,Math.max(0,(LS-.5-u-(WD.length-1-q)*.03)/.45))),v=u<LS?Math.min(r,f):0;w.style.transform=`translateY(${((1-v)*110).toFixed(1)}%)`;w.style.opacity=Math.min(1,v*1.6).toFixed(3);w.style.filter=`blur(${((1-v)*10).toFixed(1)}px)`});
+    lw.style.opacity=lv.toFixed(3);lw.style.filter=`blur(${((1-lv)*24).toFixed(1)}px)`}}});
+/* C: the field calms, the mark rises into place */
+art('lgRes2',F=>{const P=10,K=noiseKit(F,P),w=lgType(F),sp=w.firstElementChild;
+  return{frame(t){const c=K.L.begin('#000');c.setTransform(1,0,0,1,0,0);flick(K.nz,.2);const u=fract(t/7),a=1-Math.pow(1-Math.min(1,Math.max(0,(u-.15)/.4)),4),o=1-ss(Math.min(1,Math.max(0,(u-.75)/.15))),v=Math.min(a,o);
+    for(let y=0,i=0;y<K.rows;y++)for(let x=0;x<K.cols;x++,i++)K.dd(c,dim(K.nz[i],v),x*P+P/2,y*P+P/2);w.style.clipPath=`inset(0 0 ${(1-a)*100}% 0)`;w.style.opacity=o.toFixed(3);sp.style.transform=`translate(.025em,${(.04+(1-a)*.6).toFixed(3)}em)`}}});
 /* D: a scan line finds the mark */
-art('lgScan2',F=>{const P=10,K=noiseKit(F,P);let M=null;
-  return{frame(t){const c=K.L.begin('#000');c.setTransform(1,0,0,1,0,0);if(LGOK&&!M)M=lgMask(K.cols,K.rows,P,F.w*.62);flick(K.nz,.2);const u=fract(t/7),X=u<.45?ss(u/.45)*(K.cols+6)-3:u<.62?K.cols+6:u<.95?(1-ss((u-.62)/.33))*(K.cols+6)-3:-3,shown=u<.62?x=>x<X:x=>x<X;
-    for(let y=0,i=0;y<K.rows;y++)for(let x=0;x<K.cols;x++,i++){let k=K.nz[i];const on=x<X;if(M&&M[i]&&on)k=5;else if(on)k=K.nz[i]>2?1:0;if(Math.abs(x-X)<1)k=7;K.dd(c,k,x*P+P/2,y*P+P/2)}}}});
-/* E: the mark breathes on the noise, then sinks back */
-art('lgBreath',F=>{const P=10,K=noiseKit(F,P);let M=null;
-  return{frame(t){const c=K.L.begin('#000');c.setTransform(1,0,0,1,0,0);if(LGOK&&!M)M=lgMask(K.cols,K.rows,P,F.w*.62);flick(K.nz,.2);const u=fract(t/8),cx=K.cols/2,cy=K.rows/2,R=u<.5?ss(u/.5)*K.cols*.6:(1-ss((u-.62)/.3))*K.cols*.6*(u<.62?1:1);
-    for(let y=0,i=0;y<K.rows;y++)for(let x=0;x<K.cols;x++,i++){let k=K.nz[i];const d=Math.hypot(x-cx,(y-cy)*1.6);if(M&&M[i]&&d<R)k=d>R-3?6:7;else if(d<R)k=K.nz[i]>3?K.nz[i]-3:0;K.dd(c,k,x*P+P/2,y*P+P/2)}}}});
-
+art('lgScan2',F=>{const P=10,K=noiseKit(F,P),w=lgType(F,C.green);
+  return{frame(t){const c=K.L.begin('#000');c.setTransform(1,0,0,1,0,0);flick(K.nz,.2);const u=fract(t/7),X=u<.45?ss(u/.45):u<.62?1:u<.95?1-ss((u-.62)/.33):0,xs=X*(K.cols+6)-3;
+    for(let y=0,i=0;y<K.rows;y++)for(let x=0;x<K.cols;x++,i++){let k=x<xs?(K.nz[i]>2?1:0):K.nz[i];if(Math.abs(x-xs)<1)k=7;K.dd(c,k,x*P+P/2,y*P+P/2)}w.style.clipPath=`inset(0 ${((1-X)*100).toFixed(2)}% 0 0)`}}});
+/* E: the mark breathes out of the noise */
+art('lgBreath',F=>{const P=10,K=noiseKit(F,P),w=lgType(F);
+  return{frame(t){const c=K.L.begin('#000');c.setTransform(1,0,0,1,0,0);flick(K.nz,.2);const u=fract(t/8),cx=K.cols/2,cy=K.rows/2,f=u<.5?ss(u/.5):u<.62?1:1-ss((u-.62)/.3),R=f*K.cols*.6;
+    for(let y=0,i=0;y<K.rows;y++)for(let x=0;x<K.cols;x++,i++){let k=K.nz[i];const d=Math.hypot(x-cx,(y-cy)*1.6);if(d<R)k=K.nz[i]>3?K.nz[i]-3:0;K.dd(c,k,x*P+P/2,y*P+P/2)}w.style.clipPath=`ellipse(${(R*P).toFixed(0)}px ${(R*P/1.6).toFixed(0)}px at 50% 50%)`}}});
 /* ---------- run ---------- */
 document.querySelectorAll('.fr').forEach(fr=>{const F={fr,id:fr.dataset.id,w:+fr.dataset.w,h:+fr.dataset.h,stage:fr.querySelector('.stage'),el:fr.querySelector('.art'),layers:[],vis:false};
   CURF=F;Object.assign(F,ARTS[F.id](F));CURF=null;INST.push(F);new IntersectionObserver(es=>F.vis=es[0].isIntersecting,{rootMargin:'100px'}).observe(fr)});
