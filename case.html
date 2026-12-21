@@ -2774,7 +2774,7 @@ art('lgBreath',F=>{const P=10,K=noiseKit(F,P),w=lgType(F);
 /* S108 — 7s square brand reel: original S09, opening of S18, square S04. */
 art('brandReelSquare', F=>{
   // Compose the tracked robot first, then run S18's dot refinement over EVERYTHING.
-  const L=mkLayer(F),clip=video('media/case/robot.mp4'),P=8,dotScale=1.2;
+  const L=mkLayer(F),clip=video('media/case/robot.mp4'),P=8,dotScale=F.w===F.h?1.5:1.2;
   const source=document.createElement('canvas');source.width=F.w;source.height=F.h;
   source.videoWidth=F.w;source.videoHeight=F.h;source.readyState=2;
   const raw=source.getContext('2d'),V=videoK(F,source,P,{br:.6}),dd=dotDraw(L,P*dotScale),nz=NZ(V.N);
