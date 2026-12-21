@@ -2774,11 +2774,11 @@ art('lgBreath',F=>{const P=10,K=noiseKit(F,P),w=lgType(F);
 /* S108 — 7s square brand reel: original S09, opening of S18, square S04. */
 art('brandReelSquare', F=>{
   // Compose the tracked robot first, then run S18's dot refinement over EVERYTHING.
-  const L=mkLayer(F),clip=video('media/case/robot.mp4'),P=8,dotScale=F.w===F.h?1.5:1.2;
+  const L=mkLayer(F),clip=video('media/case/robot.mp4'),P=F.w===F.h?12:8,dotScale=F.w===F.h?1:1.2;
   const source=document.createElement('canvas');source.width=F.w;source.height=F.h;
   source.videoWidth=F.w;source.videoHeight=F.h;source.readyState=2;
   const raw=source.getContext('2d'),V=videoK(F,source,P,{br:.6}),dd=dotDraw(L,P*dotScale),nz=NZ(V.N);
-  const LV=[0,48,24,12,6,3,1],ix=SKN.reduce((a,n,i)=>(a[n]=i,a),{});
+  const LV=F.w===F.h?[0,32,16,8,4,2,1]:[0,48,24,12,6,3,1],ix=SKN.reduce((a,n,i)=>(a[n]=i,a),{});
   function trackedComposite(t){
     const scale=Math.max(F.w/512,F.h/360),ox=(F.w-512*scale)/2,oy=(F.h-360*scale)/2;
     raw.fillStyle='#000';raw.fillRect(0,0,F.w,F.h);
