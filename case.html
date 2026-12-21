@@ -2777,7 +2777,7 @@ art('brandReelSquare', F=>{
   const raw=source.getContext('2d'),V=videoK(F,source,P,{br:.6}),dd=dotDraw(L,P),nz=NZ(V.N);
   const LV=[0,48,24,12,6,3,1],ix=SKN.reduce((a,n,i)=>(a[n]=i,a),{});
   function trackedComposite(t){
-    const scale=Math.min((F.w-64)/512,F.h/360),ox=(F.w-512*scale)/2,oy=(F.h-360*scale)/2;
+    const scale=Math.max(F.w/512,F.h/360),ox=(F.w-512*scale)/2,oy=(F.h-360*scale)/2;
     raw.fillStyle='#000';raw.fillRect(0,0,F.w,F.h);
     raw.drawImage(clip,ox,oy,512*scale,360*scale);
     raw.fillStyle='rgba(0,0,0,.22)';raw.fillRect(0,0,F.w,F.h);
@@ -2789,12 +2789,14 @@ art('brandReelSquare', F=>{
     SKB.forEach(([a,b])=>{raw.moveTo(...Q[a]);raw.lineTo(...Q[b])});raw.stroke();
     function handBox(ns,label,col){
       const xs=ns.map(n=>Q[n][0]),ys=ns.map(n=>Q[n][1]),x0=Math.min(...xs)-40,x1=Math.max(...xs)+40,y0=Math.min(...ys)-40,y1=Math.max(...ys)+40;
+      if(x1<0||x0>F.w||y1<0||y0>F.h)return;
       raw.strokeStyle=col;raw.lineWidth=7;raw.beginPath();
       [[x0,y0,1,1],[x1,y0,-1,1],[x0,y1,1,-1],[x1,y1,-1,-1]].forEach(([x,y,a,b])=>{raw.moveTo(x+a*30,y);raw.lineTo(x,y);raw.lineTo(x,y+b*30)});raw.stroke();
       raw.fillStyle=col;raw.font='700 42px "PP NeueBit"';raw.fillText(label+' '+(.9+.06*Math.sin(t*1.3+x0)).toFixed(2),Math.max(12,Math.min(F.w-235,x0)),y0-14);
     }
     handBox(['rwri','rhand','rpalm','rtip'],'HAND_R',C.green);handBox(['lwri','lhand','ltip'],'HAND_L',C.yellow);
     SKN.forEach((n,i)=>{const[x,y]=Q[n],z=n==='eye'?32:24;
+      if(x<0||x>F.w||y<0||y>F.h)return;
       raw.strokeStyle=C.green;raw.lineWidth=6;raw.strokeRect(x-z/2,y-z/2,z,z);
       raw.fillStyle=C.yellow;raw.fillRect(x-5,y-5,10,10);
       if(i%2===0){const right=x<F.w-210,tx=right?x+z/2+10:x-z/2-10;raw.textAlign=right?'left':'right';raw.fillStyle='#F5F5F5';raw.font='700 38px "PP NeueBit"';raw.fillText(SKL[n],tx,y-6);
