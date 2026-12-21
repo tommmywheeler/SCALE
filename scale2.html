@@ -14,7 +14,7 @@ dialog{border:0;background:#f4f2ee;color:#222;padding:14px;width:min(96vw,1200px
 @media(max-width:760px){header{align-items:flex-start;flex-direction:column;gap:12px;padding:24px 16px}nav{gap:15px}main{padding:36px 16px 80px}.heading{flex-wrap:wrap;margin-bottom:42px}.grid{grid-template-columns:1fr;gap:24px}.group{margin-bottom:44px}.dialogbar{flex-wrap:wrap}.section-head{margin-bottom:16px}}
 </style></head><body>
 <header><a class="wordmark" href="index.html">SCALE</a><nav><a href="index.html">Home</a><a href="labs.html">Labs</a><a href="case.html">Brand visuals</a><a href="case.html?view=chosen-social">Chosen Social</a><a href="case.html?view=case-study">Case Study</a><a href="scale2.html" aria-current="page">Scale 2</a><a href="footer.html">Footer</a><a href="lottie.html">Lottie</a><a href="json.html">JSON files</a><a href="case-archive.html">Archive</a></nav></header>
-<main><div class="heading"><div><h1>Scale 2.</h1><p>Image and material studies</p></div><div class="heading-actions"><a class="play" href="#round-two">New studies ↓</a><button class="play" id="motion">Pause motion</button></div></div><div id="gallery"><p class="loading">Preparing image studies…</p></div></main>
+<main><div class="heading"><div><h1>Scale 2.</h1><p>Image and material studies</p></div><div class="heading-actions"><a class="play" href="#round-three">Latest 50 ↓</a><a class="play" href="#round-two">Round 2 ↓</a><button class="play" id="motion">Pause motion</button></div></div><div id="gallery"><p class="loading">Preparing image studies…</p></div></main>
 <dialog id="viewer"><div class="dialogbar"><p id="detailTitle"></p><div class="actions"><button id="detailMotion" hidden>Pause</button><button id="download">Download PNG</button><button id="close">Close</button></div></div><canvas id="detail"></canvas></dialog>
 <script>
 'use strict';
@@ -31,6 +31,7 @@ const palette={
  frost:['#84aaba','#a4c1cd','#d2cfdc','#e9c8c4','#fff4de'],nectar:['#b7a4d9','#d4b7e2','#dcc2ab','#ed946d','#f2d7a1'],
  mist:['#597a8d','#8fa6b0','#b9c3c6','#d8c2b7','#f0e5d4'],moss:['#546f69','#829c86','#b6c0a3','#d4baa1','#f3e7d0'],rosewood:['#6d7887','#a3a9b1','#bd9997','#e2b4a5','#f1e4ce'],oat:['#7b8d8f','#a1aba4','#c2bea9','#ddc6a9','#fbefd8'],petal:['#7089a5','#9daec0','#b6a7c0','#d9aeae','#f1d6b8']
 };
+Object.assign(palette,{"dawn":["#8583bb","#c8b5e2","#e6c7c6","#f29771","#fff0bb"],"sherbet":["#b09acb","#eac4dc","#efb49f","#ec8857","#f8e2a6"],"lagoon":["#7497b0","#a6cdd6","#b8d8cb","#f2b3b1","#fff0c5"],"magnolia":["#9d92bc","#ccb8dd","#e4c5d5","#f3bba4","#fff2d9"],"honey":["#a6acc7","#d2bec9","#efb9a1","#f2ba70","#fff1b7"],"iris":["#777aa9","#a5a5d2","#cdb6dc","#f2afa9","#ffe7b7"],"celadon":["#7f9fa7","#b1c9c1","#d7dec1","#e9bfa0","#fff0d3"],"sunrise":["#9589c4","#b6b3e0","#dbbad5","#fc9b7d","#ffe3a8"],"cloud":["#a1b7c9","#c2cbdc","#e3d7db","#e8b9ab","#fff4de"],"persimmon":["#8c8eb7","#b9a5d3","#e2bbcf","#eb8870","#f9d88e"],"lilac":["#8585ab","#aaa9cf","#c6bddf","#e4c3d1","#fff0d9"],"shell":["#9ba6b7","#c4c6cc","#d9c6bd","#e8bf9d","#f8eddb"],"mineral":["#677f83","#91aaa7","#bbcabf","#dbcfac","#f7e5cb"]});
 const lut=Object.fromEntries(Object.entries(palette).map(([k,v])=>[k,v.map(rgb)]));
 function ramp(p,x){const v=clamp(x)*4,i=Math.min(3,Math.floor(v));return lerp3(p[i],p[i+1],v-i)}
 function surface(w,h){const cv=document.createElement('canvas');cv.width=w;cv.height=h;return cv}
@@ -59,8 +60,23 @@ function spatialColor(p,u,v){
  const weights=[.15+w1*.85,.12+w4*.82,.04+w2*1.55,.05+w3*.95,.06+gaussian(u,v,.19,.65,.23,.25)*1.18],total=weights.reduce((a,b)=>a+b,0);
  return [0,1,2].map(i=>weights.reduce((a,w,j)=>a+w*p[j][i],0)/total);
 }
+function fieldTone(kind,u,v){
+ const g=(x,y,sx,sy)=>gaussian(u,v,x,y,sx,sy);
+ switch(kind){
+ case 'horizon':return clamp(.17+.62*g(.26,.78,.56,.37)+.55*g(.94,.58,.38,.56)+.23*g(.22,.10,.35,.25));
+ case 'ribbon':return clamp(.1+.82*Math.exp(-(((v-.67+.33*Math.sin(u*3.7+.25))/.27)**2))+.22*g(.78,.14,.30,.25));
+ case 'prism':return clamp(.08+.70*g(.18,.17,.50,.42)+.92*g(.82,.80,.43,.45)-.20*g(.45,.46,.27,.25));
+ case 'wave':return clamp(.44+.29*Math.sin(u*4.8+v*3.2)+.26*Math.cos(v*6.1-u*2.6));
+ case 'petals':return clamp(.08+.81*Math.max(g(.29,.36,.26,.40),g(.70,.64,.30,.43))+.15*g(.65,.09,.32,.22));
+ case 'cloud':return clamp(.12+.72*g(.24,.58,.42,.38)+.60*g(.83,.37,.52,.35));
+ case 'aperture':{const r=Math.sqrt(((u-.54)*1.10)**2+((v-.48)*.9)**2);return clamp(.13+.84*Math.exp(-(((r-.34)/.17)**2))+.23*g(.15,.85,.28,.22))}
+ case 'strata':return clamp(.1+.50*v+.40*Math.sin(u*4.3-v*4.6+1.3)**2);
+ default:return .5;
+ }
+}
+function sizeOf(o){return {w:o.square?1080:o.ratio?Math.round(1080*o.ratio):1440,h:1080}}
 function paintBase(o,W,H){
- const B=540,bw=Math.round(B*W/H),bh=B,base=surface(bw,bh),bc=ctx(base),data=bc.createImageData(bw,bh),p=lut[o.pal];
+ const B=o.mode==='optics'?400:540,bw=Math.round(B*W/H),bh=B,base=surface(bw,bh),bc=ctx(base),data=bc.createImageData(bw,bh),p=lut[o.pal];
  let raw=null,soft=null,far=null,mask=null,lo=0,hi=1;
  if(o.src){
   const im=pics[o.src],cr=cropFor(im,bw,bh,o.zoom||1,o.cx||.5,o.cy||.5);
@@ -82,6 +98,9 @@ function paintBase(o,W,H){
     color=lerp3(shadows,light,ease(.02,.60,q));if(o.native)color=lerp3(color,[soft[j],soft[j+1],soft[j+2]],o.native);strength[i]=ease(.13,.72,q);
    }
    tone[i]=l;detail[i]=sharp;
+  }else if(o.field){
+   const f=fieldTone(o.field,u,v),tilt=.13*Math.sin(u*4.3-v*2.7)+.09*gaussian(u,v,.17,.18,.45,.39);
+   color=ramp(p,clamp(f+tilt));tone[i]=f;strength[i]=ease(.17,.76,f);
   }else{
    const aura1=gaussian(u,v,.26,.30,.29,.36),aura2=gaussian(u,v,.75,.62,.32,.38),veil=gaussian(u,v,.65,.10,.44,.35);l=clamp(.10+Math.max(aura1,aura2)*.80);
    const spatial=spatialColor(p,u,v);
@@ -131,7 +150,58 @@ const studies=[
  {id:'S2-33',group:'Moving material',title:'Landscape on film',src:'wind',video:'media/case/wind.mp4',pal:'oat',mode:'material',pixel:10,texture:'paper',textureAmount:1.08,pixelMix:.52,native:.50,zoom:1.02,animated:true},
  {id:'S2-34',group:'Moving material',title:'Robot — woven colour',src:'robot',video:'media/case/robot2.mp4',pal:'moss',mode:'material',pixel:22,texture:'weave',textureAmount:.87,pixelMix:.89,native:.22,unmasked:true,zoom:1.10,animated:true},
  {id:'S2-35',group:'Moving material',title:'Gesture — frosted pixels',src:'human',video:'media/hands.mp4',pal:'rosewood',mode:'material',pixel:12,texture:'vellum',textureAmount:.95,pixelMix:.87,native:.37,zoom:1.05,animated:true},
- {id:'S2-36',group:'Moving material',title:'Wind — printed motion',src:'wind',video:'media/case/wind.mp4',pal:'mist',mode:'screened',pixel:14,pitch:7,ink:'#5e7483',opacity:.46,texture:'paper',textureAmount:.75,native:.38,zoom:1,animated:true}
+ {id:'S2-36',group:'Moving material',title:'Wind — printed motion',src:'wind',video:'media/case/wind.mp4',pal:'mist',mode:'screened',pixel:14,pitch:7,ink:'#5e7483',opacity:.46,texture:'paper',textureAmount:.75,native:.38,zoom:1,animated:true},
+ // Round three — luminous colour and optical material.
+ {"id":"S2-37","group":"Luminous colour fields","title":"Peach / iris horizon","pal":"dawn","field":"horizon","mode":"optics","pixel":66,"blur":2.5,"blurMix":0.46,"square":true},
+ {"id":"S2-38","group":"Luminous colour fields","title":"Luminous steps — coral and lavender","pal":"sherbet","field":"ribbon","mode":"optics","pixel":46,"blur":2.5,"blurMix":0.46},
+ {"id":"S2-39","group":"Luminous colour fields","title":"Morning glass","pal":"lagoon","field":"prism","mode":"optics","pixel":24,"blur":2.5,"blurMix":0.46,"square":true,"glow":0.35},
+ {"id":"S2-40","group":"Luminous colour fields","title":"Amber tides","pal":"honey","field":"wave","mode":"optics","pixel":72,"blur":2.5,"blurMix":0.46,"ratio":1.25},
+ {"id":"S2-41","group":"Luminous colour fields","title":"Pollen and lilac","pal":"sunrise","field":"petals","mode":"optics","pixel":32,"blur":2.5,"blurMix":0.46,"glow":0.25},
+ {"id":"S2-42","group":"Luminous colour fields","title":"Cloud over coral","pal":"cloud","field":"cloud","mode":"optics","pixel":18,"blur":2.5,"blurMix":0.46,"glow":0.65},
+ {"id":"S2-43","group":"Luminous colour fields","title":"Iris / apricot aperture","pal":"iris","field":"aperture","mode":"optics","pixel":54,"blur":2.5,"blurMix":0.46,"square":true},
+ {"id":"S2-44","group":"Luminous colour fields","title":"Warm prism","pal":"persimmon","field":"prism","mode":"optics","pixel":84,"blur":2.5,"blurMix":0.46,"pxY":42},
+ {"id":"S2-45","group":"Luminous colour fields","title":"Celadon light","pal":"celadon","field":"wave","mode":"optics","pixel":15,"blur":2.5,"blurMix":0.46,"square":true,"glow":0.42},
+ {"id":"S2-46","group":"Luminous colour fields","title":"Luminous strata","pal":"nectar","field":"strata","mode":"optics","pixel":38,"blur":2.5,"blurMix":0.46,"ratio":1.7778,"pxY":19},
+ {"id":"S2-47","group":"Resolution studies","title":"Radiograph — fine mosaic","pal":"dawn","src":"scan","mode":"optics","pixel":8,"blur":2.5,"blurMix":0.46,"zoom":1.13,"cx":0.64},
+ {"id":"S2-48","group":"Resolution studies","title":"Optical tiles / portrait","pal":"magnolia","src":"robot","mode":"optics","pixel":36,"blur":2.5,"blurMix":0.46,"zoom":1.34,"cx":0.53,"cy":0.38,"square":true,"unmasked":true,"native":0.15},
+ {"id":"S2-49","group":"Resolution studies","title":"Anatomy in gradual resolution","pal":"iris","src":"scan","mode":"optics","pixel":48,"blur":2.5,"blurMix":0.46,"zoom":1.08,"filter":"focus","fine":8,"cx":0.59},
+ {"id":"S2-50","group":"Resolution studies","title":"Lattice of gestures","pal":"lagoon","src":"human","mode":"optics","pixel":17,"blur":2.5,"blurMix":0.46,"filter":"blend","fine":6,"native":0.29,"cx":0.44,"zoom":1.25},
+ {"id":"S2-51","group":"Resolution studies","title":"Pixelated horizon","pal":"celadon","src":"wind","mode":"optics","pixel":64,"blur":2.5,"blurMix":0.46,"pxY":16,"native":0.2,"ratio":1.7778},
+ {"id":"S2-52","group":"Resolution studies","title":"Magnetic detail","pal":"sunrise","src":"scan","mode":"optics","pixel":22,"blur":2.5,"blurMix":0.46,"filter":"edge","fine":7,"zoom":1.18,"cx":0.64},
+ {"id":"S2-53","group":"Resolution studies","title":"Focus plane","pal":"honey","src":"robot","mode":"optics","pixel":70,"blur":2.5,"blurMix":0.46,"filter":"focus","fine":10,"zoom":1.32,"cx":0.53,"cy":0.38,"square":true,"native":0.21,"unmasked":true},
+ {"id":"S2-54","group":"Resolution studies","title":"Low-resolution prism","pal":"lilac","field":"aperture","mode":"optics","pixel":96,"blur":2.5,"blurMix":0.46,"filter":"edge","fine":24,"square":true},
+ {"id":"S2-55","group":"Resolution studies","title":"Diffuse raster","pal":"cloud","src":"wind","mode":"optics","pixel":9,"blur":2.5,"blurMix":0.46,"glow":0.7,"native":0.3,"ratio":1.7778},
+ {"id":"S2-56","group":"Resolution studies","title":"Soft registration","pal":"persimmon","src":"human","mode":"optics","pixel":24,"blur":2.5,"blurMix":0.46,"pxY":12,"filter":"blend","fine":5,"native":0.19,"cx":0.45},
+ {"id":"S2-57","group":"Optical filters and printed signals","title":"White light on data","pal":"dawn","src":"scan","mode":"optics","pixel":16,"blur":2.5,"blurMix":0.46,"signal":"dots","opacity":0.52,"glow":0.4,"zoom":1.17,"cx":0.65},
+ {"id":"S2-58","group":"Optical filters and printed signals","title":"Negative ink","pal":"celadon","src":"robot","mode":"optics","pixel":12,"blur":2.5,"blurMix":0.46,"signal":"inkdots","opacity":0.6,"native":0.18,"unmasked":true,"zoom":1.22,"cx":0.52,"cy":0.43},
+ {"id":"S2-59","group":"Optical filters and printed signals","title":"Amber fine print","pal":"honey","field":"ribbon","mode":"optics","pixel":27,"blur":2.5,"blurMix":0.46,"signal":"lines","opacity":0.5,"square":true},
+ {"id":"S2-60","group":"Optical filters and printed signals","title":"Lunar exposure","pal":"iris","src":"scan","mode":"optics","pixel":11,"blur":2.5,"blurMix":0.46,"signal":"numbers","opacity":0.58,"filter":"blend","fine":5,"zoom":1.12,"cx":0.65},
+ {"id":"S2-61","group":"Optical filters and printed signals","title":"Chromatic gauze","pal":"lagoon","src":"robot","mode":"optics","pixel":20,"blur":2.5,"blurMix":0.46,"signal":"dots","opacity":0.38,"filter":"focus","fine":5,"zoom":1.27,"cx":0.53,"cy":0.43},
+ {"id":"S2-62","group":"Optical filters and printed signals","title":"Lilac contact sheet","pal":"magnolia","src":"human","mode":"optics","pixel":38,"blur":2.5,"blurMix":0.46,"signal":"inkdots","opacity":0.48,"native":0.35,"zoom":1.18,"cx":0.42,"square":true},
+ {"id":"S2-63","group":"Optical filters and printed signals","title":"Engraved light","pal":"persimmon","src":"scan","mode":"optics","pixel":18,"blur":2.5,"blurMix":0.46,"signal":"lines","opacity":0.55,"zoom":1.1,"cx":0.59},
+ {"id":"S2-64","group":"Optical filters and printed signals","title":"Warm phosphor","pal":"sherbet","field":"petals","mode":"optics","pixel":14,"blur":2.5,"blurMix":0.46,"signal":"numbers","opacity":0.42,"glow":0.4,"square":true},
+ {"id":"S2-65","group":"Optical filters and printed signals","title":"Porcelain signal","pal":"cloud","src":"robot","mode":"optics","pixel":21,"blur":2.5,"blurMix":0.46,"signal":"numbers","opacity":0.55,"native":0.12,"zoom":1.42,"cx":0.53,"cy":0.38,"square":true},
+ {"id":"S2-66","group":"Optical filters and printed signals","title":"Fine-screen spectrum","pal":"sunrise","field":"prism","mode":"optics","pixel":9,"blur":2.5,"blurMix":0.46,"signal":"inkdots","opacity":0.34,"ratio":1.7778},
+ {"id":"S2-67","group":"Pigment, paper and glass","title":"Pastel pigment","pal":"dawn","field":"wave","mode":"optics","pixel":32,"blur":2.5,"blurMix":0.46,"texture":"stone","textureAmount":0.93,"glow":0.36,"square":true},
+ {"id":"S2-68","group":"Pigment, paper and glass","title":"Frosted optical glass","pal":"lagoon","src":"scan","mode":"optics","pixel":14,"blur":2.5,"blurMix":0.46,"texture":"vellum","textureAmount":0.85,"glow":0.65,"zoom":1.18,"cx":0.64},
+ {"id":"S2-69","group":"Pigment, paper and glass","title":"Woven light","pal":"sherbet","field":"strata","mode":"optics","pixel":56,"blur":2.5,"blurMix":0.46,"texture":"weave","textureAmount":0.95,"pxY":28,"ratio":1.7778},
+ {"id":"S2-70","group":"Pigment, paper and glass","title":"Porcelain enamel","pal":"shell","src":"robot","mode":"optics","pixel":8,"blur":2.5,"blurMix":0.46,"texture":"vellum","textureAmount":0.7,"native":0.3,"glow":0.3,"zoom":1.36,"cx":0.53,"cy":0.38,"square":true,"unmasked":true},
+ {"id":"S2-71","group":"Pigment, paper and glass","title":"Powdered peach","pal":"honey","field":"horizon","mode":"optics","pixel":19,"blur":2.5,"blurMix":0.46,"texture":"paper","textureAmount":0.98,"glow":0.48},
+ {"id":"S2-72","group":"Pigment, paper and glass","title":"Mineral film","pal":"mineral","src":"scan","mode":"optics","pixel":10,"blur":2.5,"blurMix":0.46,"texture":"stone","textureAmount":0.95,"native":0.02,"filter":"blend","fine":5,"zoom":1.09,"cx":0.61},
+ {"id":"S2-73","group":"Pigment, paper and glass","title":"Riso landscape","pal":"celadon","src":"wind","mode":"optics","pixel":15,"blur":2.5,"blurMix":0.46,"signal":"inkdots","opacity":0.35,"texture":"paper","textureAmount":0.8,"native":0.37,"ratio":1.7778},
+ {"id":"S2-74","group":"Pigment, paper and glass","title":"Faded colour negative","pal":"persimmon","src":"human","mode":"optics","pixel":26,"blur":2.5,"blurMix":0.46,"texture":"paper","textureAmount":0.92,"filter":"focus","fine":8,"native":0.24,"cx":0.41,"zoom":1.15},
+ {"id":"S2-75","group":"Pigment, paper and glass","title":"Satin mosaic","pal":"lilac","field":"aperture","mode":"optics","pixel":22,"blur":2.5,"blurMix":0.46,"texture":"weave","textureAmount":0.58,"glow":0.3,"square":true},
+ {"id":"S2-76","group":"Pigment, paper and glass","title":"Silica and coral","pal":"sunrise","field":"petals","mode":"optics","pixel":44,"blur":2.5,"blurMix":0.46,"texture":"stone","textureAmount":0.73,"filter":"blend","fine":12},
+ {"id":"S2-77","group":"Colour in motion","title":"Luminous drift","pal":"dawn","field":"ribbon","mode":"optics","pixel":42,"blur":2.5,"blurMix":0.46,"animated":true,"flow":"shift","square":true},
+ {"id":"S2-78","group":"Colour in motion","title":"Soft prism / breathing resolution","pal":"nectar","field":"prism","mode":"optics","pixel":48,"blur":2.5,"blurMix":0.46,"animated":true,"flow":"resolve","ratio":1.7778},
+ {"id":"S2-79","group":"Colour in motion","title":"Changing light","pal":"sunrise","field":"wave","mode":"optics","pixel":26,"blur":2.5,"blurMix":0.46,"animated":true,"flow":"sweep","texture":"paper","textureAmount":0.65},
+ {"id":"S2-80","group":"Colour in motion","title":"Slow iris bloom","pal":"iris","field":"petals","mode":"optics","pixel":18,"blur":2.5,"blurMix":0.46,"animated":true,"flow":"shift","signal":"dots","opacity":0.35,"square":true},
+ {"id":"S2-81","group":"Colour in motion","title":"Gesture — luminous glass","pal":"dawn","src":"human","mode":"optics","pixel":18,"blur":2.5,"blurMix":0.46,"video":"media/hands.mp4","animated":true,"glow":0.4,"native":0.27},
+ {"id":"S2-82","group":"Colour in motion","title":"Robotics — shifting resolution","pal":"magnolia","src":"robot","mode":"optics","pixel":44,"blur":2.5,"blurMix":0.46,"video":"media/case/robot2.mp4","animated":true,"flow":"sweep","filter":"focus","fine":9,"native":0.22,"unmasked":true,"square":true},
+ {"id":"S2-83","group":"Colour in motion","title":"Wind — quiet screen","pal":"celadon","src":"wind","mode":"optics","pixel":12,"blur":2.5,"blurMix":0.46,"video":"media/case/wind.mp4","animated":true,"signal":"inkdots","opacity":0.36,"texture":"paper","textureAmount":0.6,"native":0.35,"ratio":1.7778},
+ {"id":"S2-84","group":"Colour in motion","title":"Gesture — lilac print","pal":"sherbet","src":"human","mode":"optics","pixel":22,"blur":2.5,"blurMix":0.46,"video":"media/hands.mp4","animated":true,"signal":"numbers","opacity":0.42,"texture":"vellum","textureAmount":0.48,"native":0.2},
+ {"id":"S2-85","group":"Colour in motion","title":"Robotics — satin pixels","pal":"lagoon","src":"robot","mode":"optics","pixel":10,"blur":2.5,"blurMix":0.46,"video":"media/case/robot2.mp4","animated":true,"texture":"weave","textureAmount":0.66,"native":0.25,"unmasked":true,"glow":0.32},
+ {"id":"S2-86","group":"Colour in motion","title":"Wind — warm exposure","pal":"honey","src":"wind","mode":"optics","pixel":30,"blur":2.5,"blurMix":0.46,"video":"media/case/wind.mp4","animated":true,"filter":"blend","fine":7,"native":0.3,"texture":"stone","textureAmount":0.55,"ratio":1.7778}
 ];
 function sample(data,arr,x,y,W,H){const ix=clamp(Math.round(x/W*(data.bw-1)),0,data.bw-1),iy=clamp(Math.round(y/H*(data.bh-1)),0,data.bh-1);return arr[iy*data.bw+ix]}
 function drawBase(c,W,H,data){c.globalAlpha=1;c.imageSmoothingEnabled=true;c.drawImage(data.base,0,0,W,H)}
@@ -250,6 +320,7 @@ function makeVideoBase(binding,v){
  }q.bc.putImageData(out,0,0);q.lastTime=v.currentTime;return q;
 }
 function frameBinding(binding,canvas,t){
+ if(!binding.base)binding.base=paintBase(binding.o,binding.w,binding.h);
  if(binding.o.video){const v=mediaFor(binding.o.video),data=makeVideoBase(binding,v);render(canvas,binding.o,data||binding.base,t)}
  else render(canvas,binding.o,binding.base,t);
 }
@@ -259,8 +330,57 @@ function syncVideos(){
  for(const [path,v] of videoPool)if(!wanted.has(path)&&!v.paused)v.pause();
 }
 
+
+function gridLayer(data,W,H,P,py,phase=0){
+ const nx=Math.ceil(W/P),ny=Math.ceil(H/py),lo=surface(nx,ny),l=ctx(lo);l.imageSmoothingEnabled=true;l.imageSmoothingQuality='high';
+ // The moving colours scroll within an overscan, not across discontinuous edges.
+ if(phase){const dx=(.5+.5*Math.sin(phase))*data.bw*.12,dy=(.5+.5*Math.cos(phase))*data.bh*.10;l.drawImage(data.base,dx,dy,data.bw*.88,data.bh*.90,0,0,nx,ny)}
+ else l.drawImage(data.base,0,0,nx,ny);
+ return {lo,nx,ny,p:W/nx,py:H/ny,pixels:l.getImageData(0,0,nx,ny).data};
+}
+function paintGrid(c,g,W,H){
+ c.imageSmoothingEnabled=false;c.drawImage(g.lo,0,0,W,H);c.imageSmoothingEnabled=true;
+}
+function optics(c,W,H,data,o,t){
+ const phase=t*TAU/8,shift=o.flow==='shift'?phase:0;
+ let P=o.pixel,py=o.pxY||P;
+ if(o.flow==='resolve'){const sizes=[64,48,36,24,18,12,9,12,18,24,36,48];P=sizes[Math.floor((t%8)/8*sizes.length)];py=P}
+ const g=gridLayer(data,W,H,P,py,shift);
+ paintGrid(c,g,W,H);
+ if(o.filter||o.flow==='sweep'){
+  const fine=gridLayer(data,W,H,o.fine||Math.max(5,Math.round(P/4)),o.fine||Math.max(5,Math.round(P/4)),shift);
+  const {nx,ny,p,py:ph,pixels}=fine;
+  for(let y=0,i=0;y<ny;y++)for(let x=0;x<nx;x++,i++){
+   const cx=(x+.5)*p,cy=(y+.5)*ph,u=cx/W,v=cy/H,l=sample(data,data.tone,cx,cy,W,H);
+   let a=0;
+   if(o.filter==='focus')a=gaussian(u,v,.50+(o.flow==='sweep'?.27*Math.sin(phase):0),.48,.25,.52);
+   else if(o.filter==='edge')a=ease(.16,.65,l)*(.45+.55*gaussian(u,v,.70,.47,.42,.54));
+   else a=ease(.15,.81,u+v*.24+(o.flow==='sweep'?.32*Math.sin(phase):0));
+   if(a<.045)continue;
+   c.globalAlpha=a;const j=i*4;c.fillStyle='rgb('+pixels[j]+','+pixels[j+1]+','+pixels[j+2]+')';c.fillRect(x*p,y*ph,p+.35,ph+.35);
+  }c.globalAlpha=1;
+ }
+ if(o.glow){
+  c.save();c.globalAlpha=o.glow*.54;c.filter='blur('+Math.max(2,P*.17)+'px)';c.drawImage(data.base,0,0,W,H);c.restore();
+  // Broad opalescent highlights with a deliberately understated optical diffusion.
+  if(o.glow>.5){const light=c.createRadialGradient(W*.68,H*.18,0,W*.68,H*.18,W*.68);light.addColorStop(0,'rgba(255,247,226,.2)');light.addColorStop(1,'rgba(255,247,226,0)');c.fillStyle=light;c.fillRect(0,0,W,H)}
+ }
+ if(o.signal){
+  const ink=o.signal==='inkdots'?'#665a78':'#fff7e2',m=o.signal==='numbers'?['.','+','1','2','0','2']:null;
+  c.fillStyle=ink;c.strokeStyle=ink;c.textAlign='center';c.textBaseline='middle';c.font='400 '+Math.round(Math.min(g.p,g.py)*.76)+'px ui-monospace,monospace';
+  for(let y=0;y<g.ny;y++)for(let x=0;x<g.nx;x++){
+   const cx=(x+.5)*g.p,cy=(y+.5)*g.py,l=sample(data,data.tone,cx,cy,W,H),st=sample(data,data.strength,cx,cy,W,H),n=rnd(x,y,77);
+   const a=(o.signal==='inkdots'?(.1+.55*(1-l)):(.05+.85*st))*(o.opacity??.55)*(.8+.2*n);
+   if(a<.035)continue;c.globalAlpha=a;
+   if(m)c.fillText(m[Math.min(m.length-1,Math.floor(l*m.length))],cx,cy);
+   else if(o.signal==='lines'){c.lineWidth=Math.max(.75,g.py*.085);c.beginPath();c.moveTo(cx-g.p*.30,cy+g.py*.22);c.lineTo(cx+g.p*.30,cy-g.py*.22);c.stroke()}
+   else {c.beginPath();c.arc(cx,cy,Math.min(g.p,g.py)*(.09+.23*(o.signal==='inkdots'?1-l:l)),0,TAU);c.fill()}
+  }c.globalAlpha=1;
+ }
+}
+
 function render(canvas,study,data,t){
- const c=canvas.getContext('2d'),W=study.square?1080:1440,H=1080;c.setTransform(canvas.width/W,0,0,canvas.height/H,0,0);drawBase(c,W,H,data);
+ const c=canvas.getContext('2d'),W=sizeOf(study).w,H=1080;c.setTransform(canvas.width/W,0,0,canvas.height/H,0,0);drawBase(c,W,H,data);
  switch(study.mode){
   case 'chars':case 'drift':chars(c,W,H,data,study,t);break;
   case 'pixels':blocks(c,W,H,data,study.pixel);break;
@@ -271,6 +391,7 @@ function render(canvas,study,data,t){
   case 'cellmarks':cellmarks(c,W,H,data,study);break;
   case 'material':material(c,W,H,data,study);break;
   case 'screened':screened(c,W,H,data,study);break;
+  case 'optics':optics(c,W,H,data,study,t);break;
  }
  applyTexture(c,W,H,study);
 }
@@ -280,22 +401,28 @@ function open(binding){active=binding;detailCanvas.width=binding.w;detailCanvas.
 async function build(){
  gallery.replaceChildren();
  for(const group of [...new Set(studies.map(o=>o.group))]){
-  const list=studies.filter(o=>o.group===group),section=document.createElement('section');section.className='group';if(group==='Pixels and characters')section.id='round-two';
+  const list=studies.filter(o=>o.group===group),section=document.createElement('section');section.className='group';if(group==='Pixels and characters')section.id='round-two';if(group==='Luminous colour fields')section.id='round-three';
   section.innerHTML='<div class="section-head"><h2>'+group+'</h2><span>'+list.length+' studies</span></div><div class="grid"></div>';gallery.appendChild(section);const grid=section.querySelector('.grid');
   for(const o of list){
-   const w=o.square?1080:1440,h=1080,fig=document.createElement('figure');fig.dataset.id=o.id;fig.dataset.square=String(!!o.square);
-   const cv=surface(Math.round(w*2/3),Math.round(h*2/3));cv.tabIndex=0;cv.setAttribute('role','button');cv.setAttribute('aria-label','Open '+o.id+' '+o.title);fig.appendChild(cv);
+   const {w,h}=sizeOf(o),fig=document.createElement('figure');fig.dataset.id=o.id;fig.dataset.square=String(!!o.square);
+   const res=o.mode==='optics'?.5:2/3,cv=surface(Math.round(w*res),Math.round(h*res));cv.style.aspectRatio=w+'/'+h;cv.tabIndex=0;cv.setAttribute('role','button');cv.setAttribute('aria-label','Open '+o.id+' '+o.title);fig.appendChild(cv);
    const cap=document.createElement('figcaption');cap.innerHTML='<span><span class="id">'+o.id+'</span>'+o.title+'</span><span class="motion">'+(o.video?'Video loop':o.animated?'Motion · 8s':'Still')+'</span>';fig.appendChild(cap);grid.appendChild(fig);
-   const binding={o,w,h,cv,base:paintBase(o,w,h),vis:false};bindings.push(binding);render(cv,o,binding.base,0);
-   if(o.animated)new IntersectionObserver(entries=>{binding.vis=entries[0].isIntersecting;if(o.video)syncVideos()},{rootMargin:'100px'}).observe(fig);
+   const binding={o,w,h,cv,base:null,vis:false,painted:false};bindings.push(binding);
+   // Render when approached and retain only previews for stills. Detail is rendered again at native size.
+   const observer=new IntersectionObserver(entries=>{
+    binding.vis=entries[0].isIntersecting;
+    if(binding.vis&&!binding.painted){binding.base=paintBase(o,w,h);render(cv,o,binding.base,0);binding.painted=true;if(!o.animated){binding.base=null;observer.disconnect()}}
+    if(!binding.vis&&o.animated&&active!==binding){binding.base=null;binding.live=null;binding.painted=false}
+    if(o.video)syncVideos();
+   },{rootMargin:'180px'});observer.observe(fig);
    cv.addEventListener('click',()=>open(binding));cv.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open(binding)}});
-   await new Promise(r=>setTimeout(r,0));
+   // Build all layout boxes before painting, including the deep-link target.
   }
  }
 }
 function tick(now){if(last&&playing)elapsed+=Math.min(.1,(now-last)/1000);last=now;if(playing&&now-lastPaint>70){lastPaint=now;syncVideos();for(const b of bindings)if(b.o.animated&&b.vis&&!modal.open)frameBinding(b,b.cv,elapsed);if(active&&modal.open&&active.o.animated)frameBinding(active,detailCanvas,elapsed)}requestAnimationFrame(tick)}
 const motionBtn=document.querySelector('#motion');function updateMotion(){motionBtn.textContent=playing?'Pause motion':'Play motion';document.querySelector('#detailMotion').textContent=playing?'Pause':'Play'}function toggleMotion(){playing=!playing;updateMotion();syncVideos()}motionBtn.onclick=toggleMotion;document.querySelector('#detailMotion').onclick=toggleMotion;updateMotion();
-document.querySelector('#close').onclick=()=>modal.close();modal.addEventListener('close',()=>{active=null;syncVideos()});
+document.querySelector('#close').onclick=()=>modal.close();modal.addEventListener('close',()=>{if(active&&!active.o.animated){active.base=null}active=null;syncVideos()});
 document.querySelector('#download').onclick=()=>{if(!active)return;const name=active.o.id+'-'+active.o.title.toLowerCase().replace(/[^a-z0-9]+/g,'-')+'.png';detailCanvas.toBlob(b=>{if(!b)return;const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)})};
-Promise.all(Object.values(pics).map(im=>im.decode())).then(async()=>{await build();requestAnimationFrame(tick)}).catch(e=>{gallery.textContent='Unable to prepare the image studies. Reload to try again.';console.error(e)});
+Promise.all(Object.values(pics).map(im=>im.decode())).then(async()=>{await build();if(location.hash){const target=document.getElementById(location.hash.slice(1));if(target)target.scrollIntoView({behavior:'instant'})}requestAnimationFrame(tick)}).catch(e=>{gallery.textContent='Unable to prepare the image studies. Reload to try again.';console.error(e)});
 </script></body></html>
