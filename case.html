@@ -14,7 +14,9 @@ a{color:inherit;text-decoration:none}
 .top{max-width:1600px;margin:0 auto;padding:40px 24px 0;display:flex;justify-content:space-between;align-items:flex-start;gap:24px}
 .top .logo{font:700 46px/1 "PP NeueBit",monospace;letter-spacing:.05em}
 .top nav{display:flex;gap:28px;font-size:15px;color:#9a9a9a}
-.top nav a:hover{color:#F5F5F5}
+.top nav a:hover,.top nav a[aria-current="page"]{color:#F5F5F5}
+.top nav{flex-wrap:wrap;justify-content:flex-end;gap:12px 24px}
+@media(max-width:680px){.top{flex-wrap:wrap}.top nav{justify-content:flex-start;gap:12px 20px}}
 .intro{max-width:1600px;margin:0 auto;padding:120px 24px 64px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:end}
 .intro h1{margin:0;font-weight:400;font-size:clamp(44px,6vw,96px);line-height:1;letter-spacing:-.012em}
 .intro p{margin:0;max-width:44ch;color:#9a9a9a;font-size:17px;line-height:1.5;justify-self:end}
@@ -55,7 +57,7 @@ body.solo .hint{display:block}
 .t-ag{font-family:"PP Agrandir Narrow",sans-serif;font-weight:400}
 .abs{position:absolute}
 </style></head><body>
-<header class="top"><a class="logo" href="index.html">SCALE</a><nav><a href="index.html">Home</a><a href="labs.html">Labs</a><a href="case.html" style="color:#F5F5F5">Brand visuals</a><a href="footer.html">Footer</a> <a href="lottie.html">Lottie</a> <a href="json.html">JSON files</a> <a href="case-archive.html">Archive</a></nav></header>
+<header class="top"><a class="logo" href="index.html">SCALE</a><nav><a href="index.html">Home</a><a href="labs.html">Labs</a><a href="case.html" id="brand-visuals-nav" aria-current="page">Brand visuals</a><a href="case.html?view=chosen-social" id="chosen-social-nav">Chosen Social</a><a href="footer.html">Footer</a> <a href="lottie.html">Lottie</a> <a href="json.html">JSON files</a> <a href="case-archive.html">Archive</a></nav></header>
 <section class="intro"><div><span class="eyebrow">RESOURCES / TEST SPACE</span><h1>Brand visuals.</h1></div>
 <p>Live, code-built frames for the SCALE case study. Every frame is drawn at its real size (1920 × 1080, 1440 × 1080 or 1080 × 1080) and scaled to fit. Click a frame to open it on its own, ready to screen-record or screenshot.</p></section>
 <main class="gallery" id="gal">
@@ -186,6 +188,19 @@ body.solo .hint{display:block}
 
 </main>
 <div class="hint">ESC TO CLOSE</div>
+<script>
+/* Separate, shareable gallery view. The original experiments remain in Brand visuals. */
+if(new URLSearchParams(location.search).get('view')==='chosen-social'){
+  document.title='SCALE — Chosen Social';
+  document.querySelector('.intro h1').textContent='Chosen Social.';
+  document.querySelector('.intro .eyebrow').textContent='RESOURCES / SOCIAL SHORTLIST';
+  document.querySelector('.intro p').textContent='Eight selected Instagram stories, with refinements kept separate from the original experiments. Click a frame to view or export it at 1080 × 1920.';
+  document.querySelector('#brand-visuals-nav').removeAttribute('aria-current');
+  document.querySelector('#chosen-social-nav').setAttribute('aria-current','page');
+  document.querySelector('#gal').innerHTML="<h2 class=\"sec-h\"><span>Chosen stories</span><span>1080 × 1920 · 8 frames</span></h2>\n<figure class=\"fr\" data-id=\"sxEnd\" data-r=\"916\" data-w=\"1080\" data-h=\"1920\"><div class=\"stage\"><div class=\"art\"></div></div><figcaption><span><b>97</b>End card, the wordmark in noise</span><span>1080 × 1920</span></figcaption></figure>\n<figure class=\"fr\" data-id=\"chosenPin\" data-r=\"916\" data-w=\"1080\" data-h=\"1920\"><div class=\"stage\"><div class=\"art\"></div></div><figcaption><span><b>93</b>Location sticker — refined</span><span>1080 × 1920</span></figcaption></figure>\n<figure class=\"fr\" data-id=\"sxWords\" data-r=\"916\" data-w=\"1080\" data-h=\"1920\"><div class=\"stage\"><div class=\"art\"></div></div><figcaption><span><b>91</b>Four words, four colours</span><span>1080 × 1920</span></figcaption></figure>\n<figure class=\"fr\" data-id=\"sxQuote\" data-r=\"916\" data-w=\"1080\" data-h=\"1920\"><div class=\"stage\"><div class=\"art\"></div></div><figcaption><span><b>82</b>A quote with a headshot</span><span>1080 × 1920</span></figcaption></figure>\n<figure class=\"fr\" data-id=\"chosenOrigin\" data-r=\"916\" data-w=\"1080\" data-h=\"1920\"><div class=\"stage\"><div class=\"art\"></div></div><figcaption><span><b>98</b>Intelligence starts with data — refined</span><span>1080 × 1920</span></figcaption></figure>\n<figure class=\"fr\" data-id=\"sxCountdown\" data-r=\"916\" data-w=\"1080\" data-h=\"1920\"><div class=\"stage\"><div class=\"art\"></div></div><figcaption><span><b>81</b>Summit countdown, ticking</span><span>1080 × 1920</span></figcaption></figure>\n<figure class=\"fr\" data-id=\"sxLeader\" data-r=\"916\" data-w=\"1080\" data-h=\"1920\"><div class=\"stage\"><div class=\"art\"></div></div><figcaption><span><b>88</b>Leaderboard results, filling</span><span>1080 × 1920</span></figcaption></figure>\n<figure class=\"fr\" data-id=\"chosenAMA\" data-r=\"916\" data-w=\"1080\" data-h=\"1920\"><div class=\"stage\"><div class=\"art\"></div></div><figcaption><span><b>92</b>Ask me anything — refined</span><span>1080 × 1920</span></figcaption></figure>";
+}
+</script>
+
 <script src="lib/scalemark.js"></script>
 <script>
 const C={blue:'#5323F6',red:'#ED5423',pink:'#EB40F7',teal:'#76FBE7',green:'#D7FC4F',yellow:'#FFFA50',white:'#F5F5F5',black:'#000'};
@@ -2029,6 +2044,78 @@ art('lgBreath',F=>{const P=10,K=noiseKit(F,P),w=lgType(F);
     words(c,['Bring your expertise','to the frontier.'],M,1535,69,ink,1.02);
     foot(c,'EXPLORE OPPORTUNITIES',ink,1690)
   });
+  // Chosen Social / 93 — hold both annotated vehicles in the same crop.
+  story('chosenPin',ink,(c)=>{
+    coverPhoto(c,'sfcar',0,0,W,1020,.50,.48);
+    const g=c.createLinearGradient(0,820,0,1020);
+    g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,1)');
+    c.fillStyle=g;c.fillRect(0,820,W,200);
+    // An unrounded, white location tag with a simple dot, aligned with the headline.
+    const tag='San Francisco, CA',tagSize=40,tagY=1135,tagH=76;
+    c.font='400 '+tagSize+'px "PP Agrandir Narrow"';
+    const tagW=c.measureText(tag).width+96;
+    rect(c,M,tagY,tagW,tagH,paper);
+    dot(c,M+31,tagY+tagH/2,9,ink);
+    text(c,tag,M+57,tagY+52,tagSize,ink,'ag');
+    words(c,['Ten years of','autonomy data.'],M,1395,116,paper,1.02);
+  });
+
+  // Chosen Social / 98 — the same folded shape, rebuilt on a fixed screen-space dot grid.
+  story('chosenOrigin',ink,(c,t)=>{
+    brand(c,paper);label(c,'DATA → INTELLIGENCE',W-M,215,lime,'right');
+    const a=TAU*t/8,P=14,cols=Math.ceil(W/P),rows=Math.ceil(H/P);
+    const cells=new Float32Array(cols*rows);cells.fill(-Infinity);
+    // Dense sampling and z-buffering make a single, opaque ribbon; every grid cell has one dot at most.
+    for(let j=0;j<155;j++)for(let i=0;i<72;i++){
+      const u=j/154,v=(i/71-.5),angle=(u*1.72-.78)*Math.PI+.23*Math.sin(a);
+      const r=282+v*252,xx=Math.cos(angle)*r,zz=Math.sin(angle)*r;
+      const yy=(u-.5)*810+v*200*Math.cos(angle*1.4);
+      const rot=.27*Math.sin(a+.4),x=xx*Math.cos(rot)+zz*Math.sin(rot),z=-xx*Math.sin(rot)+zz*Math.cos(rot);
+      const persp=1.14+z/1000,px=540+x*persp,py=825+yy*.97+z*.20;
+      const gx=Math.floor(px/P),gy=Math.floor(py/P);
+      if(gx<0||gx>=cols||gy<0||gy>=rows)continue;
+      const n=gy*cols+gx;if(z>cells[n])cells[n]=z;
+    }
+    const ramp=[blue,orange,pink,teal,lime,yellow,paper];
+    for(let gy=0;gy<rows;gy++)for(let gx=0;gx<cols;gx++){
+      const z=cells[gy*cols+gx];if(!Number.isFinite(z))continue;
+      const q=clamp((z+425)/850);
+      const d=(bayer[(gy%4)*4+gx%4]/16-.5)*.75;
+      const k=Math.max(0,Math.min(ramp.length-1,Math.floor(q*(ramp.length-1)+d)));
+      dot(c,(gx+.5)*P,(gy+.5)*P,P*.40,ramp[k]);
+    }
+    words(c,['Intelligence','starts with data.'],M,1480,142,paper,.96);
+    line(c,M,1648,W-M,1648,'#555555',1);
+    label(c,'THE FOUNDATION OF AI',M,1693,lime);
+  });
+
+  // Chosen Social / 92 — a portrait-led, live AMA story with a subtle dot halo.
+  story('chosenAMA',pink,(c,t)=>{
+    brand(c,ink);label(c,'SCALE LABS / AMA',W-M,215,ink,'right');
+    words(c,['Ask me','anything.'],M,407,171,ink,.86);
+    const cx=540,cy=950,R=242,P=19,phase=TAU*t/6;
+    // A matched, non-overlapping pixel grid resonates around the circular portrait.
+    for(let j=0;j<43;j++)for(let i=0;i<49;i++){
+      const x=84+i*P,y=536+j*P,d=Math.hypot(x-cx,y-cy);
+      if(d<R+19||d>345)continue;
+      const a=clamp((345-d)/65),v=.5+.5*Math.sin((d-R)*.035-phase);
+      if(v>.24)dot(c,x,y,P*.40, v>.75&&a>.25?paper:ink);
+    }
+    c.save();c.beginPath();c.arc(cx,cy,R,0,TAU);c.clip();
+    coverPhoto(c,'../hw2',cx-R,cy-R,R*2,R*2,.50,.38);
+    c.restore();
+    // Deliberately offset square-edged card, with the speaker attribution bound to it.
+    rect(c,M,1215,928,476,ink);
+    rect(c,M+10,1225,908,456,paper);
+    text(c,'Mei Tanaka',M+48,1316,62,ink,'ag',710);
+    label(c,'RESEARCH SCIENTIST',M+50,1368,ink);
+    line(c,M+48,1404,W-M-48,1404,ink,2);
+    text(c,'What would you ask about AI?',M+48,1479,48,ink,'ag',820);
+    rect(c,M+48,1512,832,111,'#E9E9E9');
+    text(c,'Type something…',M+76,1583,45,'#656565','ag',650);
+    arrow(c,W-M-102,1580,ink,30);
+  });
+
 })();
 
 /* ---------- run ---------- */
@@ -2088,7 +2175,7 @@ async function mp4(F){const secs=F.loop>0?F.loop:F.loop===0?4:8,fps=+document.ge
   catch(e){if(e.message!=='cancelled')alert('Export failed: '+e.message)}
   finally{for(const a of anims){try{a.play()}catch(e){}}anims.clear();(F.vids||[]).forEach(v=>{if(v.loop)v.play().catch(()=>{})});F.exporting=false;F._dk=null;fit()}}
 window.__x={prepFonts,compose,stepAnims,stepVideos,setScale};
-const LOOPS={expOrigin:8,expHuman:0,expWorld:0,expLens:6,expPoint:5,expSignal:7,expPhysical:0,expQuestion:6,expTrust:7,expBuild:0,sxPoll:6,sxCountdown:10,sxDotPhoto:7,sxStrip:12,sxSwipe:6,sxCount:6,sxLeader:6,sxWords:4,sxBefore:6,sxBars:6,sxEnd:4,sxPhotoFull:0,sxPhotoCard:0,sxQuote:0,sxSplitPhoto:0,sxPaper:0,sxDay:0,sxAMA:0,sxPin:0,sxSpeaker:0,soTilt:10,soMarq:12,soProfile:14,soPhotoBg:5.236,soIso:3.927,soReveal:8,soFan:7.854,soScatter:10,soFeed:12,soBanner:12,soZoom:9,soSpot:12.8,soCarousel:10.8,styTilt:15,soGrid:0,soPink:0,soIGgrid:0,soEditorial:0,soSplit:0,soGutter:0,soStripes:0,stySlide:15,styCube:15,styDots:16.0,styWipe:15,styZoom:15,styFlick:13.0,styCircle:15,styPush:15,styPixel:15,styPhoto:18.2,styMix:18,styCut:8.0,styThree:15,styPhotoBg:15,styFive:15,styHero:15,styHalf:15,stySquare:15,styBoard:15,lgNoise:7,lgSettle:9.25,lgRes2:7,lgScan2:7,lgBreath:8,evAud:13.96,evAudSplit:0,evSpace:-1,evRobot:8,evHands:6,evWind:8,evDisc:31.4,evBand:0,evBlueHalf:0,evPanels:8,gWaffle:7,gSwarm:8,gSlope:7,gDumbbell:7,gBump:9,gUnits:8,gCalendar:8,gTree:8,gRadial:8,gStack:8,r7Dither:8,r7Grid:6,r7Scan:7,r7Portrait:0,r7Trio:0,r7Detect:8,r7Xray:0,r7Space:10.4,r7Strips:0,r7Teleop:0,r7Fill:0,r7Manifesto:0,r7Numbers:0,r7Count:8,r7AI:13.96,r7Flap:10.4,r7Board:9,r7Ladder:0,r7Sort:9,r7Carve:15.7,r7Tunnel:8.33,r7Powers:0,r7Bloom:4,r7Contour:25.1,r7Spectrum:-1,r7Rain:-1,r7Ticker:-1,r7Moire:15.7,r7Scatter:7,r7Rings:0,r7OOH:0,r7App:0,r7Badge:0,r7Stickers:0,r7Slide:0,r7Tool:10,r7Report:0,r7Book:0,r7Way:0,r7Title:7,r7Quote:0,r7Speaker:0,r7Hiring:0,r7Paper:0,r7StatStory:7,r7Teaser:6,r7Launch:2.86,r7Reveal:8,r7Wall:0,r7End:6,chBars:6,chLine:6,chMatrix:6,globe:28.56,globeMono:28.56,globeBlue:28.56,globeHeat:28.56,globeHalf:28.56,globeRise:78.5,chLeader:7,chArea:8,chDonut:7,chScatter:8,chMulti:10.47,evRings:4,evDither:7.85,evScan:8.33,evField:10.47,famGrid:0,eventBlue:-1,wSite:12.6,wPhones:12.6,wPhone:12.6,wDuo:12.6,heroCropV:12.6,wZoom:9,wWall:-1,wWipe:12.6,bayer:6.98,rampW:4.49,palDots:5.24,counterSq:10,stream:-1,chartKit:6,eventSlide:-1,btnStates:5.71,ringLoader:3.93,quoteW:3.33,resTri:8,motion:4,heroCrop:12.6,flickDots:11.2,flickSplit:9.6,flickStack:8.8,globe:25.13,papers:9,flickA:7.2,orbitW:17.6,windDot:8,windTrack:8,windSys:10.2,r2sys:10.2,r2sysSq:10.2,lgRes:15.4,lgResSq:15.4,lgHeat:19.6,r2a:8,r2s:8,mapui:14,worldmap:14,mapocean:14,mapdots:14,mapband:14,mapcol:14,mapplus:14,mapfeed:14,mapnone:14,stMap:14,x11:14,hWorld:14,nlogo:8,nsquare:9,nsettle:7.606,stSettle:9,nsort:9,button:6,dissolve:5,palanim:20.8,pairbt:5.46,pairoy:5.46,pairpg:5.46,kinetic:7.2,stKinetic:7.2,orbit:17.6,rhover:10,rskel:13.84,rskel2:13.84,robotsq:13.84,mono:13.84,split:8,stHalf:13.84,sysPost:13.84,sys43:13.84,x20:13.84,hero:6,mono2:6,hFunnel:9,stBoard:7,stTicker:14,stPoll:7,gTimelineStory:8,gTimeline:8,x17:7,gD2D:5,qLoader:5,wLoader:7,qCount:60,gTag:4,layers:2,social3:2,stIcon:2,typewrite:17.33,bRSI:7,bClini:8,bHSS:8,bSWE:6,bRubrics:6,bTutor:6,bHLE:8,s1:7,s2:7.2,s3:7,c5:8.7,w1:7,w2:6,w5:8,hs1:17.1,hs2:16.8,hs3:8,flickA:7.2,flickB:7.2,x3:8,x8:6,x13:7,x15:6,x16:10.4,stack:10.4,x24:4.9,bayer:9,decode:13.6,stats:14.4,contributors:8,ripple:9,heatword:0};
+const LOOPS={chosenPin:0,chosenOrigin:8,chosenAMA:6,expOrigin:8,expHuman:0,expWorld:0,expLens:6,expPoint:5,expSignal:7,expPhysical:0,expQuestion:6,expTrust:7,expBuild:0,sxPoll:6,sxCountdown:10,sxDotPhoto:7,sxStrip:12,sxSwipe:6,sxCount:6,sxLeader:6,sxWords:4,sxBefore:6,sxBars:6,sxEnd:4,sxPhotoFull:0,sxPhotoCard:0,sxQuote:0,sxSplitPhoto:0,sxPaper:0,sxDay:0,sxAMA:0,sxPin:0,sxSpeaker:0,soTilt:10,soMarq:12,soProfile:14,soPhotoBg:5.236,soIso:3.927,soReveal:8,soFan:7.854,soScatter:10,soFeed:12,soBanner:12,soZoom:9,soSpot:12.8,soCarousel:10.8,styTilt:15,soGrid:0,soPink:0,soIGgrid:0,soEditorial:0,soSplit:0,soGutter:0,soStripes:0,stySlide:15,styCube:15,styDots:16.0,styWipe:15,styZoom:15,styFlick:13.0,styCircle:15,styPush:15,styPixel:15,styPhoto:18.2,styMix:18,styCut:8.0,styThree:15,styPhotoBg:15,styFive:15,styHero:15,styHalf:15,stySquare:15,styBoard:15,lgNoise:7,lgSettle:9.25,lgRes2:7,lgScan2:7,lgBreath:8,evAud:13.96,evAudSplit:0,evSpace:-1,evRobot:8,evHands:6,evWind:8,evDisc:31.4,evBand:0,evBlueHalf:0,evPanels:8,gWaffle:7,gSwarm:8,gSlope:7,gDumbbell:7,gBump:9,gUnits:8,gCalendar:8,gTree:8,gRadial:8,gStack:8,r7Dither:8,r7Grid:6,r7Scan:7,r7Portrait:0,r7Trio:0,r7Detect:8,r7Xray:0,r7Space:10.4,r7Strips:0,r7Teleop:0,r7Fill:0,r7Manifesto:0,r7Numbers:0,r7Count:8,r7AI:13.96,r7Flap:10.4,r7Board:9,r7Ladder:0,r7Sort:9,r7Carve:15.7,r7Tunnel:8.33,r7Powers:0,r7Bloom:4,r7Contour:25.1,r7Spectrum:-1,r7Rain:-1,r7Ticker:-1,r7Moire:15.7,r7Scatter:7,r7Rings:0,r7OOH:0,r7App:0,r7Badge:0,r7Stickers:0,r7Slide:0,r7Tool:10,r7Report:0,r7Book:0,r7Way:0,r7Title:7,r7Quote:0,r7Speaker:0,r7Hiring:0,r7Paper:0,r7StatStory:7,r7Teaser:6,r7Launch:2.86,r7Reveal:8,r7Wall:0,r7End:6,chBars:6,chLine:6,chMatrix:6,globe:28.56,globeMono:28.56,globeBlue:28.56,globeHeat:28.56,globeHalf:28.56,globeRise:78.5,chLeader:7,chArea:8,chDonut:7,chScatter:8,chMulti:10.47,evRings:4,evDither:7.85,evScan:8.33,evField:10.47,famGrid:0,eventBlue:-1,wSite:12.6,wPhones:12.6,wPhone:12.6,wDuo:12.6,heroCropV:12.6,wZoom:9,wWall:-1,wWipe:12.6,bayer:6.98,rampW:4.49,palDots:5.24,counterSq:10,stream:-1,chartKit:6,eventSlide:-1,btnStates:5.71,ringLoader:3.93,quoteW:3.33,resTri:8,motion:4,heroCrop:12.6,flickDots:11.2,flickSplit:9.6,flickStack:8.8,globe:25.13,papers:9,flickA:7.2,orbitW:17.6,windDot:8,windTrack:8,windSys:10.2,r2sys:10.2,r2sysSq:10.2,lgRes:15.4,lgResSq:15.4,lgHeat:19.6,r2a:8,r2s:8,mapui:14,worldmap:14,mapocean:14,mapdots:14,mapband:14,mapcol:14,mapplus:14,mapfeed:14,mapnone:14,stMap:14,x11:14,hWorld:14,nlogo:8,nsquare:9,nsettle:7.606,stSettle:9,nsort:9,button:6,dissolve:5,palanim:20.8,pairbt:5.46,pairoy:5.46,pairpg:5.46,kinetic:7.2,stKinetic:7.2,orbit:17.6,rhover:10,rskel:13.84,rskel2:13.84,robotsq:13.84,mono:13.84,split:8,stHalf:13.84,sysPost:13.84,sys43:13.84,x20:13.84,hero:6,mono2:6,hFunnel:9,stBoard:7,stTicker:14,stPoll:7,gTimelineStory:8,gTimeline:8,x17:7,gD2D:5,qLoader:5,wLoader:7,qCount:60,gTag:4,layers:2,social3:2,stIcon:2,typewrite:17.33,bRSI:7,bClini:8,bHSS:8,bSWE:6,bRubrics:6,bTutor:6,bHLE:8,s1:7,s2:7.2,s3:7,c5:8.7,w1:7,w2:6,w5:8,hs1:17.1,hs2:16.8,hs3:8,flickA:7.2,flickB:7.2,x3:8,x8:6,x13:7,x15:6,x16:10.4,stack:10.4,x24:4.9,bayer:9,decode:13.6,stats:14.4,contributors:8,ripple:9,heatword:0};
 const STILL=new Set(['logo','card','statgrid','social','social2','barsposter','papers','x6','pStats','hPrize','x26','lockup','palette','palcards','palprop','type','typescale','components','colorblock','manifesto','pSplit','x1','x2','x12','x21','x22','x23','x28','x29','hCover','hNature','gLabs','gWho','gSEAL','gQuoteStory','gBillboard','gIndex','gSince','gLabsTag','q1','q2','q4','q6','q8','q10','w3','bn2','bn4','s4','s5','f1','f2','f3','f4','f5','f6','f7','f8','qStickers','x4']);
 INST.forEach(F=>{let L=LOOPS[F.id];if(L===undefined){if(STILL.has(F.id))L=0;else{const src=ARTS[F.id].toString(),m=src.match(/fract\(t\/([\d.]+)\)/)||src.match(/phase\(t,([\d.]+)\)/);L=m?+m[1]:/drawMark/.test(src)?2.86:(/video\('media\/hands/.test(src)?6:/video\('media\/case\/robot/.test(src)?13.84:-1)}}F.loop=L;
   const sz=F.fr.querySelector('figcaption>span:nth-child(2)');if(sz)sz.textContent+=L===0?'  ·  STILL':L>0?`  ·  ${(+L.toFixed(1))}S LOOP`:'  ·  CONTINUOUS'});
