@@ -2775,7 +2775,7 @@ art('lgBreath',F=>{const P=10,K=noiseKit(F,P),w=lgType(F);
 art('brandReelSquare', F=>{
   // S02's original video and settled dot treatment, with the current hero pitches.
   // No noise, refinement blocks, embedded headlines or tracking overlays.
-  const L=mkLayer(F),clip=video('media/hands.mp4'),P=F.w===F.h?18.75:15;
+  const L=mkLayer(F),clip=video('media/hands.mp4'),P=F.w===F.h?15:12;
   const V=videoK(F,clip,P),dd=dotDraw(L,P);
   function hands(){
     if(!V.sample())return;
