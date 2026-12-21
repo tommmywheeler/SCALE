@@ -14,7 +14,7 @@ dialog{border:0;background:#f4f2ee;color:#222;padding:14px;width:min(96vw,1200px
 @media(max-width:760px){header{align-items:flex-start;flex-direction:column;gap:12px;padding:24px 16px}nav{gap:15px}main{padding:36px 16px 80px}.heading{flex-wrap:wrap;margin-bottom:42px}.grid{grid-template-columns:1fr;gap:24px}.group{margin-bottom:44px}.dialogbar{flex-wrap:wrap}.section-head{margin-bottom:16px}}
 </style></head><body>
 <header><a class="wordmark" href="index.html">SCALE</a><nav><a href="index.html">Home</a><a href="labs.html">Labs</a><a href="case.html">Brand visuals</a><a href="case.html?view=chosen-social">Chosen Social</a><a href="case.html?view=case-study">Case Study</a><a href="scale2.html" aria-current="page">Scale 2</a><a href="footer.html">Footer</a><a href="lottie.html">Lottie</a><a href="json.html">JSON files</a><a href="case-archive.html">Archive</a></nav></header>
-<main><div class="heading"><div><h1>Scale 2.</h1><p>Image and material studies</p></div><div class="heading-actions"><a class="play" href="#round-four">Latest 50 ↓</a><a class="play" href="#round-three">Round 3 ↓</a><a class="play" href="#round-two">Round 2 ↓</a><button class="play" id="motion">Pause motion</button></div></div><div id="gallery"><p class="loading">Preparing image studies…</p></div></main>
+<main><div class="heading"><div><h1>Scale 2.</h1><p>Image and material studies</p></div><div class="heading-actions"><a class="play" href="#round-five">Latest studies ↓</a><a class="play" href="#round-four">Round 4 ↓</a><a class="play" href="#round-three">Round 3 ↓</a><a class="play" href="#round-two">Round 2 ↓</a><button class="play" id="motion">Pause motion</button></div></div><div id="gallery"><p class="loading">Preparing image studies…</p></div></main>
 <dialog id="viewer"><div class="dialogbar"><p id="detailTitle"></p><div class="actions"><button id="detailMotion" hidden>Pause</button><button id="download">Download PNG</button><button id="close">Close</button></div></div><canvas id="detail"></canvas></dialog>
 <script>
 'use strict';
@@ -32,6 +32,7 @@ const palette={
  mist:['#597a8d','#8fa6b0','#b9c3c6','#d8c2b7','#f0e5d4'],moss:['#546f69','#829c86','#b6c0a3','#d4baa1','#f3e7d0'],rosewood:['#6d7887','#a3a9b1','#bd9997','#e2b4a5','#f1e4ce'],oat:['#7b8d8f','#a1aba4','#c2bea9','#ddc6a9','#fbefd8'],petal:['#7089a5','#9daec0','#b6a7c0','#d9aeae','#f1d6b8']
 };
 Object.assign(palette,{"dawn":["#8583bb","#c8b5e2","#e6c7c6","#f29771","#fff0bb"],"sherbet":["#b09acb","#eac4dc","#efb49f","#ec8857","#f8e2a6"],"lagoon":["#7497b0","#a6cdd6","#b8d8cb","#f2b3b1","#fff0c5"],"magnolia":["#9d92bc","#ccb8dd","#e4c5d5","#f3bba4","#fff2d9"],"honey":["#a6acc7","#d2bec9","#efb9a1","#f2ba70","#fff1b7"],"iris":["#777aa9","#a5a5d2","#cdb6dc","#f2afa9","#ffe7b7"],"celadon":["#7f9fa7","#b1c9c1","#d7dec1","#e9bfa0","#fff0d3"],"sunrise":["#9589c4","#b6b3e0","#dbbad5","#fc9b7d","#ffe3a8"],"cloud":["#a1b7c9","#c2cbdc","#e3d7db","#e8b9ab","#fff4de"],"persimmon":["#8c8eb7","#b9a5d3","#e2bbcf","#eb8870","#f9d88e"],"lilac":["#8585ab","#aaa9cf","#c6bddf","#e4c3d1","#fff0d9"],"shell":["#9ba6b7","#c4c6cc","#d9c6bd","#e8bf9d","#f8eddb"],"mineral":["#677f83","#91aaa7","#bbcabf","#dbcfac","#f7e5cb"]});
+Object.assign(palette,{"ceramic":["#566e8a","#7893ab","#aaa8c2","#e0b8b9","#fae2c1"],"bluehour":["#415a72","#7794ae","#a5bcca","#d6c2c4","#f2e2d3"],"peachsky":["#6d84af","#a2b0ce","#d0b2c7","#e6a289","#ffe4b4"],"tea":["#4c6a69","#78998b","#afc2ac","#d8c8ac","#f2e5cc"],"ember":["#635366","#9c7c91","#d4a0ac","#eab28f","#ffebcc"],"silver":["#586b7e","#8ba5b1","#c0cdd0","#d8d7d5","#f3eadb"],"indigo":["#364d73","#647fa3","#a6a8cf","#d4b3d3","#f4e3cb"],"sandstone":["#6c7274","#9fa6a9","#c9bbae","#e2c6a9","#f8ebd8"],"ice":["#3f687b","#7aa6b8","#a1c5cb","#c8d9d4","#f5ebce"],"poppy":["#766e9f","#b5a3cc","#e0adbf","#e78b72","#ffdc9f"]});
 const lut=Object.fromEntries(Object.entries(palette).map(([k,v])=>[k,v.map(rgb)]));
 function ramp(p,x){const v=clamp(x)*4,i=Math.min(3,Math.floor(v));return lerp3(p[i],p[i+1],v-i)}
 function surface(w,h){const cv=document.createElement('canvas');cv.width=w;cv.height=h;return cv}
@@ -75,7 +76,45 @@ function fieldTone(kind,u,v){
  }
 }
 function sizeOf(o){return {w:o.square?1080:o.ratio?Math.round(1080*o.ratio):1440,h:1080}}
+
+/* Uniform optical grade shared by stills and moving footage. In/out points
+   are fixed for each study, not recalculated each frame: no exposure flicker. */
+function uniformData(w,h){
+ const raw=surface(w,h),base=surface(w,h);
+ return{raw,base,photo:raw,bw:w,bh:h,rawCtx:ctx(raw),bc:ctx(base),tone:new Float32Array(w*h),strength:new Float32Array(w*h),detail:new Float32Array(w*h),soft:surface(w,h),lastTime:-1};
+}
+function uniformGrade(d,o){
+ const W=d.bw,H=d.bh,c=d.soft.getContext('2d',{willReadFrequently:true}),r=d.rawCtx.getImageData(0,0,W,H).data;
+ let raw=r;
+ if((o.blur??1)>0){c.clearRect(0,0,W,H);c.filter='blur('+Math.max(.2,(o.blur??1)*H/540)+'px)';c.drawImage(d.raw,0,0);c.filter='none';raw=c.getImageData(0,0,W,H).data}
+ const map=o._gradeTable||(o._gradeTable=Array.from({length:256},(_,i)=>{
+  const q=clamp((i/255-(o.low??.055))/((o.high??.88)-(o.low??.055))), l=Math.pow(q,o.gamma??.92),p=lut[o.pal];
+  if(o.match26){
+   // Match S2-26's cool background and warm shell with tonal separation.
+   // On moving footage luminance, rather than a static silhouette, drives this approximation.
+   const bg=lerp3(p[0],p[1],clamp(.22+l*.72)),fg=ramp(p,clamp(.12+.83*l));return lerp3(bg,fg,ease(.22,.67,l))
+  }
+  return ramp(p,l);
+ }));
+ const out=d.bc.createImageData(W,H),px=out.data,blend=o.native??.15;
+ for(let k=0,i=0;k<r.length;k+=4,i++){
+  const l=lumAt(raw,k),rawL=lumAt(r,k),j=clamp(Math.round(l*255),0,255),m=map[j],tone=clamp((l-(o.low??.055))/((o.high??.88)-(o.low??.055)));
+  // Native colour is gently desaturated before mixing with the grade, to maintain
+  // a stable palette rather than importing arbitrary strong hues from the footage.
+  px[k]=mix(m[0],mix(raw[k],l*255,.32),blend);
+  px[k+1]=mix(m[1],mix(raw[k+1],l*255,.32),blend);
+  px[k+2]=mix(m[2],mix(raw[k+2],l*255,.32),blend);
+  px[k+3]=255;d.tone[i]=tone;d.strength[i]=tone;d.detail[i]=rawL-l;
+ }
+ d.bc.putImageData(out,0,0);return d;
+}
+function paintUniform(o,W,H){
+ const bh=540,bw=Math.round(bh*W/H),d=uniformData(bw,bh),im=pics[o.src],cr=cropFor(im,bw,bh,o.zoom||1,o.cx||.5,o.cy||.5);
+ d.rawCtx.drawImage(im,cr.sx,cr.sy,cr.sw,cr.sh,0,0,bw,bh);return uniformGrade(d,o);
+}
+
 function paintBase(o,W,H){
+ if(o.mode==='uniform')return paintUniform(o,W,H);
  const B=o.mode==='optics'?400:540,bw=Math.round(B*W/H),bh=B,base=surface(bw,bh),bc=ctx(base),data=bc.createImageData(bw,bh),p=lut[o.pal];
  let raw=null,soft=null,far=null,mask=null,photo=null,lo=0,hi=1;
  if(o.src){
@@ -252,7 +291,28 @@ const studies=[
  {"id":"S2-133","group":"Material in movement","title":"Film of a landscape","src":"wind","pal":"shell","layout":"lens","pixel":18,"fine":6,"texture":"film","mode":"layered","blur":1.6,"blurMix":0.35,"textureAmount":0.88,"unmasked":true,"video":"media/case/wind.mp4","wash":0.21,"native":0.64,"glow":0.35,"flow":"scan","ratio":1.778,"animated":true},
  {"id":"S2-134","group":"Material in movement","title":"Orbital engraving","src":"space","pal":"lagoon","layout":"frame","pixel":20,"fine":6,"texture":"paper","mode":"layered","blur":1.6,"blurMix":0.35,"textureAmount":0.88,"unmasked":true,"video":"media/labs/space.mp4","wash":0.18,"signal":"contour","signalAlpha":0.55,"native":0.57,"flow":"wave","square":true,"animated":true},
  {"id":"S2-135","group":"Material in movement","title":"Robot / woven aperture","src":"robot","pal":"sherbet","layout":"spot","pixel":48,"fine":7,"texture":"weave","mode":"layered","blur":1.6,"blurMix":0.35,"textureAmount":0.88,"unmasked":true,"video":"media/case/robot2.mp4","wash":0.3,"pxY":12,"signal":"weft","signalAlpha":0.4,"native":0.35,"flow":"scan","zoom":1.22,"cy":0.41,"animated":true},
- {"id":"S2-136","group":"Material in movement","title":"Quiet transmission / triple exposure","src":"human","pal":"celadon","layout":"triptych","pixel":42,"fine":7,"texture":"vellum","mode":"layered","blur":1.6,"blurMix":0.35,"textureAmount":0.88,"unmasked":true,"video":"media/hands.mp4","wash":0.32,"native":0.49,"ghost":0.19,"glow":0.25,"flow":"wave","ratio":1.778,"animated":true}
+ {"id":"S2-136","group":"Material in movement","title":"Quiet transmission / triple exposure","src":"human","pal":"celadon","layout":"triptych","pixel":42,"fine":7,"texture":"vellum","mode":"layered","blur":1.6,"blurMix":0.35,"textureAmount":0.88,"unmasked":true,"video":"media/hands.mp4","wash":0.32,"native":0.49,"ghost":0.19,"glow":0.25,"flow":"wave","ratio":1.778,"animated":true},
+ // Round five — whole-frame materials with calibrated, source-specific grades.
+ {"id":"S2-137","mode":"uniform","blur":5.8,"gamma":0.92,"group":"S2-26 / motion tests","title":"Woven porcelain — motion match","src":"robot","video":"media/case/robot2.mp4","pal":"petal","shape":"tile","pixel":26,"texture":"weave","textureAmount":0.84,"native":0.17,"zoom":1.26,"cx":0.52,"cy":0.42,"square":true,"match26":true,"animated":true},
+ {"id":"S2-138","mode":"uniform","blur":2.2,"gamma":0.92,"group":"S2-26 / motion tests","title":"Woven porcelain — cleaner colour separation","src":"robot","video":"media/case/robot2.mp4","pal":"ceramic","shape":"tile","pixel":26,"texture":"weave","textureAmount":0.62,"native":0.1,"zoom":1.26,"cx":0.52,"cy":0.42,"square":true,"low":0.065,"high":0.82,"animated":true},
+ {"id":"S2-139","mode":"uniform","blur":1.1,"gamma":0.84,"group":"S2-26 / motion tests","title":"Porcelain — fine uncoated raster","src":"robot","video":"media/case/robot2.mp4","pal":"bluehour","shape":"tile","pixel":13,"texture":"paper","textureAmount":0.45,"native":0.2,"zoom":1.26,"cx":0.52,"cy":0.42,"square":true,"low":0.07,"high":0.81,"animated":true},
+ {"id":"S2-140","mode":"uniform","blur":1,"gamma":0.8,"group":"Consistent full-frame raster","title":"Radiograph in peach and iris","src":"scan","pal":"peachsky","shape":"tile","pixel":24,"native":0.03,"zoom":1.08,"cx":0.61,"low":0.045,"high":0.93},
+ {"id":"S2-141","mode":"uniform","blur":0.8,"gamma":0.92,"group":"Consistent full-frame raster","title":"Solar glass / sage and steel","src":"solar","pal":"tea","shape":"brick","pixel":34,"py":13,"texture":"linen","textureAmount":0.62,"native":0.27,"ratio":1.7777777777777777,"low":0.055,"high":0.88},
+ {"id":"S2-142","mode":"uniform","blur":2,"gamma":0.92,"group":"Consistent full-frame raster","title":"City in rose and copper","src":"nyc","pal":"ember","shape":"tile","pixel":45,"texture":"film","textureAmount":0.62,"native":0.27,"ratio":1.25,"low":0.065,"high":0.85},
+ {"id":"S2-143","mode":"uniform","blur":1.3,"gamma":1.1,"group":"Consistent full-frame raster","title":"Wind in blue and butter","src":"wind","video":"media/case/wind.mp4","pal":"peachsky","shape":"tile","pixel":16,"native":0.3,"ratio":1.7777777777777777,"low":0.1,"high":0.93,"animated":true},
+ {"id":"S2-144","mode":"uniform","blur":0.55,"gamma":0.88,"group":"Consistent full-frame raster","title":"Road in warm silver","src":"car","pal":"sandstone","shape":"tile","pixel":8,"texture":"vellum","textureAmount":0.5,"native":0.38,"ratio":1.7777777777777777,"low":0.03,"high":0.9},
+ {"id":"S2-145","mode":"uniform","blur":1.1,"gamma":0.92,"group":"Circles and coded pixels","title":"Robot / porcelain discs","src":"robot","pal":"ceramic","shape":"disc","pixel":26,"bg":"#dee1e0","disc":0.84,"native":0.15,"zoom":1.27,"cy":0.42,"square":true,"low":0.06,"high":0.86},
+ {"id":"S2-146","mode":"uniform","blur":1.1,"gamma":1.05,"group":"Circles and coded pixels","title":"Wind / colour screen","src":"wind","video":"media/case/wind.mp4","pal":"tea","shape":"disc","pixel":18,"bg":"#f0e8d5","disc":0.86,"native":0.28,"ratio":1.7777777777777777,"low":0.07,"high":0.94,"animated":true},
+ {"id":"S2-147","mode":"uniform","blur":1.1,"gamma":0.84,"group":"Circles and coded pixels","title":"Radiographic ink dots","src":"scan","pal":"indigo","shape":"halftone","pixel":17,"bg":"#ede4d4","ink":"#676a9c","texture":"paper","textureAmount":0.65,"native":0,"zoom":1.1,"cx":0.62,"low":0.015,"high":0.94},
+ {"id":"S2-148","mode":"uniform","blur":1.1,"gamma":0.92,"group":"Circles and coded pixels","title":"Gesture / tiny circular mosaic","src":"human","video":"media/hands.mp4","pal":"poppy","shape":"disc","pixel":14,"bg":"#e6d8dc","disc":0.86,"native":0.17,"ratio":1.25,"low":0.06,"high":0.86,"animated":true},
+ {"id":"S2-149","mode":"uniform","blur":1.1,"gamma":0.92,"group":"Circles and coded pixels","title":"Porcelain / binary cells","src":"robot","video":"media/case/robot2.mp4","pal":"bluehour","shape":"code","pixel":22,"native":0.12,"zoom":1.24,"cy":0.42,"square":true,"low":0.06,"high":0.87,"codeAlpha":0.8,"animated":true},
+ {"id":"S2-150","mode":"uniform","blur":1.1,"gamma":0.92,"group":"Circles and coded pixels","title":"Anatomy / translucent code cells","src":"scan","pal":"peachsky","shape":"code","pixel":18,"native":0.06,"zoom":1.13,"cx":0.63,"codeAlpha":0.64,"texture":"paper","textureAmount":0.38,"low":0.04,"high":0.89},
+ {"id":"S2-151","mode":"uniform","blur":1.1,"gamma":0.92,"group":"Signal and surface","title":"Road / optical sample points","src":"car","pal":"ice","shape":"tile","pixel":11,"native":0.4,"labels":true,"low":0.035,"high":0.91,"ratio":1.7777777777777777},
+ {"id":"S2-152","mode":"uniform","blur":1.1,"gamma":0.92,"group":"Signal and surface","title":"Robot / live optical samples","src":"robot","video":"media/case/robot2.mp4","pal":"silver","shape":"tile","pixel":14,"native":0.3,"zoom":1.1,"labels":true,"low":0.06,"high":0.86,"ratio":1.25,"animated":true},
+ {"id":"S2-153","mode":"uniform","blur":1.1,"gamma":0.92,"group":"Signal and surface","title":"Neural light / horizontal glass cells","src":"eeg","pal":"bluehour","shape":"brick","pixel":22,"py":7,"native":0.22,"texture":"weave","textureAmount":0.48,"square":true,"low":0.02,"high":0.91},
+ {"id":"S2-154","mode":"uniform","blur":1.1,"gamma":0.92,"group":"Signal and surface","title":"Orbital image / printed stipple","src":"space","video":"media/labs/space.mp4","pal":"indigo","shape":"halftone","pixel":14,"bg":"#303a55","ink":"#f1e0ce","positive":true,"texture":"film","textureAmount":0.65,"native":0.24,"ratio":1.7777777777777777,"low":0.02,"high":0.87,"animated":true},
+ {"id":"S2-155","mode":"uniform","blur":1.1,"gamma":0.92,"group":"Signal and surface","title":"Gesture / engraved pigment","src":"human","video":"media/hands.mp4","pal":"ember","shape":"engrave","pixel":17,"native":0.24,"texture":"stone","textureAmount":0.66,"ink":"#f5ded0","low":0.05,"high":0.9,"ratio":1.25,"animated":true},
+ {"id":"S2-156","mode":"uniform","blur":1.1,"gamma":0.92,"group":"Signal and surface","title":"Solar / embossed glass tiles","src":"solar","pal":"ice","shape":"relief","pixel":28,"native":0.25,"texture":null,"ratio":1.7777777777777777,"low":0.05,"high":0.93}
 ];
 function sample(data,arr,x,y,W,H){const ix=clamp(Math.round(x/W*(data.bw-1)),0,data.bw-1),iy=clamp(Math.round(y/H*(data.bh-1)),0,data.bh-1);return arr[iy*data.bw+ix]}
 function drawBase(c,W,H,data){c.globalAlpha=1;c.imageSmoothingEnabled=true;c.drawImage(data.base,0,0,W,H)}
@@ -357,6 +417,7 @@ function mediaFor(path){
  const v=document.createElement('video');v.src=path;v.muted=true;v.defaultMuted=true;v.loop=true;v.playsInline=true;v.preload='metadata';v.addEventListener('error',()=>{for(const b of bindings)if(b.o.video===path){const cap=b.cv.parentElement?.querySelector('.motion');if(cap)cap.textContent='Video unavailable'}});videoPool.set(path,v);return v;
 }
 function makeVideoBase(binding,v){
+ if(binding.o.mode==='uniform')return uniformVideo(binding,v);
  const o=binding.o,W=binding.w,H=binding.h,bh=o.mode==='layered'?240:180,bw=Math.round(bh*W/H);
  let q=binding.live;if(!q){
   const raw=surface(bw,bh),base=surface(bw,bh);
@@ -372,6 +433,15 @@ function makeVideoBase(binding,v){
   q.tone[i]=l;q.strength[i]=ease(.17,.82,k);
  }q.bc.putImageData(out,0,0);q.lastTime=v.currentTime;return q;
 }
+
+function uniformVideo(binding,v){
+ const o=binding.o,bh=270,bw=Math.round(bh*binding.w/binding.h);
+ let q=binding.live;if(!q)q=binding.live=uniformData(bw,bh);
+ if(v.readyState<2||!v.videoWidth||v.currentTime===q.lastTime)return q.lastTime<0?null:q;
+ const scale=Math.max(bw/v.videoWidth,bh/v.videoHeight)*(o.zoom||1),sw=bw/scale,sh=bh/scale,sx=clamp((o.cx||.5)*v.videoWidth-sw/2,0,v.videoWidth-sw),sy=clamp((o.cy||.5)*v.videoHeight-sh/2,0,v.videoHeight-sh);
+ q.rawCtx.drawImage(v,sx,sy,sw,sh,0,0,bw,bh);uniformGrade(q,o);q.lastTime=v.currentTime;return q;
+}
+
 function frameBinding(binding,canvas,t){
  if(!binding.base)binding.base=paintBase(binding.o,binding.w,binding.h);
  if(binding.o.video){const v=mediaFor(binding.o.video),data=makeVideoBase(binding,v);render(canvas,binding.o,data||binding.base,t)}
@@ -519,6 +589,62 @@ function imagePlate(c,W,H,data,o,t){
  }
 }
 
+
+function uniformRaster(c,W,H,data,o){
+ const P=o.pixel,PH=o.py||P,cols=Math.max(1,Math.round(W/P)),rows=Math.max(1,Math.round(H/PH)),p=W/cols,ph=H/rows;
+ const low=surface(cols,rows),lc=ctx(low);lc.imageSmoothingEnabled=true;lc.imageSmoothingQuality='high';lc.drawImage(data.base,0,0,cols,rows);
+ const colors=lc.getImageData(0,0,cols,rows).data,shape=o.shape||'tile';
+ // Filled cells and marks use the same registered grid for the entire frame.
+ // Height-relative pitch is unchanged for square, 5:4, 4:3 and 16:9 outputs.
+ if(shape==='tile'||shape==='code'||shape==='relief'||shape==='engrave'){
+  c.imageSmoothingEnabled=false;c.drawImage(low,0,0,W,H);c.imageSmoothingEnabled=true;
+  if(shape==='tile')return;
+ }else if(shape==='brick'){
+  const pix=ctx(data.base).getImageData(0,0,data.bw,data.bh).data;
+  for(let y=0;y<rows;y++)for(let x=-1;x<cols;x++){
+   const xx=(x+(y%2)*.5)*p,yy=y*ph,u=clamp((xx+p*.5)/W),v=(yy+ph*.5)/H,j=(Math.round(u*(data.bw-1))+Math.round(v*(data.bh-1))*data.bw)*4;
+   c.fillStyle='rgb('+pix[j]+','+pix[j+1]+','+pix[j+2]+')';c.fillRect(xx,yy,p+.3,ph+.3)
+  }return;
+ }else{
+  c.fillStyle=o.bg||'#e9e7df';c.fillRect(0,0,W,H);
+ }
+ const glyphs=['.','/','+','1','0','2','8','@'];c.textAlign='center';c.textBaseline='middle';c.font='500 '+Math.max(8,Math.floor(ph*.83))+'px ui-monospace,Menlo,monospace';c.lineCap='round';
+ for(let y=0,i=0;y<rows;y++)for(let x=0;x<cols;x++,i++){
+  const xx=x*p,yy=y*ph,cx=xx+p*.5,cy=yy+ph*.5,j=i*4,l=sample(data,data.tone,cx,cy,W,H),size=Math.min(p,ph);
+  const color='rgb('+colors[j]+','+colors[j+1]+','+colors[j+2]+')';
+  if(shape==='disc'){
+   c.fillStyle=color;c.beginPath();c.arc(cx,cy,size*(o.disc??.84)*.5,0,TAU);c.fill()
+  }else if(shape==='halftone'){
+   const q=o.positive?l:1-l;c.fillStyle=o.ink||color;
+   c.globalAlpha=.35+.65*q;c.beginPath();c.arc(cx,cy,size*(.055+.405*Math.pow(q,.75)),0,TAU);c.fill()
+  }else if(shape==='code'){
+   c.fillStyle=l>.58?'#4f5069':'#fff1de';c.globalAlpha=(o.codeAlpha??.70)*(.55+.45*Math.abs(l-.5)*2);
+   const index=clamp(Math.floor(l*glyphs.length),0,glyphs.length-1);c.fillText(glyphs[index],cx,cy+ph*.025)
+  }else if(shape==='engrave'){
+   c.strokeStyle=o.ink||'#fff1db';c.globalAlpha=.16+.46*l;c.lineWidth=Math.max(.65,p*.067);
+   c.beginPath();c.moveTo(xx+p*.15,yy+ph*.77);c.lineTo(xx+p*.85,yy+ph*.23);c.stroke()
+  }else if(shape==='relief'){
+   // A subtle two-edge embossing on every tile, with no selective effect.
+   c.lineWidth=Math.max(.65,p*.047);c.globalAlpha=.13;c.strokeStyle='#fff8e7';c.beginPath();c.moveTo(xx+p,yy+.6);c.lineTo(xx+.6,yy+.6);c.lineTo(xx+.6,yy+ph);c.stroke();
+   c.globalAlpha=.16;c.strokeStyle='#526e7a';c.beginPath();c.moveTo(xx+.5,yy+ph-.6);c.lineTo(xx+p-.7,yy+ph-.6);c.lineTo(xx+p-.7,yy+.5);c.stroke()
+  }
+ }c.globalAlpha=1;c.lineCap='butt';
+}
+function opticalLabels(c,W,H,data,o){
+ // These are actual normalized tone readings at fixed image-space sample points,
+ // not object tracking, confidence scores or clinical/diagnostic annotations.
+ const points=o.src==='car'?[[.24,.47,-1],[.65,.54,1],[.79,.28,1]]:[[.53,.24,1],[.42,.54,-1],[.64,.76,1]],size=24;
+ c.save();c.font='500 '+size+'px ui-monospace,Menlo,monospace';c.textAlign='left';c.textBaseline='middle';c.lineWidth=1.5;
+ for(let i=0;i<points.length;i++){
+  const [u,v,dir]=points[i],x=u*W,y=v*H,t=sample(data,data.tone,x,y,W,H);
+  const str='TONE '+t.toFixed(2),w=c.measureText(str).width+26,h=41;
+  const labelX=clamp(x+dir*60-(dir<0?w:0),20,W-w-20),yy=clamp(y-46,12,H-h-12);
+  c.strokeStyle='#f7f2e6';c.beginPath();c.moveTo(x,y);c.lineTo(x+dir*32,y);c.lineTo(dir>0?labelX:labelX+w,yy+h/2);c.stroke();
+  c.fillStyle='#f7f2e6';c.beginPath();c.arc(x,y,4.5,0,TAU);c.fill();
+  c.fillStyle='rgba(49,66,79,.85)';c.fillRect(labelX,yy,w,h);c.fillStyle='#f8f3e6';c.fillText(str,labelX+13,yy+h/2);
+ }c.restore()
+}
+
 function render(canvas,study,data,t){
  const c=canvas.getContext('2d'),W=sizeOf(study).w,H=1080;c.setTransform(canvas.width/W,0,0,canvas.height/H,0,0);drawBase(c,W,H,data);
  switch(study.mode){
@@ -533,8 +659,9 @@ function render(canvas,study,data,t){
   case 'screened':screened(c,W,H,data,study);break;
   case 'optics':optics(c,W,H,data,study,t);break;
   case 'layered':imagePlate(c,W,H,data,study,t);break;
+  case 'uniform':uniformRaster(c,W,H,data,study);break;
  }
- applyTexture(c,W,H,study);
+ applyTexture(c,W,H,study);if(study.labels)opticalLabels(c,W,H,data,study);
 }
 const gallery=document.querySelector('#gallery'),modal=document.querySelector('#viewer'),detailCanvas=document.querySelector('#detail'),bindings=[];
 let active=null,playing=!matchMedia('(prefers-reduced-motion: reduce)').matches,elapsed=0,last=0,lastPaint=-1;
@@ -542,11 +669,11 @@ function open(binding){active=binding;detailCanvas.width=binding.w;detailCanvas.
 async function build(){
  gallery.replaceChildren();
  for(const group of [...new Set(studies.map(o=>o.group))]){
-  const list=studies.filter(o=>o.group===group),section=document.createElement('section');section.className='group';if(group==='Pixels and characters')section.id='round-two';if(group==='Luminous colour fields')section.id='round-three';if(group==='Woven photography')section.id='round-four';
+  const list=studies.filter(o=>o.group===group),section=document.createElement('section');section.className='group';if(group==='Pixels and characters')section.id='round-two';if(group==='Luminous colour fields')section.id='round-three';if(group==='Woven photography')section.id='round-four';if(group==='S2-26 / motion tests')section.id='round-five';
   section.innerHTML='<div class="section-head"><h2>'+group+'</h2><span>'+list.length+' studies</span></div><div class="grid"></div>';gallery.appendChild(section);const grid=section.querySelector('.grid');
   for(const o of list){
    const {w,h}=sizeOf(o),fig=document.createElement('figure');fig.dataset.id=o.id;fig.dataset.square=String(!!o.square);
-   const res=(o.mode==='optics'||o.mode==='layered')?.5:2/3,cv=surface(Math.round(w*res),Math.round(h*res));cv.style.aspectRatio=w+'/'+h;cv.tabIndex=0;cv.setAttribute('role','button');cv.setAttribute('aria-label','Open '+o.id+' '+o.title);fig.appendChild(cv);
+   const res=(o.mode==='optics'||o.mode==='layered'||o.mode==='uniform')?.5:2/3,cv=surface(Math.round(w*res),Math.round(h*res));cv.style.aspectRatio=w+'/'+h;cv.tabIndex=0;cv.setAttribute('role','button');cv.setAttribute('aria-label','Open '+o.id+' '+o.title);fig.appendChild(cv);
    const cap=document.createElement('figcaption');cap.innerHTML='<span><span class="id">'+o.id+'</span>'+o.title+'</span><span class="motion">'+(o.video?'Video loop':o.animated?'Motion · 8s':'Still')+'</span>';fig.appendChild(cap);grid.appendChild(fig);
    const binding={o,w,h,cv,base:null,vis:false,painted:false};bindings.push(binding);
    // Render when approached and retain only previews for stills. Detail is rendered again at native size.
