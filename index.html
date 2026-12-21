@@ -26,8 +26,8 @@ section{position:relative;z-index:3;background:transparent;padding:0}
 section figure{margin:0;width:100%}
 #clients{max-width:1288px;margin:0 auto;padding:72px clamp(16px,4vw,0px) 0}
 #clients h2{margin:0 0 36px;font-weight:400;font-size:clamp(26px,3vw,36px);line-height:1.1;letter-spacing:-.002em;text-align:center}
-#clients ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid #262626;border-left:1px solid #262626}
-#clients li{display:grid;place-items:center;height:120px;border-right:1px solid #262626;border-bottom:1px solid #262626;font-size:clamp(20px,2.2vw,28px);color:#9a9a9a;letter-spacing:.008em;transition:color .2s}
+#clients ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid #3a3a3a;border-left:1px solid #3a3a3a}
+#clients li{display:grid;place-items:center;height:120px;border-right:1px solid #3a3a3a;border-bottom:1px solid #3a3a3a;font-size:clamp(20px,2.2vw,28px);color:#9a9a9a;letter-spacing:.008em;transition:color .2s}
 #clients li:hover{color:#F5F5F5}
 #clients li img{display:block;width:auto;max-width:none;filter:brightness(0) invert(1);opacity:.55;transition:opacity .2s}
 #clients li:hover img{opacity:1}
@@ -39,7 +39,7 @@ section figure{margin:0;width:100%}
 .stx .strip{display:flex;flex-direction:column;transition:transform var(--d,.9s) cubic-bezier(.25,.8,.25,1)}
 .stx .strip span{height:1em;line-height:1em;text-align:center}
 .stx ol{list-style:none;margin:0;padding:0;display:grid;align-content:start}
-.stx button{all:unset;box-sizing:border-box;display:grid;grid-template-columns:110px minmax(0,1fr);gap:12px;align-items:baseline;width:100%;padding:12px 0;border-bottom:1px solid #262626;cursor:pointer;color:#6a6a6a;transition:color .2s;position:relative}
+.stx button{all:unset;box-sizing:border-box;display:grid;grid-template-columns:110px minmax(0,1fr);gap:12px;align-items:baseline;width:100%;padding:12px 0;border-bottom:1px solid #3a3a3a;cursor:pointer;color:#6a6a6a;transition:color .2s;position:relative}
 .stx button:focus-visible{outline:2px solid #D7FC4F;outline-offset:2px}
 .stx button b{font:700 26px/1 "PP NeueBit",monospace;letter-spacing:.02em}
 .stx button span{font-size:15px;line-height:1.35}
@@ -50,7 +50,7 @@ section figure{margin:0;width:100%}
 #bench{max-width:1288px;margin:0 auto;padding:160px clamp(16px,4vw,0px) 0}
 #bench h2{margin:0 0 44px;font-weight:400;font-size:clamp(28px,3.4vw,44px);line-height:1.04;letter-spacing:-.007em;max-width:18ch}
 #bench .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-#bench .card{display:flex;flex-direction:column;min-height:420px;padding:32px;background:#0c0c0c;border:1px solid #242424;transition:border-color .3s}
+#bench .card{display:flex;flex-direction:column;min-height:420px;padding:32px;background:#0c0c0c;border:1px solid #3a3a3a;transition:border-color .3s}
 #bench .card:hover{border-color:#4a4a4a}
 #bench .ico{width:104px;height:78px;flex:none;overflow:visible}
 #bench .ico circle,#itest .ico circle{fill:var(--a);opacity:0;transition:fill .2s}
@@ -60,7 +60,7 @@ section figure{margin:0;width:100%}
 #itest h2{margin:0 0 8px;font:700 28px/1 "PP NeueBit",monospace;letter-spacing:.03em;color:#9a9a9a}
 #itest p.note{margin:0 0 28px;color:#6a6a6a;font-size:15px}
 #itest .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-#itest .tile{display:flex;flex-direction:column;justify-content:space-between;gap:28px;min-height:220px;padding:28px;background:#0c0c0c;border:1px solid #242424;outline:none}
+#itest .tile{display:flex;flex-direction:column;justify-content:space-between;gap:28px;min-height:220px;padding:28px;background:#0c0c0c;border:1px solid #3a3a3a;outline:none}
 #itest .tile:hover,#itest .tile:focus-visible{border-color:#4a4a4a}
 #itest .tile:hover .ico circle,#itest .tile:focus-visible .ico circle{fill:var(--b)}
 #itest .ico{width:130px;height:78px;flex:none;overflow:visible}
@@ -138,7 +138,7 @@ h1{position:fixed;left:50%;top:47%;transform:translate(-50%,-50%);width:min(1100
 .sC .inner{position:relative;z-index:1;max-width:1288px;height:100%;margin:0 auto;padding:40px clamp(16px,4vw,0px) 8px;display:flex;flex-direction:column}
 .sC .tag{color:#9a9a9a}
 .sC .odo{margin-top:auto;height:180px;width:60%}
-.sC.top ol.h button{border-bottom:0;border-top:1px solid #262626;padding:18px 0 16px}
+.sC.top ol.h button{border-bottom:0;border-top:1px solid #3a3a3a;padding:18px 0 16px}
 .sC.top ol.h button i{top:-1px;bottom:auto}
 .sC ol.h button{color:#bdbdbd}
 .sC ol.h button[aria-pressed=true]{color:#F5F5F5}
@@ -150,7 +150,7 @@ h1{position:fixed;left:50%;top:47%;transform:translate(-50%,-50%);width:min(1100
 .sC .lab{color:#F5F5F5}
 .stx ol.seg{counter-reset:s;gap:0 16px;margin-top:20px}
 .stx ol.seg li{counter-increment:s}
-.stx ol.seg button{border-bottom:0;border-top:1px solid #2e2e2e;padding:12px 0 6px;color:#6a6a6a}
+.stx ol.seg button{border-bottom:0;border-top:1px solid #3a3a3a;padding:12px 0 6px;color:#6a6a6a}
 .stx ol.seg button i{top:-1px;bottom:auto;height:2px}
 .stx ol.seg button::before{content:"0" counter(s);font:700 18px/1 "PP NeueBit",monospace;letter-spacing:.04em}
 .stx ol.seg button[aria-pressed=true]{color:#F5F5F5}
@@ -180,7 +180,7 @@ h1{position:fixed;left:50%;top:47%;transform:translate(-50%,-50%);width:min(1100
 
 /* ---------- pillars: simple centred statements under the hero ---------- */
 #pillars{max-width:1288px;margin:0 auto;padding:120px clamp(16px,4vw,0px) 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-#pillars .pill{display:flex;flex-direction:column;align-items:flex-start;padding:32px;background:#0c0c0c;border:1px solid #242424;transition:border-color .3s}
+#pillars .pill{display:flex;flex-direction:column;align-items:flex-start;padding:32px;background:#0c0c0c;border:1px solid #3a3a3a;transition:border-color .3s}
 #pillars .pill:hover{border-color:#4a4a4a}
 #pillars .eye{display:inline-flex;align-items:center;gap:10px;margin:0 0 24px;font:700 20px/1 "PP NeueBit",monospace;letter-spacing:.08em;color:#9a9a9a}
 #pillars .eye i{width:10px;height:10px;border-radius:50%;background:var(--dot,#9a9a9a)}
@@ -217,7 +217,7 @@ h1{position:fixed;left:50%;top:47%;transform:translate(-50%,-50%);width:min(1100
 @media(max-width:480px){nav .login,nav .cta{padding:0 12px}}
 
 /* ---------- footer ---------- */
-#foot{margin-top:0;border-top:1px solid #1e1e1e;overflow:hidden}
+#foot{margin-top:0;border-top:1px solid #3a3a3a;overflow:hidden}
 #foot .fwrap{max-width:1288px;margin:0 auto;padding:72px 16px 0}
 #foot .ftop{display:grid;grid-template-columns:140px minmax(0,1fr);gap:24px}
 #foot .flogo{font:700 46px/1 "PP NeueBit",monospace;letter-spacing:.05em;color:#F5F5F5;align-self:start;margin-top:-4px}
@@ -238,7 +238,7 @@ h1{position:fixed;left:50%;top:47%;transform:translate(-50%,-50%);width:min(1100
 #foot .legal{margin:0;text-align:right;font-size:12px;line-height:1.7;font-weight:400;letter-spacing:.03em;color:#6a6a6a}
 #foot .legal a{color:#9a9a9a;text-decoration:underline;text-underline-offset:2px}
 #foot .legal a:hover{color:#F5F5F5}
-#foot .fmark{--pad:clamp(16px,3vw,44px);margin-top:72px;padding:var(--pad);border-top:1px solid #1e1e1e}   /* the same space on every side of the logo */
+#foot .fmark{--pad:clamp(16px,3vw,44px);margin-top:72px;padding:var(--pad);border-top:1px solid #3a3a3a}   /* the same space on every side of the logo */
 #foot .fmark canvas{display:block;width:100%}
 #foot .mpick{display:flex;align-items:center;gap:4px;font:700 16px/1 "PP NeueBit",monospace;letter-spacing:.08em;color:#6a6a6a}
 #foot .mpick span{margin-right:6px}
@@ -266,7 +266,7 @@ h1{position:fixed;left:50%;top:47%;transform:translate(-50%,-50%);width:min(1100
 .lock em{font-style:normal;font-size:28px;letter-spacing:.008em}
 /* A */
 .bento{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-.bento .card{display:flex;flex-direction:column;padding:16px 16px 20px;background:#0c0c0c;border:1px solid #242424;transition:border-color .3s}
+.bento .card{display:flex;flex-direction:column;padding:16px 16px 20px;background:#0c0c0c;border:1px solid #3a3a3a;transition:border-color .3s}
 .bento .card:hover{border-color:#4a4a4a}
 .bento .card .med{aspect-ratio:4/3}
 .bento .c-labs,.bento .c-ms{grid-column:span 2}
@@ -276,13 +276,13 @@ h1{position:fixed;left:50%;top:47%;transform:translate(-50%,-50%);width:min(1100
 .bento .c-labs h3,.bento .c-mayo h3,.bento .c-ms h3{font-size:24px;line-height:1.2}
 .bento .c-ms h3{font-size:20px}
 /* B */
-.news{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);border:1px solid #242424}
-.news .feat{display:flex;flex-direction:column;border-right:1px solid #242424}
+.news{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);border:1px solid #3a3a3a}
+.news .feat{display:flex;flex-direction:column;border-right:1px solid #3a3a3a}
 .news .feat .med{flex:1;min-height:420px}
 .news .ftxt{padding:4px 24px 24px}
 .news .feat h3{font-size:28px;line-height:1.15;max-width:22ch}
 .news .list{display:flex;flex-direction:column}
-.news .row{flex:1;display:flex;flex-direction:column;padding:8px 24px 20px;border-bottom:1px solid #242424;transition:background .3s}
+.news .row{flex:1;display:flex;flex-direction:column;padding:8px 24px 20px;border-bottom:1px solid #3a3a3a;transition:background .3s}
 .news .row:last-child{border-bottom:0}
 .news .row:hover{background:#101010}
 .news .feat{transition:background .3s}
@@ -292,7 +292,7 @@ h1{position:fixed;left:50%;top:47%;transform:translate(-50%,-50%);width:min(1100
 .news .meta i{font-size:18px;color:#F5F5F5;transition:transform .3s}
 .news .row:hover .meta i{transform:translateX(4px)}
 .rrow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
-.rrow .card{padding:16px 16px 20px;background:#0c0c0c;border:1px solid #242424}
+.rrow .card{padding:16px 16px 20px;background:#0c0c0c;border:1px solid #3a3a3a}
 .rrow .card .med{aspect-ratio:16/10}
 /* C */
 .lt-list{margin-top:80px!important}
@@ -301,8 +301,8 @@ h1{position:fixed;left:50%;top:47%;transform:translate(-50%,-50%);width:min(1100
 .ihead .more{position:relative;display:grid;place-items:center;height:36px;padding:0 16px;border:1.5px solid #F5F5F5;font-size:15px;color:#F5F5F5;overflow:hidden;white-space:nowrap}
 .ihead .more canvas{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated}
 .ihead .more span{position:relative}
-.index{border-top:1px solid #2a2a2a}
-.irow{display:grid;grid-template-columns:130px minmax(0,1fr) 150px 24px;align-items:center;gap:24px;padding:22px 0;border-bottom:1px solid #2a2a2a;transition:padding .3s}
+.index{border-top:1px solid #3a3a3a}
+.irow{display:grid;grid-template-columns:130px minmax(0,1fr) 150px 24px;align-items:center;gap:24px;padding:22px 0;border-bottom:1px solid #3a3a3a;transition:padding .3s}
 .irow .kick{margin:0}
 .irow h3{font-size:24px;line-height:1.2;color:#bdbdbd;transition:color .25s}
 .irow .meta{font:700 15px/1 "PP NeueBit",monospace;letter-spacing:.08em;text-transform:uppercase;color:#6a6a6a}
@@ -321,7 +321,7 @@ h1{position:fixed;left:50%;top:47%;transform:translate(-50%,-50%);width:min(1100
 .dtest figure{margin:0}
 .dtest .med{aspect-ratio:4/3}
 .dtest figcaption{margin-top:10px;font:700 16px/1 "PP NeueBit",monospace;letter-spacing:.08em;color:#9a9a9a}
-@media(max-width:900px){.bento{grid-template-columns:repeat(2,minmax(0,1fr))}.bento .c-mayo{grid-column:span 2;grid-row:auto}.news{grid-template-columns:minmax(0,1fr)}.news .feat{border-right:0;border-bottom:1px solid #242424}.news .feat .med{min-height:260px}.rrow,.dtest{grid-template-columns:repeat(2,minmax(0,1fr))}.irow{grid-template-columns:minmax(0,1fr) auto;gap:8px 16px}.irow .kick{grid-column:1/-1}.irow>i{display:none}.lock b{font-size:28px}.lock em{font-size:20px}}
+@media(max-width:900px){.bento{grid-template-columns:repeat(2,minmax(0,1fr))}.bento .c-mayo{grid-column:span 2;grid-row:auto}.news{grid-template-columns:minmax(0,1fr)}.news .feat{border-right:0;border-bottom:1px solid #3a3a3a}.news .feat .med{min-height:260px}.rrow,.dtest{grid-template-columns:repeat(2,minmax(0,1fr))}.irow{grid-template-columns:minmax(0,1fr) auto;gap:8px 16px}.irow .kick{grid-column:1/-1}.irow>i{display:none}.lock b{font-size:28px}.lock em{font-size:20px}}
 </style>
 <canvas id="c" aria-hidden="true"></canvas>
 <nav aria-label="Main">
