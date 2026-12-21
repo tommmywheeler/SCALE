@@ -14,7 +14,7 @@ dialog{border:0;background:#f4f2ee;color:#222;padding:14px;width:min(96vw,1200px
 @media(max-width:760px){header{align-items:flex-start;flex-direction:column;gap:12px;padding:24px 16px}nav{gap:15px}main{padding:36px 16px 80px}.heading{flex-wrap:wrap;margin-bottom:42px}.grid{grid-template-columns:1fr;gap:24px}.group{margin-bottom:44px}.dialogbar{flex-wrap:wrap}.section-head{margin-bottom:16px}}
 </style></head><body>
 <header><a class="wordmark" href="index.html">SCALE</a><nav><a href="index.html">Home</a><a href="labs.html">Labs</a><a href="case.html">Brand visuals</a><a href="case.html?view=chosen-social">Chosen Social</a><a href="case.html?view=case-study">Case Study</a><a href="scale2.html" aria-current="page">Scale 2</a><a href="footer.html">Footer</a><a href="lottie.html">Lottie</a><a href="json.html">JSON files</a><a href="case-archive.html">Archive</a></nav></header>
-<main><div class="heading"><div><h1>Scale 2.</h1><p>Image and material studies</p></div><div class="heading-actions"><a class="play" href="#round-seven">Latest 30 ↓</a><a class="play" href="#round-six">Round 6 ↓</a><a class="play" href="#round-five">Round 5 ↓</a><a class="play" href="#round-four">Round 4 ↓</a><a class="play" href="#round-three">Round 3 ↓</a><a class="play" href="#round-two">Round 2 ↓</a><button class="play" id="motion">Pause motion</button></div></div><div id="gallery"><p class="loading">Preparing image studies…</p></div></main>
+<main><div class="heading"><div><h1>Scale 2.</h1><p>Image and material studies</p></div><div class="heading-actions"><a class="play" href="#round-eight">Latest 30 ↓</a><a class="play" href="#round-seven">Round 7 ↓</a><a class="play" href="#round-six">Round 6 ↓</a><a class="play" href="#round-five">Round 5 ↓</a><a class="play" href="#round-four">Round 4 ↓</a><a class="play" href="#round-three">Round 3 ↓</a><a class="play" href="#round-two">Round 2 ↓</a><button class="play" id="motion">Pause motion</button></div></div><div id="gallery"><p class="loading">Preparing image studies…</p></div></main>
 <dialog id="viewer"><div class="dialogbar"><p id="detailTitle"></p><div class="actions"><button id="detailMotion" hidden>Pause</button><button id="download">Download PNG</button><button id="close">Close</button></div></div><canvas id="detail"></canvas></dialog>
 <script>
 'use strict';
@@ -35,6 +35,7 @@ Object.assign(palette,{"dawn":["#8583bb","#c8b5e2","#e6c7c6","#f29771","#fff0bb"
 Object.assign(palette,{"ceramic":["#566e8a","#7893ab","#aaa8c2","#e0b8b9","#fae2c1"],"bluehour":["#415a72","#7794ae","#a5bcca","#d6c2c4","#f2e2d3"],"peachsky":["#6d84af","#a2b0ce","#d0b2c7","#e6a289","#ffe4b4"],"tea":["#4c6a69","#78998b","#afc2ac","#d8c8ac","#f2e5cc"],"ember":["#635366","#9c7c91","#d4a0ac","#eab28f","#ffebcc"],"silver":["#586b7e","#8ba5b1","#c0cdd0","#d8d7d5","#f3eadb"],"indigo":["#364d73","#647fa3","#a6a8cf","#d4b3d3","#f4e3cb"],"sandstone":["#6c7274","#9fa6a9","#c9bbae","#e2c6a9","#f8ebd8"],"ice":["#3f687b","#7aa6b8","#a1c5cb","#c8d9d4","#f5ebce"],"poppy":["#766e9f","#b5a3cc","#e0adbf","#e78b72","#ffdc9f"]});
 Object.assign(palette,{"glacier":["#405675","#6d90b0","#a9c5d4","#d4dce0","#f6eedb"],"petal2":["#6b6994","#9a95c0","#d2b0c8","#f0aa9a","#ffe3b5"],"vermilion":["#586994","#9c99c7","#d4a8bf","#ef997a","#ffdfab"],"mintink":["#415f64","#72999b","#b4c9bd","#d1d8b4","#f4ebc9"],"oatfield":["#666c75","#a0a0a6","#c6c0bb","#e1c8ae","#f7ead5"],"orchid":["#55486f","#8e80ad","#c2aed4","#e9bcc8","#f8e1ca"],"evening":["#33465f","#60799f","#a4a8d2","#d9b5c5","#f2daba"],"peachmint":["#64858e","#8db1b0","#bed0bb","#efb39a","#ffe4bf"],"roseink":["#594d70","#927a9c","#cf9fb9","#edb6ad","#fff0c8"],"aurora":["#455e83","#718bb2","#a4bacc","#d3c7ae","#ffdeb0"],"sageblue":["#526b80","#829eaf","#afc0bb","#c9d0b0","#efe8cb"],"silverblue":["#53647b","#8e9db3","#b9c4d1","#d7d7d6","#f4ece0"]});
 Object.assign(palette,{"oxide":["#3f686e","#729397","#bdab95","#cd8068","#f5d2a2"],"prussian":["#233d59","#496988","#8da8c4","#c3d2d6","#f6ebcc"],"chartreuse":["#495a43","#788858","#a4b47c","#d0cf8d","#f6efd5"],"mulberry":["#483b5d","#79638b","#b195aa","#dda9a2","#f8d5b4"],"ultramarine":["#464b83","#6a77b0","#a3abc9","#d8b3c3","#ffe2a9"],"coralreef":["#546d86","#83a4ac","#c5b8a9","#e18e79","#ffdfaa"],"clay":["#685359","#9e796f","#bd9c84","#e1c6a4","#f4e6d1"],"forest":["#294c4b","#527978","#8ba9a0","#c6c8ae","#efdfb8"],"ochre":["#4d526d","#828291","#beaa8a","#deaf59","#f4e4b9"],"porcelain2":["#58536d","#9290b0","#c6c4d3","#e4c9c0","#fff1db"],"aubergine":["#40334c","#785b79","#b58d9d","#e3b4b1","#fae5cf"],"smoke":["#41464a","#777d80","#afaaa1","#d4c6ad","#f4ecdd"],"marine":["#294c70","#5a82a3","#90b6c5","#cee1dc","#f7efd3"],"wine":["#4c435d","#806e8b","#c49ba7","#e4b6a2","#ffe7bb"]});
+Object.assign(palette,{"cobaltice":["#344c85","#687eb4","#a2b8d4","#cfcbdb","#fff1c8"],"warmjade":["#345959","#6e9c95","#b4c7a8","#d9b58d","#ffe6bd"],"cinnamon":["#4b4c63","#897486","#bf9899","#e3a47d","#ffe4b7"],"jadeink":["#25484b","#537a72","#96b199","#cbc5a3","#f3e5c5"],"ultraplume":["#3c3965","#7770a8","#bba8d3","#e8b8bd","#ffe3ac"],"pearlgray":["#485363","#8492a1","#b7bec7","#d7d0c5","#fff0db"],"midnightrose":["#2f3e58","#5f697f","#a58ba8","#dfaaae","#fbe0c3"],"violetmint":["#514f79","#888bb3","#bfc5cb","#c2d6bb","#f4e9cd"],"goldenlake":["#344d66","#718ba1","#b3b7bb","#d3b27c","#ffe9af"],"tealcoral":["#305b6a","#63949a","#b4c7bf","#e4a99b","#ffe6bf"],"aubergine2":["#4c3859","#8e6389","#c79aaa","#e9b7a5","#f9e2bf"]});
 const lut=Object.fromEntries(Object.entries(palette).map(([k,v])=>[k,v.map(rgb)]));
 function ramp(p,x){const v=clamp(x)*4,i=Math.min(3,Math.floor(v));return lerp3(p[i],p[i+1],v-i)}
 function surface(w,h){const cv=document.createElement('canvas');cv.width=w;cv.height=h;return cv}
@@ -442,7 +443,38 @@ const studies=[
  {"id":"S2-213","group":"Live image data — compositions","title":"Orbital exposure spectrum","mode":"uniform","shape":"code","src":"space","video":"media/labs/space.mp4","low":0.015,"high":0.83,"pal":"prussian","pixel":20,"blur":1.1,"gamma":0.92,"native":0.11,"codeAlpha":0.73,"animated":true,"calibratedCode":true,"ratio":1.7777777777777777,"track":"edge","panel":"histogram","accent":"#f3e1b7","glyphSet":"signal","texture":"film","textureAmount":0.5},
  {"id":"S2-214","group":"Live image data — compositions","title":"Gesture / optical edge print","mode":"uniform","shape":"code","src":"human","video":"media/hands.mp4","low":0.06,"high":0.86,"pal":"oxide","pixel":17,"blur":1.1,"gamma":0.92,"native":0.11,"codeAlpha":0.73,"animated":true,"calibratedCode":true,"ratio":1.25,"track":"edge","panel":"histogram","accent":"#f9c897","texture":"chalk","textureAmount":0.69},
  {"id":"S2-215","group":"Live image data — compositions","title":"Machine motion / luminous grid","mode":"uniform","shape":"code","src":"robot","video":"media/case/robot.mp4","low":0.05,"high":0.86,"pal":"ultramarine","pixel":24,"blur":1.1,"gamma":0.92,"native":0.11,"codeAlpha":0.73,"animated":true,"calibratedCode":true,"ratio":1.7777777777777777,"track":"motion","panel":"motion","accent":"#eac2b0","texture":"silk","textureAmount":0.57,"cy":0.31},
- {"id":"S2-216","group":"Live image data — compositions","title":"Wind / tone distribution","mode":"uniform","shape":"code","src":"wind","video":"media/case/wind.mp4","low":0.1,"high":0.94,"pal":"smoke","pixel":16,"blur":1.1,"gamma":0.92,"native":0.11,"codeAlpha":0.73,"animated":true,"calibratedCode":true,"ratio":1.7777777777777777,"panel":"histogram","accent":"#f0d8aa","glyphSet":"binary","texture":"graphite","textureAmount":0.47}
+ {"id":"S2-216","group":"Live image data — compositions","title":"Wind / tone distribution","mode":"uniform","shape":"code","src":"wind","video":"media/case/wind.mp4","low":0.1,"high":0.94,"pal":"smoke","pixel":16,"blur":1.1,"gamma":0.92,"native":0.11,"codeAlpha":0.73,"animated":true,"calibratedCode":true,"ratio":1.7777777777777777,"panel":"histogram","accent":"#f0d8aa","glyphSet":"binary","texture":"graphite","textureAmount":0.47},
+ // Round eight — temporal analysis, edge energy, block-match displacement and pose plates.
+ {"id":"S2-217","group":"Memory of movement","title":"Blade afterimage / warm cyan","mode":"uniform","shape":"code","src":"wind","video":"media/case/wind.mp4","low":0.1,"high":0.94,"pal":"tealcoral","pixel":18,"dataEffect":"trail","blur":1.1,"gamma":0.92,"native":0.11,"codeAlpha":0.71,"animated":true,"calibratedCode":true,"ratio":1.7777777777777777,"accent":"#f7a58b","decay":0.95,"texture":"paper","textureAmount":0.53},
+ {"id":"S2-218","group":"Memory of movement","title":"Wind / two-sided motion residue","mode":"uniform","shape":"code","src":"wind","video":"media/case/wind.mp4","low":0.1,"high":0.94,"pal":"cobaltice","pixel":19,"dataEffect":"dual","blur":1.1,"gamma":0.92,"native":0.11,"codeAlpha":0.71,"animated":true,"calibratedCode":true,"ratio":1.7777777777777777,"accent":"#f5ca83","alt":"#7ae0df","decay":1.3,"glyphSet":"marks"},
+ {"id":"S2-219","group":"Memory of movement","title":"Blade sweep / time of change","mode":"uniform","shape":"code","src":"wind","video":"media/case/wind.mp4","low":0.1,"high":0.94,"pal":"goldenlake","pixel":21,"dataEffect":"age","blur":1.1,"gamma":0.92,"native":0.11,"codeAlpha":0.71,"animated":true,"calibratedCode":true,"ratio":1.7777777777777777,"accent":"#ffcd70","alt":"#d4edf0","decay":1.6,"texture":"film","textureAmount":0.51},
+ {"id":"S2-220","group":"Memory of movement","title":"Gesture / mineral echo","mode":"uniform","shape":"code","src":"human","video":"media/hands.mp4","low":0.06,"high":0.86,"pal":"cinnamon","pixel":22,"dataEffect":"echo","blur":1.1,"gamma":0.92,"native":0.11,"codeAlpha":0.71,"animated":true,"calibratedCode":true,"ratio":1.25,"accent":"#ffcfb2","alt":"#94d9ce","decay":1.15,"texture":"stone","textureAmount":0.64},
+ {"id":"S2-221","group":"Memory of movement","title":"Kinetic imprint / delayed radiance","mode":"uniform","shape":"code","src":"robot","video":"media/case/robot2.mp4","low":0.06,"high":0.87,"pal":"ultraplume","pixel":20,"dataEffect":"trail","blur":1.1,"gamma":0.92,"native":0.11,"codeAlpha":0.71,"animated":true,"calibratedCode":true,"square":true,"zoom":1.18,"cy":0.42,"accent":"#f8d8a0","decay":1.5,"texture":"stone","textureAmount":0.53},
+ {"id":"S2-222","group":"Memory of movement","title":"Orbit / luminous pulse front","mode":"uniform","shape":"code","src":"space","video":"media/labs/space.mp4","low":0.015,"high":0.83,"pal":"midnightrose","pixel":23,"dataEffect":"pulse","blur":1.1,"gamma":0.92,"native":0.11,"codeAlpha":0.71,"animated":true,"calibratedCode":true,"ratio":1.7777777777777777,"accent":"#f6c7bc","alt":"#95b6df","decay":0.72,"glyphSet":"signal"},
+ {"id":"S2-223","group":"Memory of movement","title":"Accumulated movement / jade heat","mode":"uniform","shape":"code","src":"human","video":"media/hands.mp4","low":0.06,"high":0.86,"pal":"jadeink","pixel":17,"dataEffect":"heat","blur":1.1,"gamma":0.92,"native":0.11,"codeAlpha":0.71,"animated":true,"calibratedCode":true,"ratio":1.25,"accent":"#e5dd8f","alt":"#a8e2d6","decay":2.2,"texture":"chalk","textureAmount":0.61},
+ {"id":"S2-224","group":"Memory of movement","title":"Wind / temporal contour","mode":"uniform","shape":"code","src":"wind","video":"media/case/wind.mp4","low":0.1,"high":0.94,"pal":"violetmint","pixel":14,"dataEffect":"motionEdge","blur":1.1,"gamma":0.92,"native":0.11,"codeAlpha":0.71,"animated":true,"calibratedCode":true,"ratio":1.7777777777777777,"accent":"#f9e6b5","decay":1.15,"glyphSet":"binary"},
+ {"id":"S2-225","group":"Edges, vectors and cell geometry","title":"Wind / local direction arrows","mode":"uniform","shape":"code","src":"wind","video":"media/case/wind.mp4","low":0.1,"high":0.94,"pal":"jadeink","pixel":17,"dataEffect":"flow","blur":1.1,"gamma":0.92,"native":0.11,"codeAlpha":0.71,"animated":true,"calibratedCode":true,"ratio":1.7777777777777777,"accent":"#f4da8e","glyphSet":"marks","flow":true},
+ {"id":"S2-226","group":"Edges, vectors and cell geometry","title":"Gesture / flow etching","mode":"uniform","shape":"code","src":"human","video":"media/hands.mp4","low":0.06,"high":0.86,"pal":"aubergine2","pixel":18,"dataEffect":"flowStream","blur":1.1,"gamma":0.92,"native":0.11,"codeAlpha":0.71,"animated":true,"calibratedCode":true,"ratio":1.25,"accent":"#ffd7ba","flow":true,"texture":"paper","textureAmount":0.58},
+ {"id":"S2-227","group":"Edges, vectors and cell geometry","title":"Robot / pixel energy frames","mode":"uniform","shape":"code","src":"robot","video":"media/case/robot2.mp4","low":0.06,"high":0.87,"pal":"pearlgray","pixel":21,"dataEffect":"pixelFrame","blur":1.1,"gamma":0.92,"native":0.11,"codeAlpha":0.71,"animated":true,"calibratedCode":true,"square":true,"zoom":1.16,"accent":"#f8d88f","texture":"weave","textureAmount":0.45},
+ {"id":"S2-228","group":"Edges, vectors and cell geometry","title":"Orbital edge / two-colour registration","mode":"uniform","shape":"code","src":"space","video":"media/labs/space.mp4","low":0.015,"high":0.83,"pal":"prussian","pixel":19,"dataEffect":"edgeColor","blur":1.1,"gamma":0.92,"native":0.11,"codeAlpha":0.71,"animated":true,"calibratedCode":true,"ratio":1.7777777777777777,"accent":"#ffcda3","alt":"#9ed5de","texture":"film","textureAmount":0.57},
+ {"id":"S2-229","group":"Edges, vectors and cell geometry","title":"Machine / etched contours","mode":"uniform","shape":"code","src":"robot","video":"media/case/robot.mp4","low":0.05,"high":0.86,"pal":"warmjade","pixel":18,"dataEffect":"edgeInk","blur":1.1,"gamma":0.92,"native":0.11,"codeAlpha":0.71,"animated":true,"calibratedCode":true,"ratio":1.25,"accent":"#f3e0b9","glyphSet":"marks","texture":"graphite","textureAmount":0.58},
+ {"id":"S2-230","group":"Edges, vectors and cell geometry","title":"Gesture / directional glyphs","mode":"uniform","shape":"code","src":"human","video":"media/hands.mp4","low":0.06,"high":0.86,"pal":"ultraplume","pixel":22,"dataEffect":"edgeGlyph","blur":1.1,"gamma":0.92,"native":0.11,"codeAlpha":0.71,"animated":true,"calibratedCode":true,"square":true,"accent":"#f6d6bc","glyphSet":"signal"},
+ {"id":"S2-231","group":"Edges, vectors and cell geometry","title":"Wind / movement direction register","mode":"uniform","shape":"code","src":"wind","video":"media/case/wind.mp4","low":0.1,"high":0.94,"pal":"cobaltice","pixel":24,"dataEffect":"flowGlyph","blur":1.1,"gamma":0.92,"native":0.11,"codeAlpha":0.71,"animated":true,"calibratedCode":true,"ratio":1.7777777777777777,"accent":"#f9dca4","flow":true,"glyphSet":"binary"},
+ {"id":"S2-232","group":"Tracking beneath the raster","title":"Robot joint history / copper","mode":"uniform","shape":"code","src":"robot","video":"media/case/robot2.mp4","low":0.06,"high":0.87,"pal":"tealcoral","pixel":18,"dataEffect":"poseTrail","blur":1.1,"gamma":0.92,"native":0.11,"codeAlpha":0.71,"animated":true,"calibratedCode":true,"ratio":1.25,"cy":0.38,"accent":"#f9b996","alt":"#a2dfd8","texture":"stone","textureAmount":0.58},
+ {"id":"S2-233","group":"Tracking beneath the raster","title":"Machine / bone plate inlay","mode":"uniform","shape":"code","src":"robot","video":"media/case/robot2.mp4","low":0.06,"high":0.87,"pal":"cobaltice","pixel":22,"dataEffect":"poseBurn","blur":1.1,"gamma":0.92,"native":0.11,"codeAlpha":0.71,"animated":true,"calibratedCode":true,"ratio":1.7777777777777777,"cy":0.38,"accent":"#f9e2b5","glyphSet":"digits"},
+ {"id":"S2-234","group":"Tracking beneath the raster","title":"Wrist speed / mineral exposure","mode":"uniform","shape":"code","src":"robot","video":"media/case/robot.mp4","low":0.05,"high":0.86,"pal":"aubergine2","pixel":25,"dataEffect":"poseVelocity","blur":1.1,"gamma":0.92,"native":0.11,"codeAlpha":0.71,"animated":true,"calibratedCode":true,"square":true,"accent":"#ffdcaa","texture":"stone","textureAmount":0.67},
+ {"id":"S2-235","group":"Tracking beneath the raster","title":"Robot / pose halos","mode":"uniform","shape":"code","src":"robot","video":"media/case/robot2.mp4","low":0.06,"high":0.87,"pal":"violetmint","pixel":20,"dataEffect":"poseHalo","blur":1.1,"gamma":0.92,"native":0.11,"codeAlpha":0.71,"animated":true,"calibratedCode":true,"square":true,"zoom":1.12,"accent":"#d8f4cf","texture":"vellum","textureAmount":0.5},
+ {"id":"S2-236","group":"Tracking beneath the raster","title":"Robot body / boundary plate","mode":"uniform","shape":"code","src":"robot","video":"media/case/robot2.mp4","low":0.06,"high":0.87,"pal":"warmjade","pixel":17,"dataEffect":"poseEnvelope","blur":1.1,"gamma":0.92,"native":0.11,"codeAlpha":0.71,"animated":true,"calibratedCode":true,"ratio":1.25,"accent":"#fff0bc","glyphSet":"binary","texture":"linen","textureAmount":0.59},
+ {"id":"S2-237","group":"Tracking beneath the raster","title":"Joint energy / directional flow","mode":"uniform","shape":"code","src":"robot","video":"media/case/robot2.mp4","low":0.06,"high":0.87,"pal":"goldenlake","pixel":18,"dataEffect":"poseFlow","blur":1.1,"gamma":0.92,"native":0.11,"codeAlpha":0.71,"animated":true,"calibratedCode":true,"ratio":1.7777777777777777,"cy":0.34,"accent":"#ffca80","flow":true,"texture":"paper","textureAmount":0.44},
+ {"id":"S2-238","group":"Tracking beneath the raster","title":"Machine / coordinate engraving","mode":"uniform","shape":"code","src":"robot","video":"media/case/robot.mp4","low":0.05,"high":0.86,"pal":"pearlgray","pixel":20,"dataEffect":"poseNodes","blur":1.1,"gamma":0.92,"native":0.11,"codeAlpha":0.71,"animated":true,"calibratedCode":true,"ratio":1.25,"accent":"#fae4bb","glyphSet":"marks","texture":"graphite","textureAmount":0.65},
+ {"id":"S2-239","group":"Data plates and signal studies","title":"Wind / motion history plate","mode":"uniform","shape":"code","src":"wind","video":"media/case/wind.mp4","low":0.1,"high":0.94,"pal":"tealcoral","pixel":17,"dataEffect":"trail","blur":1.1,"gamma":0.92,"native":0.11,"codeAlpha":0.71,"animated":true,"calibratedCode":true,"ratio":1.7777777777777777,"accent":"#f6b396","decay":1.4,"panel":"dataTrail","texture":"paper","textureAmount":0.5},
+ {"id":"S2-240","group":"Data plates and signal studies","title":"Gesture / direction field plate","mode":"uniform","shape":"code","src":"human","video":"media/hands.mp4","low":0.06,"high":0.86,"pal":"cinnamon","pixel":19,"dataEffect":"flow","blur":1.1,"gamma":0.92,"native":0.11,"codeAlpha":0.71,"animated":true,"calibratedCode":true,"ratio":1.7777777777777777,"accent":"#ffe0bd","flow":true,"panel":"dataFlow","texture":"stone","textureAmount":0.56},
+ {"id":"S2-241","group":"Data plates and signal studies","title":"Orbit / spatial frequency plate","mode":"uniform","shape":"code","src":"space","video":"media/labs/space.mp4","low":0.015,"high":0.83,"pal":"midnightrose","pixel":20,"dataEffect":"edgeColor","blur":1.1,"gamma":0.92,"native":0.11,"codeAlpha":0.71,"animated":true,"calibratedCode":true,"ratio":1.7777777777777777,"accent":"#f8ba9f","alt":"#a1d8e4","panel":"dataEdge","texture":"film","textureAmount":0.51},
+ {"id":"S2-242","group":"Data plates and signal studies","title":"Robot / pose path and persistence","mode":"uniform","shape":"code","src":"robot","video":"media/case/robot2.mp4","low":0.06,"high":0.87,"pal":"ultraplume","pixel":19,"dataEffect":"poseTrail","blur":1.1,"gamma":0.92,"native":0.11,"codeAlpha":0.71,"animated":true,"calibratedCode":true,"ratio":1.3333333333333333,"cy":0.32,"accent":"#ffdab3","alt":"#b4dfd3","panel":"dataTrack","texture":"stone","textureAmount":0.48},
+ {"id":"S2-243","group":"Data plates and signal studies","title":"Wind / before-after exposure register","mode":"uniform","shape":"code","src":"wind","video":"media/case/wind.mp4","low":0.1,"high":0.94,"pal":"goldenlake","pixel":22,"dataEffect":"dual","blur":1.1,"gamma":0.92,"native":0.11,"codeAlpha":0.71,"animated":true,"calibratedCode":true,"ratio":1.7777777777777777,"accent":"#f6cf83","alt":"#a7d7e2","decay":0.9,"panel":"dataTrail","glyphSet":"digits"},
+ {"id":"S2-244","group":"Data plates and signal studies","title":"Machine / cell-edge density","mode":"uniform","shape":"code","src":"robot","video":"media/case/robot.mp4","low":0.05,"high":0.86,"pal":"jadeink","pixel":21,"dataEffect":"pixelFrame","blur":1.1,"gamma":0.92,"native":0.11,"codeAlpha":0.71,"animated":true,"calibratedCode":true,"ratio":1.3333333333333333,"cy":0.32,"accent":"#e4e9b1","panel":"dataEdge","glyphSet":"marks"},
+ {"id":"S2-245","group":"Data plates and signal studies","title":"Gesture / cumulative gesture heat","mode":"uniform","shape":"code","src":"human","video":"media/hands.mp4","low":0.06,"high":0.86,"pal":"aubergine2","pixel":15,"dataEffect":"heat","blur":1.1,"gamma":0.92,"native":0.11,"codeAlpha":0.71,"animated":true,"calibratedCode":true,"ratio":1.7777777777777777,"accent":"#eebd99","alt":"#d6a3cf","decay":1.8,"panel":"dataTrail","glyphSet":"binary"},
+ {"id":"S2-246","group":"Data plates and signal studies","title":"Robot / directional data trace","mode":"uniform","shape":"code","src":"robot","video":"media/case/robot2.mp4","low":0.06,"high":0.87,"pal":"cobaltice","pixel":20,"dataEffect":"poseFlow","blur":1.1,"gamma":0.92,"native":0.11,"codeAlpha":0.71,"animated":true,"calibratedCode":true,"ratio":1.3333333333333333,"cy":0.32,"accent":"#ffd8aa","flow":true,"panel":"dataFlow","glyphSet":"signal"}
 ];
 function sample(data,arr,x,y,W,H){const ix=clamp(Math.round(x/W*(data.bw-1)),0,data.bw-1),iy=clamp(Math.round(y/H*(data.bh-1)),0,data.bh-1);return arr[iy*data.bw+ix]}
 function drawBase(c,W,H,data){c.globalAlpha=1;c.imageSmoothingEnabled=true;c.drawImage(data.base,0,0,W,H)}
@@ -568,6 +600,133 @@ function makeVideoBase(binding,v){
  }q.bc.putImageData(out,0,0);q.lastTime=v.currentTime;return q;
 }
 
+
+/* Independent analysis plate from ungraded source frames. Motion memory is
+   measured in source luminance, not an animation painted on top of the effect.
+   Flow is a coarse block-match displacement estimate, not semantic tracking. */
+function temporalAnalysis(d,o,t){
+ const ah=64,aw=Math.max(48,Math.round(ah*d.bw/d.bh)),N=aw*ah;
+ let a=d.analysis;
+ if(!a||a.w!==aw||a.h!==ah){const cv=surface(aw,ah);a=d.analysis={w:aw,h:ah,cv,c:ctx(cv),last:-1,prev:null,trail:new Float32Array(N),rise:new Float32Array(N),fall:new Float32Array(N),age:new Float32Array(N).fill(8),heat:new Float32Array(N),history:[],snapshots:[],snapTime:-1,flow:[]}}
+ a.c.drawImage(d.raw,0,0,aw,ah);
+ const buf=a.c.getImageData(0,0,aw,ah).data,luma=new Float32Array(N);
+ for(let i=0;i<N;i++)luma[i]=lumAt(buf,i*4);
+ let dt=t-a.last,valid=a.prev&&dt>0&&dt<.65;
+ if(!valid){a.trail.fill(0);a.rise.fill(0);a.fall.fill(0);a.heat.fill(0);a.age.fill(8);a.history=[];a.snapshots=[];a.snapTime=-1;a.flow=[];dt=.07}
+ const decay=Math.exp(-dt/Math.max(.15,o.decay||.95)),event=new Float32Array(N),edge=new Float32Array(N),gx=new Float32Array(N),gy=new Float32Array(N);let total=0,edgeTotal=0,peak=0;
+ for(let y=0,i=0;y<ah;y++)for(let x=0;x<aw;x++,i++){
+  const diff=valid?luma[i]-a.prev[i]:0,n=ease(.025,.17,Math.abs(diff));
+  event[i]=n;a.trail[i]=Math.max(n,a.trail[i]*decay);
+  a.rise[i]=Math.max(diff>0?n:0,a.rise[i]*decay);a.fall[i]=Math.max(diff<0?n:0,a.fall[i]*decay);
+  a.age[i]=n>.20?0:Math.min(8,a.age[i]+dt);a.heat[i]=clamp(a.heat[i]*Math.exp(-dt/Math.max(.2,o.decay||1.5))+n*dt*2.2);
+  const xx=luma[y*aw+Math.min(aw-1,x+1)]-luma[y*aw+Math.max(0,x-1)],yy=luma[Math.min(ah-1,y+1)*aw+x]-luma[Math.max(0,y-1)*aw+x];
+  gx[i]=xx;gy[i]=yy;edge[i]=ease(.025,.32,Math.abs(xx)+Math.abs(yy));edgeTotal+=edge[i];total+=n;peak=Math.max(peak,n)
+ }
+ if(o.flow&&valid){
+  const vectors=[],step=7,radius=3,patch=2;
+  for(let y=6;y<ah-6;y+=step)for(let x=6;x<aw-6;x+=step){
+   let activity=0,texture=0;for(let yy=-2;yy<=2;yy++)for(let xx=-2;xx<=2;xx++){const i=(y+yy)*aw+x+xx;activity+=event[i];texture+=edge[i]}
+   if(activity<.46||texture<.6)continue;
+   let best=Infinity,zero=0,bx=0,by=0;
+   for(let dy=-radius;dy<=radius;dy++)for(let dx=-radius;dx<=radius;dx++){
+    let err=0;for(let py=-patch;py<=patch;py+=2)for(let px=-patch;px<=patch;px+=2)err+=Math.abs(luma[(y+py)*aw+x+px]-a.prev[(y+py+dy)*aw+x+px+dx]);err/=9;
+    if(dx===0&&dy===0)zero=err;
+    // slight penalty on long displacements avoids arbitrary vectors in flat regions
+    const score=err+.0012*(Math.abs(dx)+Math.abs(dy));if(score<best){best=score;bx=dx;by=dy}
+   }
+   const quality=clamp((zero-best)/.11);if((bx||by)&&quality>.045){vectors.push({x:x/aw,y:y/ah,dx:-bx/aw,dy:-by/ah,q:quality,mag:Math.hypot(bx,by)})}
+  }a.flow=vectors;
+ }
+ if(o.dataEffect==='echo'&&t-a.snapTime>.16){a.snapshots.push({t,values:event.slice()});a.snapTime=t;a.snapshots=a.snapshots.filter(k=>t-k.t<1.5)}
+ a.prev=luma;a.last=t;a.event=event;a.edge=edge;a.gx=gx;a.gy=gy;a.mean=total/N;a.peak=peak;a.edgeMean=edgeTotal/N;a.flowMean=a.flow.length?a.flow.reduce((s,v)=>s+v.mag,0)/a.flow.length:0;
+ a.history.push({t,m:a.mean,e:a.edgeMean,f:a.flowMean});a.history=a.history.filter(v=>t-v.t<4);return a;
+}
+function analysisSample(a,arr,u,v){
+ if(!a||!arr)return 0;const x=clamp(u)* (a.w-1),y=clamp(v)*(a.h-1),x0=Math.floor(x),y0=Math.floor(y),x1=Math.min(a.w-1,x0+1),y1=Math.min(a.h-1,y0+1);
+ return mix(mix(arr[y0*a.w+x0],arr[y0*a.w+x1],x-x0),mix(arr[y1*a.w+x0],arr[y1*a.w+x1],x-x0),y-y0)
+}
+function analysisPlate(d,o){
+ const a=d.analysis;if(!a)return;const W=d.bw,H=d.bh,kind=o.dataEffect,accent=rgb(o.accent||'#f6d6af'),alt=rgb(o.alt||'#99ced1');
+ const base=d.bc.getImageData(0,0,W,H),px=base.data,c=d.bc;
+ // Graded source is the substrate. A measured continuous data plate modulates
+ // it at source-frame resolution BEFORE the uniform character grid is sampled.
+ if(['trail','dual','age','echo','heat','pulse','motionEdge','edgeColor','edgeInk','pixelFrame','edgeGlyph'].includes(kind)){
+  const field=new Float32Array(a.w*a.h),tint=new Float32Array(field.length);
+  for(let y=0,i=0;y<a.h;y++)for(let x=0;x<a.w;x++,i++){
+   const tr=a.trail[i],ev=a.event[i],ed=a.edge[i];
+   if(kind==='trail'){field[i]=tr*.91;tint[i]=clamp(a.age[i]/1.2)}
+   if(kind==='dual'){field[i]=Math.max(a.rise[i],a.fall[i])*.88;tint[i]=a.fall[i]/Math.max(.001,a.rise[i]+a.fall[i])}
+   if(kind==='age'){field[i]=tr*ease(.01,.1,a.age[i]);tint[i]=Math.min(1,Math.floor(a.age[i]*5)/5)}
+   if(kind==='echo'){let z=0,k=0;for(const frame of a.snapshots){const age=a.last-frame.t;if(age>.10){const n=frame.values[i]*Math.exp(-age*.55);if(n>z){z=n;k=clamp(age/1.2)}}}field[i]=Math.max(ev*.55,z*.84);tint[i]=k}
+   if(kind==='heat'){field[i]=clamp(a.heat[i]*1.6)*.85;tint[i]=1-clamp(a.heat[i]*2)}
+   if(kind==='pulse'){field[i]=tr*ease(.06,.14,a.age[i])*(1-ease(.34,.65,a.age[i]));tint[i]=clamp(a.age[i]/.7)}
+   if(kind==='motionEdge'){const l=a.trail[y*a.w+Math.max(0,x-1)],r=a.trail[y*a.w+Math.min(a.w-1,x+1)],u=a.trail[Math.max(0,y-1)*a.w+x],v=a.trail[Math.min(a.h-1,y+1)*a.w+x];field[i]=ease(.06,.45,Math.abs(l-r)+Math.abs(u-v))*.95;tint[i]=1-tr}
+   if(kind==='edgeColor'){field[i]=ed*.75;tint[i]=a.gx[i]<0?.82:.12}
+   if(kind==='edgeInk'){field[i]=ed*.74;tint[i]=.05}
+   if(kind==='pixelFrame'){field[i]=ed*.3;tint[i]=.17}
+   if(kind==='edgeGlyph'){field[i]=ed*.29;tint[i]=.4}
+  }
+  a.active=field;
+  for(let y=0,i=0;y<H;y++)for(let x=0;x<W;x++,i++){
+   const u=x/(W-1),v=y/(H-1),f=analysisSample(a,field,u,v),q=analysisSample(a,tint,u,v);if(f<.015)continue;
+   const j=i*4,col=lerp3(accent,alt,q),strength=clamp(f*.9);
+   px[j]=mix(px[j],col[0],strength);px[j+1]=mix(px[j+1],col[1],strength);px[j+2]=mix(px[j+2],col[2],strength);
+  }c.putImageData(base,0,0);
+ }
+ const arrow=(x,y,dx,dy,q,stream)=>{
+  const mag=Math.hypot(dx,dy);if(mag<.01)return;const ex=x+dx,ey=y+dy,theta=Math.atan2(dy,dx);c.globalAlpha=.35+.60*q;c.lineWidth=stream?1.8:1.5;c.beginPath();c.moveTo(x,y);c.lineTo(ex,ey);
+  if(!stream){const r=4.2;c.lineTo(ex-r*Math.cos(theta-.6),ey-r*Math.sin(theta-.6));c.moveTo(ex,ey);c.lineTo(ex-r*Math.cos(theta+.6),ey-r*Math.sin(theta+.6))}
+  c.stroke();
+ };
+ if(o.flow){
+  c.save();c.strokeStyle=o.accent||'#f8e3c2';c.lineCap='round';const stream=kind==='flowStream';
+  for(const f of a.flow){const x=f.x*W,y=f.y*H,scale=stream?3.8:2.7;arrow(x,y,f.dx*W*scale,f.dy*H*scale,f.q,stream)}
+  c.restore();
+ }
+ if(kind.startsWith('pose')&&d.pose){
+  const Q=d.pose.Q,B=d.pose.b,pxy=p=>[p[0]*W,p[1]*H];
+  const line=(a,b,width,alpha,color)=>{if(!a||!b)return;c.globalAlpha=alpha;c.strokeStyle=color;c.lineWidth=width;c.lineCap='round';c.beginPath();c.moveTo(...pxy(a));c.lineTo(...pxy(b));c.stroke()};
+  const dot=(p,rad,alpha,color,stroke=false)=>{if(!p)return;c.globalAlpha=alpha;c.fillStyle=color;c.strokeStyle=color;c.lineWidth=1.8;c.beginPath();c.arc(...pxy(p),rad,0,TAU);stroke?c.stroke():c.fill()};
+  const ink=o.accent||'#ffe1ba',other=o.alt||'#a8dbd0';c.save();
+  if(kind==='poseBurn'){for(const [n,m] of B){line(Q[n],Q[m],5.6,.86,ink);line(Q[n],Q[m],1.6,.98,other)}for(const p of Object.values(Q))dot(p,3.5,.98,ink)}
+  if(kind==='poseTrail'){
+   const old=d.longPose||[];for(const name of ['head','eye','lwri','rwri','lhand','rhand']){
+    let last=Q[name];for(let i=0;i<old.length;i++){const p=old[i]?.Q[name],a=1-i/(old.length+1);line(last,p,2.1+3.5*a,.18+.65*a,i%2===0?ink:other);if(p)last=p}
+    dot(Q[name],4.2,.92,ink);
+   }
+  }
+  if(kind==='poseVelocity'||kind==='poseFlow'){
+   const old=d.recentPose?.[0]?.Q||{};
+   for(const [n,p] of Object.entries(Q)){if(!old[n])continue;const dx=p[0]-old[n][0],dy=p[1]-old[n][1],s=clamp(Math.hypot(dx,dy)*15);if(s<.04)continue;
+    if(kind==='poseVelocity'){dot(p,2+s*15,.23+s*.6,ink);dot(p,4+s*20,.3+s*.55,other,true)}
+    else{c.strokeStyle=ink;arrow(p[0]*W,p[1]*H,dx*W*2.5,dy*H*2.5,s,false)}
+   }
+  }
+  if(kind==='poseHalo'){for(const p of Object.values(Q)){dot(p,7,.44,ink);dot(p,13,.44,other,true);dot(p,20,.22,ink,true)}}
+  if(kind==='poseEnvelope'){
+   // A pose-derived envelope, not detected semantic segmentation.
+   for(const [n,m] of B){line(Q[n],Q[m],H*.09,.26,ink);line(Q[n],Q[m],H*.054,.21,other)}
+   for(const p of Object.values(Q))dot(p,H*.035,.23,ink,true);
+  }
+  if(kind==='poseNodes'){for(const [n,p] of Object.entries(Q)){const [x,y]=pxy(p),r=6;c.globalAlpha=.90;c.lineWidth=1.7;c.strokeStyle=ink;c.strokeRect(x-r,y-r,2*r,2*r);c.fillStyle=other;c.fillRect(x-1.8,y-1.8,3.6,3.6)}
+   for(const [n,m] of B)line(Q[n],Q[m],1.4,.52,ink);
+  }
+  c.restore();
+ }
+}
+function dataGlyph(data,o,u,v,original){
+ const a=data.analysis;if(!a)return original;const type=o.dataEffect;
+ if(type==='flowGlyph'){
+  let winner=null,dist=Infinity;for(const f of a.flow){const d=(f.x-u)**2+(f.y-v)**2;if(d<dist){dist=d;winner=f}}
+  if(winner&&dist<.0025){const q=Math.atan2(winner.dy,winner.dx),arr=['→','↘','↓','↙','←','↖','↑','↗'];return arr[(Math.round(q/(Math.PI/4))+8)%8]}
+ }else if(type==='edgeGlyph'){
+  const e=analysisSample(a,a.edge,u,v);if(e>.27){const gx=analysisSample(a,a.gx,u,v),gy=analysisSample(a,a.gy,u,v),t=Math.atan2(gx,-gy);return ['—','/','|','\\'][(Math.round(t/(Math.PI/4))+8)%4]}
+ }else if(a.active){
+  const q=analysisSample(a,a.active,u,v);if(q>.35){if(type==='age')return String(Math.min(9,Math.floor(analysisSample(a,a.age,u,v)*10)));if(type==='dual')return analysisSample(a,a.rise,u,v)>analysisSample(a,a.fall,u,v)?'+':'−';if(type==='pixelFrame'||type==='edgeInk'||type==='edgeColor')return '+';return q>.66?'*':'+'}
+ }
+ return original
+}
+
 function uniformVideo(binding,v){
  const o=binding.o,bh=270,bw=Math.round(bh*binding.w/imageHeight(o,binding.h));
  let q=binding.live;if(!q)q=binding.live=uniformData(bw,bh);
@@ -576,7 +735,8 @@ function uniformVideo(binding,v){
  if(v.currentTime<q.lastTime){q.hasPrev=false;q.motionHistory=[]}
  q.rawCtx.drawImage(v,sx,sy,sw,sh,0,0,bw,bh);uniformGrade(q,o);q.lastTime=v.currentTime;
  q.crop={x:sx/v.videoWidth,y:sy/v.videoHeight,w:sw/v.videoWidth,h:sh/v.videoHeight};
- if(o.track||o.panel){q.pose=poseAt(o,v.currentTime,q.crop);q.recentPose=[.16,.32,.48,.64].map(dt=>poseAt(o,v.currentTime-dt,q.crop));}
+ if(o.track||o.panel||o.dataEffect?.startsWith('pose')){q.pose=poseAt(o,v.currentTime,q.crop);q.recentPose=[.16,.32,.48,.64].map(dt=>poseAt(o,v.currentTime-dt,q.crop));}
+ if(o.dataEffect){if(o.dataEffect==='poseTrail')q.longPose=Array.from({length:9},(_,i)=>poseAt(o,v.currentTime-(i+1)*.125,q.crop));temporalAnalysis(q,o,v.currentTime);analysisPlate(q,o);}
  if(o.panel==='motion'){q.motionHistory=q.motionHistory||[];q.motionHistory.push([v.currentTime,q.meanMotion||0]);q.motionHistory=q.motionHistory.filter(vv=>vv[0]>=v.currentTime-4)}
  if(o.panel==='histogram'){const bins=new Float32Array(24);for(let i=0;i<q.tone.length;i+=4)bins[Math.min(23,Math.floor(q.tone[i]*24))]++;q.hist=bins}
  return q;
@@ -773,6 +933,7 @@ function uniformRaster(c,W,H,data,o){
      if(a>.065){const oldInk=c.fillStyle,amt=a*(o.trackStrength??.65),accent=o.accent||'#f6dcbb';c.globalAlpha=amt*.70;c.fillStyle=accent;c.fillRect(xx,yy,p+.25,ph+.25);
       c.fillStyle=amt>.35?'#3e4850':oldInk;c.globalAlpha=clamp(.48+amt*.53);mark=o.track==='joint'||o.track==='velocity'?'×':o.track==='outline'||o.track==='contour'||o.track==='edge'?'/':o.track==='body'?(q>.5?'1':'0'):o.track==='motion'?(a>.55?'*':'+'):'+';}
     }
+    if(o.dataEffect){mark=dataGlyph(data,o,cx/W,cy/H,mark);if(o.dataEffect==='pixelFrame'&&data.analysis){const e=analysisSample(data.analysis,data.analysis.edge,cx/W,cy/H);if(e>.16){c.save();c.strokeStyle=o.accent||'#f0dfbb';c.globalAlpha=clamp(e*.85);c.lineWidth=Math.max(.7,p*.047);c.strokeRect(xx+.6,yy+.6,p-1.2,ph-1.2);c.restore()}}}
     c.fillText(mark,cx,cy+ph*.025);
    }else{
     c.fillStyle=l>.58?'#4f5069':'#fff1de';c.globalAlpha=(o.codeAlpha??.70)*(.55+.45*Math.abs(l-.5)*2);
@@ -833,6 +994,38 @@ function telemetryPanel(c,W,H,VH,data,o){
  }c.restore();
 }
 
+
+function analysisPanel(c,W,H,VH,data,o){
+ const A=data.analysis,ph=H-VH,p=lut[o.pal],dark=p[0].map(x=>Math.round(x*.76)),bg='rgb('+dark.join(',')+')',ink='#f1e9db',accent=o.accent||'#f4dbb1',left=30,top=VH+27,kind=o.panel;
+ const title=kind==='dataTrail'?'MOTION MEMORY':kind==='dataFlow'?'LOCAL DISPLACEMENT':kind==='dataEdge'?'SPATIAL EDGE ENERGY':'JOINT PATH HISTORY';
+ c.save();c.fillStyle=bg;c.fillRect(0,VH,W,ph);c.fillStyle=ink;c.textAlign='left';c.textBaseline='top';c.font='500 24px ui-monospace,Menlo,monospace';c.fillText(title,left,top);c.font='400 16px ui-monospace,Menlo,monospace';c.globalAlpha=.64;
+ c.fillText(kind==='dataTrail'?'Frame difference / persistence':kind==='dataFlow'?'Block-match estimate / image cells':kind==='dataEdge'?'Local luminance gradient':'Existing pose tracks / image-space',left,top+36);c.globalAlpha=1;
+ if(!A){c.font='400 17px ui-monospace,Menlo,monospace';c.fillText('Waiting for video frames',left,top+81);c.restore();return}
+ const metric=kind==='dataTrail'?A.mean:kind==='dataFlow'?A.flowMean:kind==='dataEdge'?A.edgeMean:0;
+ c.font='400 30px ui-monospace,Menlo,monospace';
+ if(kind==='dataTrack'){const q=data.pose?.Q?.rwri;if(q)c.fillText(q[0].toFixed(2)+' / '+q[1].toFixed(2),left,top+78);}
+ else c.fillText(metric.toFixed(kind==='dataFlow'?2:3),left,top+78);
+ c.font='400 15px ui-monospace,Menlo,monospace';c.globalAlpha=.65;c.fillText(kind==='dataTrack'?'RIGHT WRIST X / Y':kind==='dataFlow'?'Mean displacement · grid cells':kind==='dataEdge'?'Mean edge energy':'Mean active change',left,top+120);c.globalAlpha=1;
+ const x0=W*.34,x1=W*.69,y0=VH+39,y1=H-32,plotW=x1-x0,plotH=y1-y0;
+ c.strokeStyle=ink;c.lineWidth=1;c.globalAlpha=.17;c.beginPath();for(let i=0;i<4;i++){const y=y0+plotH*i/3;c.moveTo(x0,y);c.lineTo(x1,y)}c.stroke();c.globalAlpha=1;
+ if(kind==='dataTrack'){
+  for(const [name,cl] of [['lwri',accent],['rwri',ink]]){let started=false;c.strokeStyle=cl;c.lineWidth=2.3;c.beginPath();for(let i=0;i<=60;i++){const time=A.last-3+3*i/60,q=poseAt(o,time,data.crop)?.Q[name];if(!q){started=false;continue}const x=x0+plotW*i/60,y=y0+plotH*clamp(q[1]);if(!started){c.moveTo(x,y);started=true}else c.lineTo(x,y)}c.stroke()}
+ }else{
+  c.strokeStyle=accent;c.lineWidth=2.4;c.beginPath();A.history.forEach((v,i)=>{const x=x0+plotW*clamp((v.t-A.last+4)/4),q=kind==='dataFlow'?v.f/4:kind==='dataEdge'?v.e*2:v.m*8,y=y1-plotH*clamp(q);i?c.lineTo(x,y):c.moveTo(x,y)});c.stroke()
+ }
+ c.font='400 14px ui-monospace,Menlo,monospace';c.fillStyle=ink;c.globalAlpha=.68;c.fillText(kind==='dataTrack'?'LAST 3 s / WRIST HEIGHT':'LAST 4 s',x0,y1+9);c.globalAlpha=1;
+ const mapX=W*.72,mapY=VH+26,mapW=W*.25-10,mapH=ph-50;
+ c.fillStyle='rgba(255,255,255,.05)';c.fillRect(mapX,mapY,mapW,mapH);
+ if(kind==='dataFlow'){
+  c.strokeStyle=accent;c.lineWidth=1.8;for(const f of A.flow){c.globalAlpha=.35+f.q*.65;const x=mapX+f.x*mapW,y=mapY+f.y*mapH,dx=f.dx*mapW*2.2,dy=f.dy*mapH*2.2;c.beginPath();c.moveTo(x,y);c.lineTo(x+dx,y+dy);c.stroke()}c.globalAlpha=1
+ }else if(kind==='dataTrack'&&data.pose){
+  c.strokeStyle=accent;c.lineWidth=1.9;c.beginPath();for(const [na,nb] of data.pose.b){const a=data.pose.Q[na],b=data.pose.Q[nb];if(!a||!b)continue;c.moveTo(mapX+a[0]*mapW,mapY+a[1]*mapH);c.lineTo(mapX+b[0]*mapW,mapY+b[1]*mapH)}c.save();c.beginPath();c.rect(mapX,mapY,mapW,mapH);c.clip();c.beginPath();for(const [na,nb] of data.pose.b){const a=data.pose.Q[na],b=data.pose.Q[nb];if(!a||!b)continue;c.moveTo(mapX+a[0]*mapW,mapY+a[1]*mapH);c.lineTo(mapX+b[0]*mapW,mapY+b[1]*mapH)}c.stroke();c.restore()
+ }else{
+  const f=kind==='dataEdge'?A.edge:A.trail,m=surface(A.w,A.h),mc=ctx(m),im=mc.createImageData(A.w,A.h),col=rgb(accent);
+  for(let i=0;i<f.length;i++){const q=clamp(f[i]);im.data[i*4]=mix(dark[0],col[0],q);im.data[i*4+1]=mix(dark[1],col[1],q);im.data[i*4+2]=mix(dark[2],col[2],q);im.data[i*4+3]=255}mc.putImageData(im,0,0);c.imageSmoothingEnabled=false;c.drawImage(m,mapX,mapY,mapW,mapH);c.imageSmoothingEnabled=true;
+ }c.restore();
+}
+
 function render(canvas,study,data,t){
  const c=canvas.getContext('2d'),W=sizeOf(study).w,H=1080,VH=imageHeight(study,H);c.setTransform(canvas.width/W,0,0,canvas.height/H,0,0);drawBase(c,W,VH,data);
  switch(study.mode){
@@ -849,7 +1042,7 @@ function render(canvas,study,data,t){
   case 'layered':imagePlate(c,W,H,data,study,t);break;
   case 'uniform':uniformRaster(c,W,VH,data,study);break;
  }
- applyTexture(c,W,VH,study);if(study.labels)opticalLabels(c,W,VH,data,study);if(study.panel)telemetryPanel(c,W,H,VH,data,study);
+ applyTexture(c,W,VH,study);if(study.labels)opticalLabels(c,W,VH,data,study);if(study.panel){if(study.panel.startsWith('data'))analysisPanel(c,W,H,VH,data,study);else telemetryPanel(c,W,H,VH,data,study);}
 }
 const gallery=document.querySelector('#gallery'),modal=document.querySelector('#viewer'),detailCanvas=document.querySelector('#detail'),bindings=[];
 let active=null,playing=!matchMedia('(prefers-reduced-motion: reduce)').matches,elapsed=0,last=0,lastPaint=-1;
@@ -857,7 +1050,7 @@ function open(binding){active=binding;detailCanvas.width=binding.w;detailCanvas.
 async function build(){
  gallery.replaceChildren();
  for(const group of [...new Set(studies.map(o=>o.group))]){
-  const list=studies.filter(o=>o.group===group),section=document.createElement('section');section.className='group';if(group==='Pixels and characters')section.id='round-two';if(group==='Luminous colour fields')section.id='round-three';if(group==='Woven photography')section.id='round-four';if(group==='S2-26 / motion tests')section.id='round-five';if(group==='S2-149 / footage transpositions')section.id='round-six';if(group==='Mineral colour and tactile code')section.id='round-seven';
+  const list=studies.filter(o=>o.group===group),section=document.createElement('section');section.className='group';if(group==='Pixels and characters')section.id='round-two';if(group==='Luminous colour fields')section.id='round-three';if(group==='Woven photography')section.id='round-four';if(group==='S2-26 / motion tests')section.id='round-five';if(group==='S2-149 / footage transpositions')section.id='round-six';if(group==='Mineral colour and tactile code')section.id='round-seven';if(group==='Memory of movement')section.id='round-eight';
   section.innerHTML='<div class="section-head"><h2>'+group+'</h2><span>'+list.length+' studies</span></div><div class="grid"></div>';gallery.appendChild(section);const grid=section.querySelector('.grid');
   for(const o of list){
    const {w,h}=sizeOf(o),fig=document.createElement('figure');fig.dataset.id=o.id;fig.dataset.square=String(!!o.square);
